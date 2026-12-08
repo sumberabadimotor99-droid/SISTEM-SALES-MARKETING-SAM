@@ -133,7 +133,7 @@ else onAuthStateChanged(auth, user => {
 });
 const authMsg = (e) => /invalid-credential|wrong-password|user-not-found|invalid-email/.test(e.code || '') ? 'Email atau password salah' : /too-many/.test(e.code || '') ? 'Terlalu banyak percobaan, coba lagi nanti' : (e.message || 'Gagal masuk');
 $('btnLogin').onclick = async () => { try { $('lerr').textContent = ''; await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); $('pw').value = ''; } catch (e) { $('lerr').textContent = authMsg(e); } };
-$('pw').onkeydown = e => e.key === 'Enter' && $('btnLogin').click();
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
 $('btnLogout').onclick = () => signOut(auth);
 $('aq').oninput = drawCats;
 const run = async (fn, okMsg) => { try { const r = await fn(); say(typeof okMsg === 'function' ? okMsg(r) : okMsg, true); return true; } catch (e) { say(errText(e)); return false; } };

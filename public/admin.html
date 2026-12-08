@@ -69,7 +69,7 @@ async function load() {
 }
 async function enter() { $('login').classList.add('hid'); $('app').classList.remove('hid'); await load(); }
 $('btnLogin').onclick = async () => { try { await api('/api/login', 'POST', { password: $('pw').value }); $('pw').value = ''; $('lerr').textContent = ''; await enter(); } catch (e) { $('lerr').textContent = e.message; } };
-$('pw').onkeydown = e => e.key === 'Enter' && $('btnLogin').click();
+$('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
 $('btnLogout').onclick = async () => { await api('/api/logout', 'POST'); showLogin(); };
 $('aq').oninput = drawCats;
 $('btnAdd').onclick = async () => { try {

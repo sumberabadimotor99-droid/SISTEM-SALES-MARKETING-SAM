@@ -31,7 +31,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   const adm = await mk(); await adm.goto(`${BASE}/admin.html?emulator`);
   await adm.fill('#em', 'admin@toko.test'); await adm.fill('#pw', 'salah'); await adm.click('#btnLogin');
   await adm.waitForFunction(() => document.getElementById('lerr').textContent.length > 0); assert.match(await adm.textContent('#lerr'), /salah/);
-  await adm.fill('#pw', 'rahasia123'); await adm.click('#btnLogin'); await adm.waitForSelector('#importBox:not(.hid)');
+  await adm.fill('#pw', ''); await adm.locator('#pw').pressSequentially('rahasia123'); assert.equal(await adm.inputValue('#pw'), 'rahasia123', 'password harus bisa diketik'); await adm.press('#pw', 'Enter'); await adm.waitForSelector('#importBox:not(.hid)');
   await adm.click('#btnImport'); await adm.waitForFunction(() => document.getElementById('msg').textContent.includes('diimpor'));
   console.log('OK admin: login salah ditolak, login benar, impor:', await adm.textContent('#msg'));
   await cust.waitForSelector('details.cat'); assert.equal(await cust.locator('details.cat').count(), 27); console.log('OK real-time: customer langsung melihat 27 kategori tanpa refresh');
