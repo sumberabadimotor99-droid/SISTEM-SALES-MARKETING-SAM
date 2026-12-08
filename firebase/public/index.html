@@ -19,6 +19,17 @@
   <p class="note">Harga bisa berubah sewaktu-waktu dan langsung tampil di halaman ini. <span class="sub-note" id="upd"></span></p>
   <div id="list"></div>
 </main>
+<div id="cartbar" class="cartbar hid"><div><b id="cbCount"></b><span id="cbTotal"></span></div><button id="cbOpen">Lihat &amp; kirim pesanan</button></div>
+<div id="cart" class="cartov hid"><div class="cartbox">
+  <div class="carthead"><h2>Pesanan Anda</h2><button class="x" id="cartClose" aria-label="Tutup">✕</button></div>
+  <div id="cartList"></div>
+  <div class="carttot"><span>Total</span><b id="cartTotal"></b></div>
+  <label class="cartname">Nama / nama toko Anda (boleh dikosongkan)<input id="custName" placeholder="Contoh: Toko Maju Jaya" maxlength="60"></label>
+  <div id="cartWarn" class="warn"></div>
+  <button id="sendWa" class="wa">Kirim pesanan ke WhatsApp</button>
+  <p class="cartnote">Anda akan diarahkan ke WhatsApp dengan pesan yang sudah tertulis. Tinggal tekan kirim. Admin akan mengonfirmasi stok dan total akhir.</p>
+  <button class="clear" id="cartClear">Kosongkan pesanan</button>
+</div></div>
 <footer class="bot">WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
 <script type="module">
 import { db, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
@@ -84,17 +95,64 @@ function render(flash = new Set()) {
 }
 function setQty(id, v) {
   const n = parseInt(v, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id);
-  const c = data.categories.find(c => c.items.some(i => i.id === id)), i = c.items.find(i => i.id === id);
-  const h = totalHtml(c, i, n > 0 ? n : 0);
+  setQtyViews(id); renderCart();
+}
+function setQtyViews(id) {
+  const c = data.categories.find(c => c.items.some(i => i.id === id)); if (!c) return; const i = c.items.find(i => i.id === id);
+  const h = totalHtml(c, i, qtys.get(id) || 0);
   document.querySelectorAll(`[data-t="${CSS.escape(id)}"], [data-s="${CSS.escape(id)}"]`).forEach(el => el.innerHTML = h);
 }
+// ---- keranjang pesanan & kirim ke WhatsApp ----
+const WA = '6282225238243';
+const lineOf = (c, i, n) => {
+  if (n < c.qty_low) return { warn: `${i.name}${i.variant ? ' ' + i.variant : ''}: minimal beli ${c.qty_low} ${c.unit}` };
+  if (c.unit === 'dus' && i.pack_size === 0) return { warn: `${i.name}: hubungi kami untuk harga` };
+  const u = n >= 5 && i.price_5 != null ? i.price_5 : i.price_1, per = c.unit === 'dus' ? i.pack_size : 1;
+  const desc = c.unit === 'dus' && i.pack_unit && i.pack_unit !== 'dus' ? `${n} dus (${n * per} ${i.pack_unit}) @ ${rp(u)}/${i.pack_unit}` : `${n} ${c.unit} @ ${rp(u)}`;
+  return { total: u * per * n, desc };
+};
+function cartItems() {
+  const out = [];
+  for (const c of data.categories) for (const i of c.items) { const n = qtys.get(i.id); if (n) out.push({ c, i, n, ...lineOf(c, i, n) }); }
+  return out;
+}
+const nm = x => `${x.i.name}${x.i.variant ? ' ' + x.i.variant : ''}`;
+function renderCart() {
+  try { localStorage.setItem('sam-cart', JSON.stringify([...qtys])); } catch {}
+  const items = cartItems(), sum = items.reduce((t, x) => t + (x.total || 0), 0);
+  $('cartbar').classList.toggle('hid', !items.length);
+  $('cbCount').textContent = items.length + ' barang dipilih'; $('cbTotal').textContent = ' · Total ' + rp(sum);
+  if ($('cart').classList.contains('hid')) return;
+  if (!items.length) { closeCart(); return; }
+  $('cartList').innerHTML = items.map(x => `<div class="crow"><div class="cn"><b>${esc(nm(x))}</b><div class="sub">${x.desc ? esc(x.desc) : ''}</div>${x.warn ? `<div class="warn">${esc(x.warn)}</div>` : ''}</div>
+    <div class="cr"><input type="number" min="1" inputmode="numeric" value="${x.n}" data-cq="${esc(x.i.id)}"><span>${esc(x.c.unit)}</span><b>${x.total ? rp(x.total) : '-'}</b></div><button class="x" data-cdel="${esc(x.i.id)}" aria-label="Hapus">✕</button></div>`).join('');
+  $('cartTotal').textContent = rp(sum);
+  const w = items.filter(x => x.warn); $('cartWarn').innerHTML = w.length ? 'Perbaiki dulu:<br>' + w.map(x => esc(x.warn)).join('<br>') : '';
+  $('sendWa').disabled = !!w.length;
+}
+const openCart = () => { $('cart').classList.remove('hid'); renderCart(); };
+const closeCart = () => $('cart').classList.add('hid');
+function syncPageInput(id) { const el = document.querySelector(`[data-qty="${CSS.escape(id)}"]`); if (el && document.activeElement !== el) el.value = qtys.get(id) || ''; }
+function sendWa() {
+  const items = cartItems(); if (!items.length || items.some(x => x.warn)) return;
+  const who = $('custName').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
+  const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal: ${rp(sum)}\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
+  window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+$('cbOpen').addEventListener('click', openCart); $('cartClose').addEventListener('click', closeCart); $('sendWa').addEventListener('click', sendWa);
+$('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart(); });
+$('cartClear').addEventListener('click', () => { if (confirm('Kosongkan semua pesanan?')) { const ids = [...qtys.keys()]; qtys.clear(); ids.forEach(syncPageInput); render(); closeCart(); renderCart(); } });
+$('cartList').addEventListener('input', e => { const id = e.target.dataset.cq; if (!id) return; const n = parseInt(e.target.value, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id); syncPageInput(id); setQtyViews(id); renderCartKeepFocus(); });
+$('cartList').addEventListener('click', e => { const id = e.target.dataset.cdel; if (id) { qtys.delete(id); syncPageInput(id); setQtyViews(id); renderCart(); } });
+function renderCartKeepFocus() { const a = document.activeElement, id = a && a.dataset.cq; renderCart(); if (id) { const el = document.querySelector(`[data-cq="${CSS.escape(id)}"]`); if (el) { el.focus(); const l = el.value.length; try { el.setSelectionRange(l, l); } catch {} } } }
+try { for (const [k, v] of JSON.parse(localStorage.getItem('sam-cart') || '[]')) if (v > 0) qtys.set(k, v); } catch {}
 function update(snap) {
   data = { categories: sortCats(snap.docs) };
   const flash = new Set(), now = new Map();
   for (const c of data.categories) for (const i of c.items) { const k = i.price_1 + '/' + i.price_5; now.set(i.id, k); if (prev.size && prev.get(i.id) !== k) flash.add(i.id); }
   prev = now;
   const a = document.activeElement, keep = a && a.dataset && a.dataset.qty, pos = keep ? a.selectionStart : null;
-  render(flash);
+  render(flash); renderCart();
   if (keep) { const el = document.querySelector(`[data-qty="${CSS.escape(keep)}"]`); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} } }
 }
 document.addEventListener('input', e => { if (e.target.id === 'q') render(); else if (e.target.dataset.qty) setQty(e.target.dataset.qty, e.target.value); });

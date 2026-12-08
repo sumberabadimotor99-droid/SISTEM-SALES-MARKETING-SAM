@@ -84,5 +84,19 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   assert.deepEqual(errs, [], 'error konsol: ' + errs);
   const mob = await mk(390); await mob.goto(`${BASE}/?emulator`); await mob.waitForSelector('.cards .card'); if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/landing-mobile.png' }); await mob.click('[data-tab="Pertoasia"]'); await mob.waitForSelector('details[open] tr[data-id]');
   if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/brand-mobile.png' });
+  // keranjang + kirim WhatsApp
+  await mob.evaluate(() => { window.__wa = null; window.open = u => { window.__wa = u; }; });
+  assert.equal(await mob.locator('#cartbar.hid').count(), 1, 'keranjang tersembunyi saat kosong');
+  await mob.locator('input.q').nth(0).fill('2'); await mob.locator('input.q').nth(1).fill('5');
+  assert.equal(await mob.locator('#cartbar.hid').count(), 0); assert.match(await mob.textContent('#cbCount'), /2 barang/);
+  await mob.click('#cbOpen'); assert.equal(await mob.locator('.crow').count(), 2);
+  if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/cart-mobile.png' });
+  await mob.locator('[data-cq]').nth(1).fill('7'); assert.equal(await mob.locator('.crow').count(), 2, 'ubah jumlah di keranjang tidak menghilangkan baris');
+  await mob.fill('#custName', 'Toko Uji'); await mob.click('#sendWa');
+  const wa = await mob.evaluate(() => window.__wa); assert.ok(wa.startsWith('https://wa.me/6282225238243?text='));
+  const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Total: Rp /); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
+  await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
+  await mob.reload(); await mob.waitForSelector('.cards .card'); assert.match(await mob.textContent('#cbCount'), /1 barang/, 'pesanan tersimpan setelah refresh');
+  console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi), ubah/hapus, tersimpan');
   await b.close(); console.log('SEMUA LULUS');
 })().catch(e => { console.error('GAGAL:', e); process.exit(1); });

@@ -75,3 +75,22 @@ td.tot{font-size:14.5px;line-height:1.25} td.tot .warn,.tot-s .warn{color:var(--
 .tabs.sub button{padding:9px 14px;font-size:14.5px;font-weight:600}
 @media(max-width:600px){.cards{grid-template-columns:1fr 1fr}.cards .card{min-height:104px;padding:12px}.card .bn{font-size:17px}.steps li{min-width:100%}
   td input.q{width:62px;font-size:16px} th,td{font-size:13px} .tot-s{font-size:12.5px!important;line-height:1.25}}
+
+/* ---- keranjang & kirim WhatsApp ---- */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--ink);color:#fff;border-top:3px solid var(--red);display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;font-size:15px}
+.cartbar button{background:#25d366;color:#052e16;font-weight:800;font-size:15px;padding:12px 16px;border-radius:10px;border:0}
+.cartbar.hid,.cartov.hid{display:none}
+body{padding-bottom:76px}
+.cartov{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center}
+.cartbox{background:#fff;width:100%;max-width:640px;max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:16px}
+.carthead{display:flex;justify-content:space-between;align-items:center}.carthead h2{margin:0;font-size:20px}
+.x{background:none;color:var(--ink);border:0;font-size:20px;padding:6px 10px}
+.crow{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.crow .cn{flex:1;min-width:0}.crow .cr{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px}
+.crow input{width:70px;font-size:16px;padding:7px;border:2px solid var(--ink);border-radius:8px;text-align:center}
+.carttot{display:flex;justify-content:space-between;font-size:20px;padding:12px 0}
+.cartname{display:block;font-size:14px;font-weight:600}.cartname input{width:100%;margin-top:6px;font-size:16px}
+#cartWarn{color:var(--red);font-weight:600;margin:8px 0;font-size:14px}
+.wa{width:100%;background:#25d366;color:#052e16;font-weight:800;font-size:18px;padding:16px;border-radius:12px;border:0;margin-top:8px}
+.wa:disabled{background:#ccc;color:#777}
+.cartnote{font-size:13px;color:var(--mute)}.clear{background:none;color:var(--red);border:0;text-decoration:underline;font-size:14px}
