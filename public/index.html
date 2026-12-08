@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistem Harga Grosir</title>
+<style>
+  *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1c1e21}
+  header{background:#1f3a5f;color:#fff;padding:14px 20px;font-size:18px;font-weight:600}
+  main{max-width:1000px;margin:20px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+  @media(max-width:760px){main{grid-template-columns:1fr}}
+  section{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px #0001}
+  h2{margin:0 0 12px;font-size:16px} label{display:block;font-size:13px;margin:8px 0 3px;color:#555}
+  input,select,button{font:inherit;padding:8px;border:1px solid #ccd;border-radius:6px;width:100%}
+  button{background:#1f3a5f;color:#fff;border:0;cursor:pointer;margin-top:10px} button.s{width:auto;padding:3px 8px;margin:0;background:#c0392b}
+  .row{display:flex;gap:8px} .row>*{flex:1}
+  .result{background:#eef5ff;border-radius:8px;padding:12px;margin-top:12px;line-height:1.6}
+  .big{font-size:24px;font-weight:700;color:#1f3a5f} .hint{color:#1e7e34;font-size:13px}
+  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}
+  .full{grid-column:1/-1} .err{color:#c0392b;font-size:13px;min-height:16px}
+</style>
+</head>
+<body>
+<header>Sistem Harga Grosir</header>
+<main>
+  <section>
+    <h2>Hitung Harga</h2>
+    <label>Produk</label><select id="cProduct"></select>
+    <label>Level pelanggan</label><select id="cLevel"></select>
+    <label>Jumlah</label><input id="cQty" type="number" min="1" value="1">
+    <div id="result" class="result">Pilih produk dan jumlah.</div>
+  </section>
+  <section>
+    <h2>Tambah Produk</h2>
+    <div class="row"><div><label>SKU</label><input id="pSku"></div><div><label>Satuan</label><input id="pUnit" value="pcs"></div></div>
+    <label>Nama</label><input id="pName">
+    <label>Harga eceran (Rp)</label><input id="pPrice" type="number" min="0">
+    <button onclick="addProduct()">Simpan produk</button><div id="pErr" class="err"></div>
+    <h2 style="margin-top:18px">Level Pelanggan</h2>
+    <table id="levels"></table>
+    <div class="row"><input id="lName" placeholder="Nama level"><input id="lDisc" type="number" placeholder="Diskon %" min="0" max="100"></div>
+    <button onclick="addLevel()">Tambah level</button><div id="lErr" class="err"></div>
+  </section>
+  <section class="full">
+    <h2>Daftar Produk &amp; Tier Harga</h2>
+    <div id="products"></div><div id="tErr" class="err"></div>
+  </section>
+</main>
+<script>
+const rp = n => 'Rp' + Number(n).toLocaleString('id-ID');
+const api = async (url, opt) => {
+  const r = await fetch(url, opt && { method: opt.method, headers: {'Content-Type':'application/json'}, body: opt.body && JSON.stringify(opt.body) });
+  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let products = [], levels = [];
+
+async function load() {
+  [products, levels] = await Promise.all([api('/api/products'), api('/api/levels')]);
+  const pv = cProduct.value, lv = cLevel.value;
+  cProduct.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.sku)})</option>`).join('');
+  cLevel.innerHTML = '<option value="">Tanpa level</option>' + levels.map(l => `<option value="${l.id}">${esc(l.name)} (-${l.discount_percent}%)</option>`).join('');
+  if (pv) cProduct.value = pv; if (lv) cLevel.value = lv;
+  document.getElementById('levels').innerHTML = '<tr><th>Level</th><th>Diskon</th><th></th></tr>' +
+    levels.map(l => `<tr><td>${esc(l.name)}</td><td>${l.discount_percent}%</td><td><button class="s" onclick="del('/api/levels/${l.id}')">hapus</button></td></tr>`).join('');
+  document.getElementById('products').innerHTML = products.map(p => `
+    <div style="margin-bottom:16px"><b>${esc(p.name)}</b> <small>${esc(p.sku)} · per ${esc(p.unit)}</small>
+      <table><tr><th>Mulai jumlah</th><th>Harga/satuan</th><th></th></tr>
+        <tr><td>1</td><td>${rp(p.base_price)}</td><td></td></tr>
+        ${p.tiers.map(t => `<tr><td>${t.min_qty}+</td><td>${rp(t.price)}</td><td><button class="s" onclick="del('/api/products/${p.id}/tiers/${t.min_qty}')">hapus</button></td></tr>`).join('')}
+      </table>
+      <div class="row" style="margin-top:6px"><input id="tq${p.id}" type="number" min="2" placeholder="Min. jumlah"><input id="tp${p.id}" type="number" min="0" placeholder="Harga"><button style="margin:0" onclick="addTier(${p.id})">+ Tier</button><button class="s" style="width:auto" onclick="del('/api/products/${p.id}')">hapus produk</button></div>
+    </div>`).join('');
+  calc();
+}
+async function calc() {
+  if (!cProduct.value) return;
+  try {
+    const qs = new URLSearchParams({ product_id: cProduct.value, qty: cQty.value, level_id: cLevel.value });
+    const r = await api('/api/price?' + qs);
+    result.innerHTML = `Harga satuan: <span class="big">${rp(r.unit_price)}</span> / ${esc(r.product.unit)}<br>
+      Total (${r.qty} ${esc(r.product.unit)}): <b>${rp(r.subtotal)}</b><br>
+      <small>Tier ${r.tier_min_qty}+ = ${rp(r.tier_price)}${r.level ? ` · level ${esc(r.level)} -${r.discount_percent}%` : ''}</small>` +
+      (r.next_tier ? `<div class="hint">Tambah ${r.next_tier.add_qty} lagi (jadi ${r.next_tier.min_qty}) → ${rp(r.next_tier.unit_price)}/satuan, hemat ${rp(r.next_tier.saving_vs_now)}</div>` : '');
+  } catch (e) { result.textContent = e.message; }
+}
+async function guard(errEl, fn) { try { document.getElementById(errEl).textContent = ''; await fn(); await load(); } catch (e) { document.getElementById(errEl).textContent = e.message; } }
+const addProduct = () => guard('pErr', () => api('/api/products', { method:'POST', body:{ sku:pSku.value, name:pName.value, unit:pUnit.value, base_price:pPrice.value } }));
+const addLevel = () => guard('lErr', () => api('/api/levels', { method:'POST', body:{ name:lName.value, discount_percent:lDisc.value } }));
+const addTier = id => guard('tErr', () => api(`/api/products/${id}/tiers`, { method:'POST', body:{ min_qty:document.getElementById('tq'+id).value, price:document.getElementById('tp'+id).value } }));
+const del = url => confirm('Yakin hapus?') && guard('tErr', () => api(url, { method:'DELETE' }));
+[cProduct, cLevel, cQty].forEach(e => e.addEventListener('input', calc));
+load();
+</script>
+</body>
+</html>
