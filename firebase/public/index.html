@@ -27,8 +27,12 @@
   <p class="shipnote">🚚 Total di atas <b>belum termasuk ongkos kirim (ekspedisi)</b>. Biaya kirim akan dikabari admin lewat WhatsApp.</p>
   <label class="cartname">Nama / nama toko Anda (boleh dikosongkan)<input id="custName" placeholder="Contoh: Toko Maju Jaya" maxlength="60"></label>
   <label class="cartname">Nomor HP / WhatsApp penerima <span class="req">wajib</span><input id="custPhone" type="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" maxlength="20"></label>
-  <label class="cartname">Alamat lengkap pengiriman <span class="req">wajib</span><textarea id="custAddr" rows="3" placeholder="Jalan, nomor, RT/RW, kelurahan, kecamatan, kode pos" maxlength="300"></textarea></label>
-  <label class="cartname">Kota tujuan <span class="req">wajib</span><input id="custCity" placeholder="Contoh: Balikpapan" maxlength="60"></label>
+  <label class="cartname">Provinsi <span class="req">wajib</span><select id="custProv"><option value="">- pilih provinsi -</option><option>Aceh</option><option>Sumatera Utara</option><option>Sumatera Barat</option><option>Riau</option><option>Kepulauan Riau</option><option>Jambi</option><option>Sumatera Selatan</option><option>Kepulauan Bangka Belitung</option><option>Bengkulu</option><option>Lampung</option><option>DKI Jakarta</option><option>Banten</option><option>Jawa Barat</option><option>Jawa Tengah</option><option>DI Yogyakarta</option><option>Jawa Timur</option><option>Bali</option><option>Nusa Tenggara Barat</option><option>Nusa Tenggara Timur</option><option>Kalimantan Barat</option><option>Kalimantan Tengah</option><option>Kalimantan Selatan</option><option>Kalimantan Timur</option><option>Kalimantan Utara</option><option>Sulawesi Utara</option><option>Gorontalo</option><option>Sulawesi Tengah</option><option>Sulawesi Barat</option><option>Sulawesi Selatan</option><option>Sulawesi Tenggara</option><option>Maluku</option><option>Maluku Utara</option><option>Papua</option><option>Papua Barat</option><option>Papua Barat Daya</option><option>Papua Selatan</option><option>Papua Tengah</option><option>Papua Pegunungan</option></select></label>
+  <label class="cartname">Kota / Kabupaten <span class="req">wajib</span><input id="custCity" placeholder="Contoh: Kota Balikpapan" maxlength="60"></label>
+  <label class="cartname">Kecamatan <span class="req">wajib</span><input id="custKec" placeholder="Contoh: Balikpapan Selatan" maxlength="60"></label>
+  <label class="cartname">Kelurahan / Desa<input id="custKel" placeholder="Contoh: Sepinggan" maxlength="60"></label>
+  <label class="cartname">Alamat (jalan, nomor rumah, RT/RW, patokan) <span class="req">wajib</span><textarea id="custAddr" rows="3" placeholder="Contoh: Jl. Mawar No. 5, RT 02 RW 01, depan toko Sinar" maxlength="300"></textarea></label>
+  <label class="cartname">Kode pos<input id="custZip" inputmode="numeric" placeholder="Contoh: 76114" maxlength="5"></label>
   <div id="shipErr" class="warn"></div>
   <div id="cartWarn" class="warn"></div>
   <button id="sendWa" class="wa">Kirim pesanan ke WhatsApp</button>
@@ -140,22 +144,22 @@ const closeCart = () => $('cart').classList.add('hid');
 function syncPageInput(id) { const el = document.querySelector(`[data-qty="${CSS.escape(id)}"]`); if (el && document.activeElement !== el) el.value = qtys.get(id) || ''; }
 function sendWa() {
   const items = cartItems(); if (!items.length || items.some(x => x.warn)) return;
-  const miss = [['custPhone', 'nomor HP penerima', $('custPhone').value.replace(/\D/g, '').length >= 9], ['custAddr', 'alamat lengkap', $('custAddr').value.trim().length >= 8], ['custCity', 'kota tujuan', $('custCity').value.trim().length >= 2]].filter(x => !x[2]);
+  const miss = [['custPhone', 'nomor HP penerima', $('custPhone').value.replace(/\D/g, '').length >= 9], ['custAddr', 'alamat lengkap', $('custAddr').value.trim().length >= 8], ['custProv', 'provinsi', !!$('custProv').value], ['custCity', 'kota/kabupaten', $('custCity').value.trim().length >= 2], ['custKec', 'kecamatan', $('custKec').value.trim().length >= 2]].filter(x => !x[2]);
   $('shipErr').textContent = miss.length ? 'Mohon isi dulu: ' + miss.map(x => x[1]).join(', ') + '.' : '';
   if (miss.length) { $(miss[0][0]).focus(); return; }
-  try { localStorage.setItem('sam-ship', JSON.stringify({ n: $('custName').value, p: $('custPhone').value, a: $('custAddr').value, c: $('custCity').value })); } catch {}
-  const who = $('custName').value.trim(), city = $('custCity').value.trim(), addr = $('custAddr').value.trim(), phone = $('custPhone').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
-  const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}No. HP: ${phone}\nKirim ke: ${city}\nAlamat: ${addr}\n\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal barang: ${rp(sum)} (belum termasuk ongkir)\nMohon info ongkos kirim / ekspedisinya ya.\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
+  try { localStorage.setItem('sam-ship', JSON.stringify({ n: $('custName').value, p: $('custPhone').value, a: $('custAddr').value, c: $('custCity').value, v: $('custProv').value, k: $('custKec').value, l: $('custKel').value, z: $('custZip').value })); } catch {}
+  const who = $('custName').value.trim(), city = $('custCity').value.trim(), addr = $('custAddr').value.trim(), prov = $('custProv').value, kec = $('custKec').value.trim(), kel = $('custKel').value.trim(), zip = $('custZip').value.trim(), phone = $('custPhone').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
+  const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}No. HP: ${phone}\n\nALAMAT PENGIRIMAN:\n${addr}\n${kel ? 'Kel/Desa ' + kel + ', ' : ''}Kec. ${kec}\n${city}, ${prov}${zip ? ' ' + zip : ''}\n\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal barang: ${rp(sum)} (belum termasuk ongkir)\nMohon info ongkos kirim / ekspedisinya ya.\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 }
-['custPhone', 'custAddr', 'custCity'].forEach(k => $(k).addEventListener('input', () => { $('shipErr').textContent = ''; }));
+['custPhone', 'custAddr', 'custCity', 'custProv', 'custKec'].forEach(k => $(k).addEventListener('input', () => { $('shipErr').textContent = ''; }));
 $('cbOpen').addEventListener('click', openCart); $('cartClose').addEventListener('click', closeCart); $('sendWa').addEventListener('click', sendWa);
 $('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart(); });
 $('cartClear').addEventListener('click', () => { if (confirm('Kosongkan semua pesanan?')) { const ids = [...qtys.keys()]; qtys.clear(); ids.forEach(syncPageInput); render(); closeCart(); renderCart(); } });
 $('cartList').addEventListener('input', e => { const id = e.target.dataset.cq; if (!id) return; const n = parseInt(e.target.value, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id); syncPageInput(id); setQtyViews(id); renderCartKeepFocus(); });
 $('cartList').addEventListener('click', e => { const id = e.target.dataset.cdel; if (id) { qtys.delete(id); syncPageInput(id); setQtyViews(id); renderCart(); } });
 function renderCartKeepFocus() { const a = document.activeElement, id = a && a.dataset.cq; renderCart(); if (id) { const el = document.querySelector(`[data-cq="${CSS.escape(id)}"]`); if (el) { el.focus(); const l = el.value.length; try { el.setSelectionRange(l, l); } catch {} } } }
-try { const sh = JSON.parse(localStorage.getItem('sam-ship') || 'null'); if (sh) { $('custName').value = sh.n || ''; $('custPhone').value = sh.p || ''; $('custAddr').value = sh.a || ''; $('custCity').value = sh.c || ''; } } catch {}
+try { const sh = JSON.parse(localStorage.getItem('sam-ship') || 'null'); if (sh) { $('custName').value = sh.n || ''; $('custPhone').value = sh.p || ''; $('custAddr').value = sh.a || ''; $('custCity').value = sh.c || ''; $('custProv').value = sh.v || ''; $('custKec').value = sh.k || ''; $('custKel').value = sh.l || ''; $('custZip').value = sh.z || ''; } } catch {}
 try { for (const [k, v] of JSON.parse(localStorage.getItem('sam-cart') || '[]')) if (v > 0) qtys.set(k, v); } catch {}
 function update(snap) {
   data = { categories: sortCats(snap.docs) };

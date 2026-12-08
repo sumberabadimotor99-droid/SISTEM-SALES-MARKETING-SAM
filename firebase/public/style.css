@@ -101,3 +101,6 @@ body{padding-bottom:76px}
 .cartname textarea{width:100%;margin-top:6px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;font-family:inherit}
 .req{color:var(--red);font-size:12px;font-weight:700;margin-left:4px}
 #shipErr{color:var(--red);font-weight:600;font-size:14px;margin:6px 0}
+
+.cartname select{width:100%;margin-top:6px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff}
+.wa:hover:not(:disabled),.cartbar button:hover{background:#1fb855}
