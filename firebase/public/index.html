@@ -24,7 +24,9 @@
   <div class="carthead"><h2>Pesanan Anda</h2><button class="x" id="cartClose" aria-label="Tutup">✕</button></div>
   <div id="cartList"></div>
   <div class="carttot"><span>Total</span><b id="cartTotal"></b></div>
+  <p class="shipnote">🚚 Total di atas <b>belum termasuk ongkos kirim (ekspedisi)</b>. Biaya kirim akan dikabari admin lewat WhatsApp.</p>
   <label class="cartname">Nama / nama toko Anda (boleh dikosongkan)<input id="custName" placeholder="Contoh: Toko Maju Jaya" maxlength="60"></label>
+  <label class="cartname">Kota tujuan pengiriman (boleh dikosongkan)<input id="custCity" placeholder="Contoh: Balikpapan" maxlength="60"></label>
   <div id="cartWarn" class="warn"></div>
   <button id="sendWa" class="wa">Kirim pesanan ke WhatsApp</button>
   <p class="cartnote">Anda akan diarahkan ke WhatsApp dengan pesan yang sudah tertulis. Tinggal tekan kirim. Admin akan mengonfirmasi stok dan total akhir.</p>
@@ -135,8 +137,8 @@ const closeCart = () => $('cart').classList.add('hid');
 function syncPageInput(id) { const el = document.querySelector(`[data-qty="${CSS.escape(id)}"]`); if (el && document.activeElement !== el) el.value = qtys.get(id) || ''; }
 function sendWa() {
   const items = cartItems(); if (!items.length || items.some(x => x.warn)) return;
-  const who = $('custName').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
-  const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal: ${rp(sum)}\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
+  const who = $('custName').value.trim(), city = $('custCity').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
+  const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}${city ? 'Kirim ke: ' + city + '\n' : ''}\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal barang: ${rp(sum)} (belum termasuk ongkir)\nMohon info ongkos kirim / ekspedisinya ya.\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 $('cbOpen').addEventListener('click', openCart); $('cartClose').addEventListener('click', closeCart); $('sendWa').addEventListener('click', sendWa);

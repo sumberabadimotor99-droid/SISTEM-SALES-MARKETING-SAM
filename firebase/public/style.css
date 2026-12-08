@@ -94,3 +94,6 @@ body{padding-bottom:76px}
 .wa{width:100%;background:#25d366;color:#052e16;font-weight:800;font-size:18px;padding:16px;border-radius:12px;border:0;margin-top:8px}
 .wa:disabled{background:#ccc;color:#777}
 .cartnote{font-size:13px;color:var(--mute)}.clear{background:none;color:var(--red);border:0;text-decoration:underline;font-size:14px}
+
+.shipnote{background:var(--red-l);border-left:4px solid var(--red);padding:10px 12px;font-size:14px;margin:0 0 10px;border-radius:6px}
+.cartname+.cartname{margin-top:10px}
