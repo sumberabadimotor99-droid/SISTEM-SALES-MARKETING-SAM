@@ -28,3 +28,12 @@ Koreksi yang dikonfirmasi pemilik (salah ketik / baris salinan di PDF) ada di `C
 ```bash
 npm test
 ```
+
+## Deploy
+Butuh hosting yang menjalankan Node 22 atau Docker, dengan **penyimpanan permanen** (database SQLite disimpan di file).
+- Docker: `docker build -t harga-grosir .` lalu
+  `docker run -d -p 3000:3000 -v grosir-data:/data -e ADMIN_PASSWORD='password-kuat' harga-grosir`
+- Tanpa Docker: `ADMIN_PASSWORD='password-kuat' DB_FILE=/var/lib/grosir/grosir.db TRUST_PROXY=1 npm start`
+- Di Railway/Render/Fly: pakai `Dockerfile` ini, pasang volume di `/data`, set `ADMIN_PASSWORD`, health check ke `/healthz`.
+- Pasang HTTPS (hampir semua hosting sudah menyediakan). `TRUST_PROXY=1` hanya dipakai jika server berada di belakang proxy hosting; cookie login otomatis `Secure` bila proxy mengirim `X-Forwarded-Proto: https`.
+- Jangan jalankan lebih dari satu instance (sesi login disimpan di memori).

@@ -128,3 +128,7 @@ test('POST tanpa content-type JSON ditolak (anti-CSRF form)', () => withServer(a
   const r = await fetch(c.base + '/api/login', { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: '{"password":"rahasia"}' });
   assert.equal(r.status, 415);
 }));
+
+test('healthz untuk pengecekan hosting', () => withServer(async (c) => {
+  assert.deepEqual((await c.j('/api/healthz')).body, { ok: true });
+}));

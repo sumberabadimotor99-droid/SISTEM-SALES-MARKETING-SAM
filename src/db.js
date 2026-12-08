@@ -21,7 +21,7 @@ const PRODUCTS_DDL = (name) => `
 
 function names(db, table) { return db.prepare(`PRAGMA table_info(${table})`).all().map((c) => c.name); }
 
-function openDb(file = path.join(__dirname, '..', 'data', 'grosir.db')) {
+function openDb(file = process.env.DB_FILE || path.join(__dirname, '..', 'data', 'grosir.db')) {
   if (file !== ':memory:') fs.mkdirSync(path.dirname(file), { recursive: true });
   const db = new DatabaseSync(file);
   db.exec(`

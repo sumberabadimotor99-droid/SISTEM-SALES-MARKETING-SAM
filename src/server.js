@@ -75,6 +75,7 @@ function createServer(db, { adminPassword }) {
     const [, a, b, c] = parts; const m = req.method;
     if (m !== 'GET' && !/^application\/json/.test(req.headers['content-type'] || '')) throw new HttpError(415, 'Content-Type harus application/json');
 
+    if (a === 'healthz' && m === 'GET') return json(res, 200, { ok: true });
     if (a === 'catalog' && m === 'GET') return json(res, 200, catalog());
 
     if (a === 'price' && m === 'GET') {
@@ -95,7 +96,7 @@ function createServer(db, { adminPassword }) {
     }
 
     if (a === 'login' && m === 'POST') {
-      const ip = req.socket.remoteAddress; const f = fails.get(ip);
+      const ip = (process.env.TRUST_PROXY === '1' && String(req.headers['x-forwarded-for'] || '').split(',').pop().trim()) || req.socket.remoteAddress; const f = fails.get(ip);
       if (f && f.n >= MAX_FAILS && f.until > Date.now()) throw new HttpError(429, 'Terlalu banyak percobaan, coba lagi nanti');
       const body = await readBody(req);
       if (!crypto.timingSafeEqual(sha(body.password), sha(adminPassword))) {
