@@ -12,10 +12,11 @@
   <span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan</span></span>
 </header>
 <main>
-  <input id="q" type="search" placeholder="Cari produk, mis. 80/90-14, supra, revol, aerox" style="width:100%;font-size:16px">
+  <input id="q" type="search" placeholder="🔍 Cari barang, ketik ukuran atau nama (mis. 80/90-14, supra, revol)" style="width:100%;font-size:16px">
+  <ol class="steps" id="steps"><li><b>Pilih merek</b> di bawah</li><li><b>Ketik jumlah</b> beli di kolom "Jumlah"</li><li><b>Total harga</b> muncul sendiri</li></ol>
   <div class="tabs" id="tabs"></div>
   <div class="tabs sub" id="subtabs"></div>
-  <p class="note">Harga dalam Rupiah. Isi kolom <b>Jml</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan langsung tampil di halaman ini. <span class="sub-note" id="upd"></span></p>
+  <p class="note">Harga bisa berubah sewaktu-waktu dan langsung tampil di halaman ini. <span class="sub-note" id="upd"></span></p>
   <div id="list"></div>
 </main>
 <footer class="bot">WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
@@ -23,47 +24,61 @@
 import { db, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
 import { collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
-let data = { categories: [] }, tab = 'all', sub = 'all', prev = new Map(), qtys = new Map(), openOverride = new Map();
+let data = { categories: [] }, tab = null, sub = 'all', prev = new Map(), qtys = new Map(), openOverride = new Map();
 const brandOf = c => c.brand || 'Lainnya';
 const catLabel = c => c.name.replace(/^(Luminaire|Scorch) - /, '');
-const BRAND_LABEL = { Kingland: 'Kingland · Ban Luar', HOT53: 'HOT53 · Gear Set', Pertoasia: 'Pertoasia · Oli & Pelumas', Shell: 'Shell Advance', Gentire: 'Gentire · Ban Dalam', Luminaire: 'Luminaire · Shockbreaker', Scorch: 'Scorch · Shockbreaker' };
+const BRAND_DESC = { Kingland: 'Ban luar motor (tube & tubeless)', HOT53: 'Gear set motor', Pertoasia: 'Oli mesin, minyak rem, grease, coolant', Shell: 'Oli Shell Advance', Gentire: 'Ban dalam motor', Luminaire: 'Shockbreaker (peredam kejut)', Scorch: 'Shockbreaker (peredam kejut)' };
 const AUTO_OPEN_MAX = 80;   // pilihan dengan <= 80 item langsung terbuka
+
 const unitLabel = (c, i) => c.unit === 'dus' && i.pack_unit ? `/${i.pack_unit}` : '';
-const packInfo = (c, i) => c.unit === 'dus' && i.pack_size > 0 && i.pack_unit && i.pack_unit !== 'dus' ? `isi ${i.pack_size} ${i.pack_unit}/dus` : '';
+const packInfo = (c, i) => c.unit === 'dus' && i.pack_size > 0 && i.pack_unit && i.pack_unit !== 'dus' ? `1 dus = ${i.pack_size} ${i.pack_unit}` : '';
+// Judul kolom dengan bahasa sehari-hari
+const lowHeader = (c, has5) => !has5 ? `Harga<br><small>beli min. ${c.qty_low} ${c.unit}</small>` : c.qty_low >= 5 ? `Beli ${c.qty_low} ${c.unit}<br><small>ke atas</small>` : `Beli ${c.qty_low}${c.qty_low < 4 ? '–4' : ''} ${c.unit}`;
 function totalHtml(c, i, n) {
   if (!n) return '';
-  if (n < c.qty_low) return `<span class="warn">min. ${c.qty_low} ${c.unit}</span>`;
+  if (n < c.qty_low) return `<span class="warn">Minimal beli ${c.qty_low} ${c.unit}</span>`;
   const unit = n >= 5 && i.price_5 != null ? i.price_5 : i.price_1;
-  if (c.unit === 'dus' && i.pack_size === 0) return '<span class="warn">isi/dus ?</span>';
-  return rp(unit * (c.unit === 'dus' ? i.pack_size : 1) * n);
+  if (c.unit === 'dus' && i.pack_size === 0) return '<span class="warn">Hubungi kami</span>';
+  return 'Total<br>' + rp(unit * (c.unit === 'dus' ? i.pack_size : 1) * n);
 }
 function render(flash = new Set()) {
   const term = $('q').value.trim().toLowerCase();
   const brands = [...new Set(data.categories.map(brandOf))];
-  if (tab !== 'all' && !brands.includes(tab)) tab = 'all';
-  const inBrand = data.categories.filter(c => tab === 'all' || brandOf(c) === tab);
+  if (tab && !brands.includes(tab)) tab = null;
+  const inBrand = data.categories.filter(c => tab && brandOf(c) === tab);
   if (sub !== 'all' && !inBrand.some(c => c.id === sub)) sub = 'all';
-  $('tabs').innerHTML = ['all', ...brands].map(b => `<button class="${tab === b ? 'on' : ''}" data-tab="${esc(b)}">${b === 'all' ? 'Semua merek' : esc(BRAND_LABEL[b] || b)}</button>`).join('');
-  const showSub = tab !== 'all' && inBrand.length > 1 && !term;
-  $('subtabs').innerHTML = showSub ? [['all', 'Semua ' + tab], ...inBrand.map(c => [c.id, catLabel(c)])].map(([id, n]) => `<button class="${sub === id ? 'on' : ''}" data-sub="${esc(id)}">${esc(n)}</button>`).join('') : '';
-  const selected = term ? data.categories : inBrand.filter(c => sub === 'all' || c.id === sub);
+  const searching = !!term, landing = !tab && !searching;
+
+  // Langkah 1: pilih merek (kartu besar). Setelah memilih: tombol kembali.
+  if (landing) {
+    $('tabs').className = 'cards';
+    $('tabs').innerHTML = brands.map(b => `<button class="card" data-tab="${esc(b)}"><span class="bn">${esc(b)}</span><span class="bd">${esc(BRAND_DESC[b] || '')}</span><span class="bc">${data.categories.filter(c => brandOf(c) === b).reduce((n, c) => n + c.items.length, 0)} produk</span></button>`).join('');
+  } else {
+    $('tabs').className = 'backbar';
+    $('tabs').innerHTML = `<button class="back" data-back="1">← ${searching ? 'Kembali' : 'Pilih merek lain'}</button><span class="bt">${searching ? 'Hasil pencarian' : esc(tab)}</span>`;
+  }
+  $('steps').style.display = landing ? '' : 'none';
+  const showSub = !!tab && inBrand.length > 1 && !searching;
+  $('subtabs').innerHTML = showSub ? '<div class="subhint">Pilih jenis barang:</div>' + [['all', 'Semua ' + tab], ...inBrand.map(c => [c.id, catLabel(c)])].map(([id, n]) => `<button class="${sub === id ? 'on' : ''}" data-sub="${esc(id)}">${esc(n)}</button>`).join('') : '';
+
+  const selected = searching ? data.categories : inBrand.filter(c => sub === 'all' || c.id === sub);
   const total = selected.reduce((n, c) => n + c.items.length, 0);
-  const autoOpen = !!term || (tab !== 'all' && (sub !== 'all' || total <= AUTO_OPEN_MAX));
+  const autoOpen = searching || (!!tab && (sub !== 'all' || total <= AUTO_OPEN_MAX));
   const html = selected.map(c => {
     const items = c.items.filter(i => !term || `${i.name} ${i.variant} ${i.code} ${c.name} ${c.brand}`.toLowerCase().includes(term));
     if (!items.length) return '';
     const has5 = c.items.some(i => i.price_5 != null);
     const open = openOverride.has(c.id) ? openOverride.get(c.id) : autoOpen;
-    const title = tab !== 'all' && !term ? catLabel(c) : c.name;
+    const title = tab && !searching ? catLabel(c) : c.name;
     return `<details class="cat" data-cat="${esc(c.id)}" ${open ? 'open' : ''}><summary>${esc(title)} <span class="brand">${esc(c.brand)}</span><span class="cnt">${items.length} item</span></summary>
-      <div class="scroll"><table><tr><th>Produk</th><th class="n">Min. ${c.qty_low} ${c.unit}</th>${has5 ? `<th class="n">Min. 5 ${c.unit}</th>` : ''}<th class="n">Jml ${c.unit}</th><th class="n hide-s">Total</th></tr>
+      <div class="scroll"><table><tr><th>Produk</th><th class="n">${lowHeader(c, has5)}</th>${has5 ? `<th class="n">Beli 5 ${c.unit}<br><small>ke atas</small></th>` : ''}<th class="n">Jumlah<br><small>${c.unit}</small></th><th class="n hide-s">Total</th></tr>
       ${items.map(i => { const n = qtys.get(i.id) || ''; const info = [i.code, packInfo(c, i)].filter(Boolean).join(' · ');
         return `<tr data-id="${esc(i.id)}" class="${flash.has(i.id) ? 'flash' : ''}"><td><div class="nm">${esc(i.name)}</div>${i.variant ? `<div class="sub">${esc(i.variant)}</div>` : ''}${info ? `<div class="sub">${esc(info)}</div>` : ''}</td>
         <td class="n p1">${rp(i.price_1)}<small class="u">${unitLabel(c, i)}</small></td>${has5 ? `<td class="n p5">${i.price_5 != null ? rp(i.price_5) + `<small class="u">${unitLabel(c, i)}</small>` : '-'}</td>` : ''}
-        <td class="n"><input class="q" type="number" min="1" inputmode="numeric" value="${n}" data-qty="${esc(i.id)}"><div class="tot-s" data-s="${esc(i.id)}">${totalHtml(c, i, n)}</div></td><td class="n tot hide-s" data-t="${esc(i.id)}">${totalHtml(c, i, n)}</td></tr>`; }).join('')}
+        <td class="n"><input class="q" type="number" min="1" inputmode="numeric" placeholder="0" value="${n}" data-qty="${esc(i.id)}"><div class="tot-s" data-s="${esc(i.id)}">${totalHtml(c, i, n)}</div></td><td class="n tot hide-s" data-t="${esc(i.id)}">${totalHtml(c, i, n)}</td></tr>`; }).join('')}
       </table></div></details>`;
   }).join('');
-  $('list').innerHTML = html || `<div class="empty">${data.categories.length ? 'Tidak ada produk yang cocok.' : 'Katalog belum diisi.'}</div>`;
+  $('list').innerHTML = landing ? (data.categories.length ? '' : '<div class="empty">Katalog belum diisi.</div>') : (html || '<div class="empty">Tidak ada produk yang cocok. Coba kata lain, misalnya hanya ukuran atau mereknya.</div>');
   const last = data.categories.map(c => c.updated_at).filter(Boolean).sort().pop();
   $('upd').textContent = last ? 'Harga diperbarui: ' + fmtTime(last) : '';
 }
@@ -84,7 +99,8 @@ function update(snap) {
 }
 document.addEventListener('input', e => { if (e.target.id === 'q') render(); else if (e.target.dataset.qty) setQty(e.target.dataset.qty, e.target.value); });
 document.addEventListener('click', e => {
-  if (e.target.dataset.tab) { tab = e.target.dataset.tab; sub = 'all'; openOverride.clear(); render(); }
+  const card = e.target.closest('[data-tab]'); if (card) { tab = card.dataset.tab; sub = 'all'; openOverride.clear(); render(); window.scrollTo(0, 0); }
+  if (e.target.closest('[data-back]')) { tab = null; sub = 'all'; $('q').value = ''; openOverride.clear(); render(); window.scrollTo(0, 0); }
   if (e.target.dataset.sub) { sub = e.target.dataset.sub; openOverride.clear(); render(); }
   const sm = e.target.closest('summary'); if (sm) { const d = sm.parentElement; openOverride.set(d.dataset.cat, !d.open); }
 });

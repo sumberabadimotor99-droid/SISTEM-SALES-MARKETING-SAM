@@ -57,3 +57,21 @@ section.box h2{margin:0 0 10px;font-size:16px}
 td.ed input{width:100%;padding:6px 8px;border-radius:6px} td.ed input.num{width:104px;text-align:right}
 tr.changed td{background:var(--red-l)}
 .hist{font-size:13px;max-height:260px;overflow:auto} .hist div{padding:5px 0;border-bottom:1px solid var(--line)}
+
+/* ---- tampilan ramah pengguna awam ---- */
+body{font-size:16px}
+table{font-size:15.5px} th{font-size:12px} th small{font-weight:500;text-transform:none;color:var(--mute);letter-spacing:0}
+td .sub{font-size:13px} td small.u{font-size:12.5px} td input.q{width:78px;font-size:16px;padding:9px 8px;border-width:2px}
+td.tot{font-size:14.5px;line-height:1.25} td.tot .warn,.tot-s .warn{color:var(--red);font-weight:700;font-size:13px}
+.steps{display:flex;gap:10px;flex-wrap:wrap;list-style:none;padding:0;margin:14px 0 10px;counter-reset:s}
+.steps li{counter-increment:s;flex:1;min-width:150px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:15px}
+.steps li::before{content:counter(s);display:inline-block;width:24px;height:24px;line-height:24px;text-align:center;border-radius:50%;background:var(--red);color:#fff;font-weight:800;margin-right:8px}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin:6px 0 16px}
+.cards .card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px;background:#fff;color:var(--ink);border:2px solid var(--ink);border-left:8px solid var(--red);border-radius:12px;padding:16px;min-height:112px}
+.cards .card:hover{background:var(--red-l)} .card .bn{font-size:20px;font-weight:800} .card .bd{font-size:14px;font-weight:500;color:var(--ink2)} .card .bc{margin-top:auto;font-size:13px;font-weight:600;color:var(--red)}
+.backbar{display:flex;align-items:center;gap:12px;margin:10px 0}
+.backbar .back{background:var(--ink);padding:11px 16px;font-size:15px} .backbar .bt{font-size:20px;font-weight:800}
+.tabs.sub{align-items:center} .subhint{width:100%;font-size:14px;color:var(--ink2);font-weight:600}
+.tabs.sub button{padding:9px 14px;font-size:14.5px;font-weight:600}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}.cards .card{min-height:104px;padding:12px}.card .bn{font-size:17px}.steps li{min-width:100%}
+  td input.q{width:62px;font-size:16px} th,td{font-size:13px} .tot-s{font-size:12.5px!important;line-height:1.25}}
