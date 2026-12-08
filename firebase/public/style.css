@@ -104,3 +104,4 @@ body{padding-bottom:76px}
 
 .cartname select{width:100%;margin-top:6px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff}
 .wa:hover:not(:disabled),.cartbar button:hover{background:#1fb855}
+.shipnote.pay{background:#f3f3f3;border-left-color:var(--ink)}

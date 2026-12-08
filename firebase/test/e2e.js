@@ -98,7 +98,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/cart-form.png' });
   await mob.click('#sendWa');
   const wa = await mob.evaluate(() => window.__wa); assert.ok(wa.startsWith('https://wa.me/6282225238243?text='));
-  const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Kec\. Balikpapan Selatan/); assert.match(txt, /Kel\/Desa Sepinggan/); assert.match(txt, /Kota Balikpapan, Kalimantan Timur 76114/); assert.match(txt, /No\. HP: 0812 3456 7890/); assert.match(txt, /ALAMAT PENGIRIMAN:\nJl\. Mawar/); assert.match(txt, /Total barang: Rp .*belum termasuk ongkir/); assert.match(txt, /info ongkos kirim/); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
+  const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Kec\. Balikpapan Selatan/); assert.match(txt, /Kel\/Desa Sepinggan/); assert.match(txt, /Kota Balikpapan, Kalimantan Timur 76114/); assert.match(txt, /No\. HP: 0812 3456 7890/); assert.match(txt, /ALAMAT PENGIRIMAN:\nJl\. Mawar/); assert.match(txt, /Total barang: Rp .*belum termasuk ongkir/); assert.match(txt, /info ongkos kirim/); assert.match(txt, /pembayaran harus lunas/); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
   await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
   await mob.reload(); await mob.waitForSelector('.cards .card'); assert.match(await mob.textContent('#cbCount'), /1 barang/, 'pesanan tersimpan setelah refresh');
   console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi, alamat & HP wajib), ubah/hapus, tersimpan');
