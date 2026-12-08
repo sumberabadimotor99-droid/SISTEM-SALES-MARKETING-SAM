@@ -16,7 +16,7 @@ Waktu pengerjaan sekitar 20-30 menit, cukup sekali.
 ## 3. Isi pengaturan di kode
 1. Di **Project settings** (ikon roda gigi) > **Your apps** > ikon web `</>` > daftarkan aplikasi (Hosting tidak perlu dicentang). Salin blok `firebaseConfig`.
 2. Tempel nilainya ke `firebase/public/firebase-config.js` (apiKey, authDomain, projectId, appId). Nilai ini bukan rahasia.
-3. Buka `firebase/firestore.rules`, ganti `GANTI_DENGAN_UID_ADMIN` dengan UID admin dari langkah 2.3. **Ini yang membuat hanya kamu yang bisa mengubah harga.**
+3. Buka `firebase/firestore.rules`, ganti UID di baris `request.auth.uid == '...'` dengan UID admin dari langkah 2.3. **Ini yang membuat hanya kamu yang bisa mengubah harga.**
 
 ## 4. Deploy
 Di komputer dengan Node.js 18+ (folder `firebase/` dari repo ini):

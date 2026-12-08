@@ -11,7 +11,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
 
 (async () => {
   const admin = await signUp('admin@toko.test', 'rahasia123'); const stranger = await signUp('orang@toko.test', 'rahasia123');
-  const rules = fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8').replace('GANTI_DENGAN_UID_ADMIN', admin.localId);
+  const rules = fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8').replace(/request\.auth\.uid == '[^']*'/, `request.auth.uid == '${admin.localId}'`);
   assert.equal((await post(`${FS}/emulator/v1/projects/demo-grosir:securityRules`, { rules: { files: [{ name: 'firestore.rules', content: rules }] } }, 'PUT')).status, 200);
   const doc = (p) => `${FS}/v1/projects/demo-grosir/databases/(default)/documents/${p}`;
   // aturan keamanan: orang asing tidak bisa menulis, siapa pun bisa membaca
