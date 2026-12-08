@@ -24,7 +24,7 @@ test('katalog publik berisi semua kategori dari kedua price list', () => withSer
   const r = await c.j('/api/catalog');
   assert.deepEqual(r.body.categories.slice(0, 3).map((x) => x.items.length), [27, 32, 5]);
   assert.equal(r.body.categories.length, 27);
-  assert.equal(r.body.categories.reduce((n, x) => n + x.items.length, 0), 600);
+  assert.equal(r.body.categories.reduce((n, x) => n + x.items.length, 0), 597);
   const it = r.body.categories[1].items.find((i) => i.name.includes('KJ/KT 70/90-14'));
   assert.equal(it.price_1, 167000); assert.equal(it.price_5, 162000);
 }));
@@ -52,6 +52,12 @@ test('shockbreaker: hanya 1 harga (tanpa tier 5), isi per dus dari PDF, typo 1.5
   assert.ok(sh.flatMap((x) => x.items).every((i) => i.price_5 == null));
   const crf = cats.flatMap((x) => x.items).find((i) => i.name === 'CRF 150' && i.price_1 > 1000000);
   assert.equal(crf.price_1, 1565000);
+  // tabel Scorch "As + Tabung": baris salinan berharga 76.000/115.000 dibuang, XEON RC disamakan dengan X RIDE
+  const tab = sh.find((x) => x.name === 'Scorch - As + Tabung Peredam Kejut Depan').items;
+  assert.equal(tab.length, 56); assert.ok(tab.every((i) => i.price_1 !== 76000 && i.price_1 !== 115000));
+  assert.deepEqual(['X RIDE', 'XEON RC', 'VIXION NEW', 'WIN'].map((n) => tab.filter((i) => i.name === n).map((i) => i.price_1)), [[190000], [190000], [380000], [253000]]);
+  // GL 100 & STYLO 160: isi per dus tidak tertulis -> dihitung per dus
+  for (const [n, price] of [['GL 100', 208800], ['STYLO 160', 120500]]) { const g = cats.flatMap((x) => x.items).find((i) => i.name === n && i.price_1 === price); assert.equal(g.pack_size, 1); assert.equal(g.pack_unit, 'dus'); }
   const first = sh[0].items[0]; assert.equal(first.pack_size, 20); assert.equal(first.pack_unit, 'set'); assert.equal(first.price_1, 106200);
 }));
 

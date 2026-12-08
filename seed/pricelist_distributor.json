@@ -2175,8 +2175,8 @@
     "name": "GL 100",
     "variant": "",
     "code": "",
-    "pack_size": 0,
-    "pack_unit": "",
+    "pack_size": 1,
+    "pack_unit": "dus",
     "price_1": 208800,
     "price_5": null
    },
@@ -2616,8 +2616,8 @@
     "name": "STYLO 160",
     "variant": "",
     "code": "",
-    "pack_size": 0,
-    "pack_unit": "",
+    "pack_size": 1,
+    "pack_unit": "dus",
     "price_1": 120500,
     "price_5": null
    },
@@ -4772,39 +4772,12 @@
     "price_5": null
    },
    {
-    "name": "VIXION NEW",
-    "variant": "",
-    "code": "",
-    "pack_size": 5,
-    "pack_unit": "set",
-    "price_1": 115000,
-    "price_5": null
-   },
-   {
-    "name": "WIN",
-    "variant": "",
-    "code": "",
-    "pack_size": 5,
-    "pack_unit": "set",
-    "price_1": 115000,
-    "price_5": null
-   },
-   {
-    "name": "X RIDE",
-    "variant": "",
-    "code": "",
-    "pack_size": 5,
-    "pack_unit": "set",
-    "price_1": 76000,
-    "price_5": null
-   },
-   {
     "name": "XEON RC",
     "variant": "",
     "code": "",
     "pack_size": 5,
     "pack_unit": "set",
-    "price_1": 76000,
+    "price_1": 190000,
     "price_5": null
    }
   ]

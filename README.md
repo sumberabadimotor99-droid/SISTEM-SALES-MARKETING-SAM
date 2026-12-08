@@ -8,7 +8,7 @@ ADMIN_PASSWORD='ganti-password-kuat' npm start   # Node.js >= 22, tanpa dependen
 ```
 Tanpa `ADMIN_PASSWORD`, server membuat password sementara dan menampilkannya di log. Data tersimpan di `data/grosir.db` (SQLite). Saat start, kategori dari `seed/*.json` yang belum ada otomatis diimpor (kategori yang sudah ada tidak ditimpa). Database versi lama dimigrasi otomatis.
 
-## Isi katalog (600 item, 27 kategori)
+## Isi katalog (597 item, 27 kategori)
 - **Ban Luar Motor** (Tube, Tubeless) dan **Gear Set**: `seed/pricelist.json`
 - **Oli & Pelumas, Cairan & Grease, Oli Shell Advance, Ban Dalam, Shockbreaker Luminaire/Scorch**: `seed/pricelist_distributor.json`
 
@@ -22,7 +22,7 @@ Tambah/ubah/hapus item, tambah kategori, kosongkan harga 5 (untuk item satu harg
 pdftotext -layout PRICELIST_BAN_DAN_GEAR_SET.pdf a.txt && python3 scripts/parse_pricelist.py a.txt
 pdftotext -layout "PRICELIST GROSIR.pdf" b.txt      && python3 scripts/parse_distributor.py b.txt
 ```
-Kedua skrip mencetak baris `PERIKSA` / `ANOMALI` untuk angka yang janggal, dan `parse_distributor.py` memvalidasi jumlah baris terhadap jumlah harga di teks PDF. Koreksi salah ketik yang sudah dikonfirmasi ada di `CORRECTIONS` pada `parse_pricelist.py`. Untuk memuat seed baru, hapus `data/` lalu jalankan ulang server.
+Koreksi yang dikonfirmasi pemilik (salah ketik / baris salinan di PDF) ada di `CORRECTIONS` pada `parse_pricelist.py` dan blok "Koreksi" pada `parse_distributor.py`. Kedua skrip mencetak baris `PERIKSA` / `ANOMALI` untuk angka yang janggal, dan `parse_distributor.py` memvalidasi jumlah baris terhadap jumlah harga di teks PDF. Koreksi salah ketik yang sudah dikonfirmasi ada di `CORRECTIONS` pada `parse_pricelist.py`. Untuk memuat seed baru, hapus `data/` lalu jalankan ulang server.
 
 ## Tes
 ```bash

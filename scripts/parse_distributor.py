@@ -125,7 +125,7 @@ for r in recs:
     prices = PRICE.findall(text)
     assert len(prices) == 1, f'harga tidak tepat 1: {text}'
     q = QTY.search(text)
-    if not q: print('PERIKSA isi per dus tidak tertulis di PDF:', ' '.join(text.split()))
+    if not q: print('CATATAN isi per dus tidak tertulis di PDF, dihitung harga per dus:', ' '.join(text.split()))
     cells = [c.strip() for c in re.split(r'\s*\|\s*', text) if c.strip()]
     cells = [c for c in cells if not re.fullmatch(r'Rp', c) and not re.fullmatch(r'[\d.]+', c) or c == cells[0]]
     num = cells[0]
@@ -140,8 +140,19 @@ for r in recs:
     catname = f"{r['brand']} - {r['sub']}"
     c = cat(catname, f"Shockbreaker {r['brand']}", r['brand'])
     c['items'].append({'name': name if not code else code, 'variant': (name + (' ' + variant if variant else '')) if code and name != code else variant,
-                       'code': code, 'pack_size': int(q.group(1)) if q else 0, 'pack_unit': q.group(2).lower() if q else '', 'price_1': rp(prices[0]), 'price_5': None})
+                       'code': code, 'pack_size': int(q.group(1)) if q else 1, 'pack_unit': q.group(2).lower() if q else 'dus', 'price_1': rp(prices[0]), 'price_5': None})
 checks.append(('shock: baris vs harga', len(recs), sum(len(PRICE.findall(l)) for l in shock)))
+
+# ---------- Koreksi yang dikonfirmasi pemilik ----------
+# Tabel Scorch "As + Tabung" baris 56-59 di PDF memakai harga tabel "As Peredam Kejut Depan" (Rp115.000 / Rp76.000).
+# Nama VIXION NEW, WIN, X RIDE sudah ada di baris 51-55 dengan harga benar -> baris salinan dibuang.
+# XEON RC selalu sama harga dengan X RIDE di semua tabel lain -> diisi Rp190.000 (harga X RIDE di tabel ini). Mohon dikonfirmasi.
+_c = cats['Scorch - As + Tabung Peredam Kejut Depan']['items']
+_drop = {('VIXION NEW', 115000), ('WIN', 115000), ('X RIDE', 76000)}
+_n = len(_c); _c[:] = [i for i in _c if (i['name'], i['price_1']) not in _drop]
+assert _n - len(_c) == 3, 'baris salinan tidak ditemukan'
+for i in _c:
+    if i['name'] == 'XEON RC' and i['price_1'] == 76000: i['price_1'] = 190000; print('KOREKSI XEON RC (As + Tabung): 76.000 -> 190.000 (disamakan dengan X RIDE)')
 
 # ---------- Validasi & laporan ----------
 ok = True

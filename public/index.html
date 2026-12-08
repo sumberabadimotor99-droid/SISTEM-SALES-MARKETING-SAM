@@ -26,7 +26,7 @@ let data = { categories: [] }, tab = 'all', prev = new Map(), qtys = new Map(), 
 const groupOf = c => c.group_name || 'Lainnya';
 
 const unitLabel = (c, i) => c.unit === 'dus' && i.pack_unit ? `/${i.pack_unit}` : '';
-const packInfo = (c, i) => c.unit === 'dus' && i.pack_size > 0 && i.pack_unit ? `isi ${i.pack_size} ${i.pack_unit}/dus` : '';
+const packInfo = (c, i) => c.unit === 'dus' && i.pack_size > 0 && i.pack_unit && i.pack_unit !== 'dus' ? `isi ${i.pack_size} ${i.pack_unit}/dus` : '';
 function totalHtml(c, i, n) {
   if (!n) return '';
   if (n < c.qty_low) return `<span class="warn">min. ${c.qty_low} ${c.unit}</span>`;
