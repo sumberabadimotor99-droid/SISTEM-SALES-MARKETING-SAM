@@ -1,0 +1,23 @@
+// Inisialisasi Firebase + helper bersama. SDK dimuat dari CDN resmi Google (tanpa build).
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
+import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { getAuth, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { firebaseConfig, useEmulator } from './firebase-config.js';
+
+export const configured = useEmulator || !String(firebaseConfig.projectId).startsWith('GANTI');
+const cfg = useEmulator ? { apiKey: 'demo', projectId: 'demo-grosir', appId: 'demo' } : firebaseConfig;
+export const app = configured ? initializeApp(cfg) : null;
+export const db = app && getFirestore(app);
+export const auth = app && getAuth(app);
+if (useEmulator && app) {
+  connectFirestoreEmulator(db, '127.0.0.1', 8080);
+  connectAuthEmulator(auth, 'http://127.0.0.1:9099', { disableWarnings: true });
+}
+export const $ = (id) => document.getElementById(id);
+export const rp = (n) => (n == null ? '-' : 'Rp ' + Number(n).toLocaleString('id-ID'));
+export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+export const fmtTime = (iso) => (iso ? new Date(iso).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '');
+export const sortCats = (docs) => docs.map((d) => ({ id: d.id, ...d.data() })).sort((a, b) => a.sort - b.sort);
+export function notConfigured(el) {
+  el.innerHTML = '<div class="empty"><b>Firebase belum dikonfigurasi.</b><br>Isi <code>public/firebase-config.js</code> dengan konfigurasi proyek Firebase kamu (lihat PANDUAN.md).</div>';
+}

@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // GANTI dengan UID akun admin (Firebase Console > Authentication > Users > kolom "User UID").
+    function isAdmin() {
+      return request.auth != null && request.auth.uid == 'GANTI_DENGAN_UID_ADMIN';
+    }
+
+    // Price list: semua orang boleh melihat, hanya admin yang boleh mengubah.
+    match /categories/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    // Riwayat perubahan harga: hanya admin.
+    match /history/{id} {
+      allow read, write: if isAdmin();
+    }
+
+    // Selain itu: tertutup.
+  }
+}

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Admin - Harga Grosir</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div id="login" class="hid"><section class="box"><h2>Login Admin</h2>
+  <input id="em" type="email" placeholder="Email" autocomplete="username">
+  <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
+  <button id="btnLogin">Masuk</button><div id="lerr" class="msg err"></div></section></div>
+<div id="cfg" class="hid"></div>
+
+<div id="app" class="hid">
+<header class="top"><div><h1>ADMIN <b>HARGA GROSIR</b></h1><small>Sumber Abadi Motor</small></div>
+  <div><a href="/" style="margin-right:14px">Lihat halaman customer</a><button class="ghost" style="background:transparent;color:#fff;border-color:#fff" id="btnLogout">Keluar</button></div></header>
+<main>
+  <div class="msg" id="msg"></div>
+  <section class="box hid" id="importBox"><h2>Katalog masih kosong</h2>
+    <p style="margin-top:0">Isi katalog awal dari price list (27 kategori, 597 item). Cukup dilakukan sekali.</p><button id="btnImport">Impor price list awal</button></section>
+  <section class="box"><h2>Tambah item</h2>
+    <div class="row"><select id="nCat" class="grow"></select><input id="nName" class="grow" placeholder="Nama produk"><input id="nVar" class="grow" placeholder="Varian / isi (opsional)"></div>
+    <div class="row"><input id="nPack" type="number" min="0" placeholder="Isi per dus" style="width:120px"><input id="nUnit" placeholder="Satuan (botol/pcs/set)" style="width:170px">
+      <input id="nP1" type="number" min="0" placeholder="Harga tier-1"><input id="nP5" type="number" min="0" placeholder="Harga min. 5 (opsional)"><button id="btnAdd">Tambah</button></div>
+    <details><summary style="cursor:pointer;font-weight:600;margin-top:6px">Tambah kategori baru</summary>
+      <div class="row" style="margin-top:8px"><input id="cName" class="grow" placeholder="Nama kategori"><input id="cGroup" class="grow" placeholder="Kelompok (tab), mis. Oli &amp; Pelumas"><input id="cBrand" placeholder="Merek (opsional)">
+      <select id="cUnit"><option value="dus">dipesan per dus (min. 1)</option><option value="pcs">dipesan per pcs (min. 3)</option></select><button id="btnCat" class="dark">Tambah kategori</button></div></details>
+  </section>
+  <section class="box"><h2>Daftar harga</h2>
+    <input id="aq" type="search" placeholder="Cari item untuk diedit…" style="width:100%;margin-bottom:10px">
+    <div id="cats"></div></section>
+  <section class="box"><h2>Riwayat perubahan harga</h2><div class="hist" id="hist"></div></section>
+</main></div>
+<script type="module">
+import { db, auth, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
+import { collection, doc, onSnapshot, query, orderBy, limit, runTransaction, setDoc, writeBatch } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+
+let cats = [], openSet = new Set(), unsubs = [];
+const say = (t, ok) => { $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); $('msg').textContent = t; };
+const nowIso = () => new Date().toISOString();
+const errText = (e) => e && e.code === 'permission-denied' ? 'Akun ini bukan admin (UID belum dimasukkan di firestore.rules).' : (e && e.message) || 'Gagal';
+const int = (v, name, { min = 0, opt = false } = {}) => {
+  if (opt && (v === '' || v == null)) return null;
+  const n = Number(v); if (!Number.isInteger(n) || n < min || n > 1e9) throw new Error(`${name} harus bilangan bulat >= ${min}`); return n;
+};
+const clean = (v, max = 120) => String(v ?? '').trim().slice(0, max);
+const roundPct = (n, pct) => Math.round(n * (1 + pct / 100) / 100) * 100;
+const label = (i) => i.name + (i.variant ? ' ' + i.variant : '');
+
+// ---- operasi data (semua lewat transaksi supaya edit bersamaan tidak saling menimpa) ----
+async function editCategory(catId, fn) {
+  const ref = doc(db, 'categories', catId);
+  await runTransaction(db, async (tx) => {
+    const snap = await tx.get(ref); if (!snap.exists()) throw new Error('Kategori tidak ada');
+    const items = [...snap.data().items]; const logs = [];
+    fn(items, (l) => logs.push(l));
+    tx.update(ref, { items, updated_at: nowIso() });
+    for (const l of logs) tx.set(doc(collection(db, 'history')), { ...l, at: nowIso() });
+  });
+}
+const validate = (f) => {
+  const it = { name: clean(f.name), variant: clean(f.variant), code: clean(f.code, 60), pack_size: int(f.pack_size ?? 1, 'Isi per dus'), pack_unit: clean(f.pack_unit, 20),
+    price_1: int(f.price_1, 'Harga tier-1'), price_5: int(f.price_5, 'Harga min. 5', { opt: true }) };
+  if (!it.name) throw new Error('Nama produk wajib diisi');
+  if (it.price_5 != null && it.price_5 > it.price_1) throw new Error('Harga min. 5 tidak boleh lebih mahal dari harga tier-1');
+  return it;
+};
+const saveItem = (catId, id, f) => { const n = validate(f); return editCategory(catId, (items, log) => {
+  const k = items.findIndex((i) => i.id === id); if (k < 0) throw new Error('Item tidak ditemukan (mungkin sudah dihapus)');
+  const o = items[k]; items[k] = { ...o, ...n, code: o.code ?? '' };   // kode barang tidak diubah dari form
+  if (o.price_1 !== n.price_1 || o.price_5 !== n.price_5) log({ product: label(n), old_1: o.price_1, new_1: n.price_1, old_5: o.price_5, new_5: n.price_5, note: 'Ubah harga' });
+}); };
+const delItem = (catId, id) => editCategory(catId, (items) => { const k = items.findIndex((i) => i.id === id); if (k >= 0) items.splice(k, 1); });
+const addItem = (catId, f) => { const n = validate(f); return editCategory(catId, (items, log) => {
+  items.push({ id: crypto.randomUUID(), code: '', ...n }); log({ product: label(n), old_1: null, new_1: n.price_1, old_5: null, new_5: n.price_5, note: 'Item baru' }); }); };
+const increase = (catId, pct) => editCategory(catId, (items, log) => { items.forEach((o, k) => {
+  const p1 = roundPct(o.price_1, pct), p5 = o.price_5 == null ? null : Math.min(roundPct(o.price_5, pct), p1);
+  items[k] = { ...o, price_1: p1, price_5: p5 };
+  log({ product: label(o), old_1: o.price_1, new_1: p1, old_5: o.price_5, new_5: p5, note: `Penyesuaian ${pct > 0 ? '+' : ''}${pct}%` }); }); });
+async function addCategory(f) {
+  const name = clean(f.name, 80); if (!name) throw new Error('Nama kategori wajib diisi');
+  const id = String((cats.reduce((m, c) => Math.max(m, c.sort), -1) + 1)).padStart(2, '0') + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36);
+  await setDoc(doc(db, 'categories', id), { name, brand: clean(f.brand, 80), group_name: clean(f.group_name, 80), unit: f.unit === 'pcs' ? 'pcs' : 'dus', qty_low: f.unit === 'pcs' ? 3 : 1,
+    sort: cats.reduce((m, c) => Math.max(m, c.sort), -1) + 1, items: [], updated_at: nowIso() });
+}
+async function importSeed() {
+  if (cats.length) throw new Error('Katalog sudah berisi, impor dibatalkan');
+  const seed = await (await fetch('/seed.json', { cache: 'no-store' })).json();
+  const b = writeBatch(db);
+  for (const c of seed) { const { id, ...rest } = c; b.set(doc(db, 'categories', id), { ...rest, updated_at: nowIso() }); }
+  await b.commit(); return seed.length;
+}
+
+// ---- tampilan ----
+function drawCats() {
+  const term = $('aq').value.trim().toLowerCase();
+  $('cats').innerHTML = cats.map(c => {
+    const items = c.items.filter(i => !term || `${i.name} ${i.variant} ${i.code} ${c.name}`.toLowerCase().includes(term));
+    if (!items.length) return '';
+    const open = term || openSet.has(c.id);
+    return `<details class="cat" data-cat="${esc(c.id)}" ${open ? 'open' : ''}><summary>${esc(c.name)} <span class="brand">${esc(c.brand)}</span><span class="cnt">${items.length} item</span></summary>
+    <div class="row" style="padding:10px 10px 0"><input id="pct-${esc(c.id)}" type="number" step="0.1" placeholder="% naik/turun" style="width:130px"><button class="dark" data-inc="${esc(c.id)}">Ubah semua harga kategori ini</button></div>
+    <div class="scroll"><table><tr><th>Produk</th><th>Varian / isi</th><th>Isi/dus</th><th>Tier-1 (${c.qty_low} ${c.unit})</th><th>Min. 5</th><th></th></tr>
+    ${items.map(i => `<tr data-id="${esc(i.id)}" data-cat="${esc(c.id)}"><td class="ed"><input data-f="name" value="${esc(i.name)}"></td><td class="ed"><input data-f="variant" value="${esc(i.variant)}"></td>
+      <td class="ed" style="white-space:nowrap"><input class="num" style="width:64px" data-f="pack_size" type="number" min="0" value="${i.pack_size}"> <input style="width:60px" data-f="pack_unit" value="${esc(i.pack_unit)}"></td>
+      <td class="ed"><input class="num" data-f="price_1" type="number" min="0" value="${i.price_1}"></td><td class="ed"><input class="num" data-f="price_5" type="number" min="0" value="${i.price_5 ?? ''}" placeholder="-"></td>
+      <td style="white-space:nowrap"><button data-save="${esc(i.id)}">Simpan</button> <button class="ghost" data-del="${esc(i.id)}">Hapus</button></td></tr>`).join('')}</table></div></details>`;
+  }).join('') || '<div class="empty">Tidak ada item yang cocok.</div>';
+}
+function onCats(snap) {
+  cats = sortCats(snap.docs);
+  $('importBox').classList.toggle('hid', cats.length > 0);
+  $('nCat').innerHTML = cats.map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+  const a = document.activeElement;
+  if (!(a && a.closest && a.closest('tr[data-id]'))) drawCats();   // jangan timpa baris yang sedang diedit
+}
+function start() {
+  unsubs.push(onSnapshot(collection(db, 'categories'), onCats, e => say(errText(e))));
+  unsubs.push(onSnapshot(query(collection(db, 'history'), orderBy('at', 'desc'), limit(100)), snap => {
+    $('hist').innerHTML = snap.docs.map(d => d.data()).map(x => `<div>${esc(fmtTime(x.at))} · <b>${esc(x.product)}</b>: ${rp(x.old_1)} → ${rp(x.new_1)} / ${rp(x.old_5)} → ${rp(x.new_5)} <i>${esc(x.note)}</i></div>`).join('') || 'Belum ada perubahan.';
+  }, () => { $('hist').textContent = 'Riwayat hanya bisa dilihat oleh admin.'; }));
+}
+const stop = () => { unsubs.forEach(u => u()); unsubs = []; };
+
+if (!configured) { $('cfg').classList.remove('hid'); notConfigured($('cfg')); }
+else onAuthStateChanged(auth, user => {
+  stop(); $('login').classList.toggle('hid', !!user); $('app').classList.toggle('hid', !user);
+  if (user) start();
+});
+const authMsg = (e) => /invalid-credential|wrong-password|user-not-found|invalid-email/.test(e.code || '') ? 'Email atau password salah' : /too-many/.test(e.code || '') ? 'Terlalu banyak percobaan, coba lagi nanti' : (e.message || 'Gagal masuk');
+$('btnLogin').onclick = async () => { try { $('lerr').textContent = ''; await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); $('pw').value = ''; } catch (e) { $('lerr').textContent = authMsg(e); } };
+$('pw').onkeydown = e => e.key === 'Enter' && $('btnLogin').click();
+$('btnLogout').onclick = () => signOut(auth);
+$('aq').oninput = drawCats;
+const run = async (fn, okMsg) => { try { const r = await fn(); say(typeof okMsg === 'function' ? okMsg(r) : okMsg, true); return true; } catch (e) { say(errText(e)); return false; } };
+$('btnAdd').onclick = async () => { if (await run(() => addItem($('nCat').value, { name: $('nName').value, variant: $('nVar').value, pack_size: $('nPack').value || 1, pack_unit: $('nUnit').value, price_1: $('nP1').value, price_5: $('nP5').value }), 'Item ditambahkan')) ['nName','nVar','nPack','nUnit','nP1','nP5'].forEach(i => $(i).value = ''); };
+$('btnCat').onclick = async () => { if (await run(() => addCategory({ name: $('cName').value, brand: $('cBrand').value, group_name: $('cGroup').value, unit: $('cUnit').value }), 'Kategori ditambahkan')) ['cName','cBrand','cGroup'].forEach(i => $(i).value = ''); };
+$('btnImport').onclick = () => run(importSeed, n => `${n} kategori diimpor`);
+document.addEventListener('click', async e => {
+  const sm = e.target.closest('summary'); if (sm && sm.parentElement.dataset.cat) { const id = sm.parentElement.dataset.cat; sm.parentElement.open ? openSet.delete(id) : openSet.add(id); return; }
+  const d = e.target.dataset;
+  if (d.save) { const tr = e.target.closest('tr'); const v = f => tr.querySelector(`[data-f=${f}]`).value;
+    if (await run(() => saveItem(tr.dataset.cat, d.save, { name: v('name'), variant: v('variant'), pack_size: v('pack_size') || 0, pack_unit: v('pack_unit'), price_1: v('price_1'), price_5: v('price_5') }), 'Tersimpan')) { document.activeElement.blur(); drawCats(); } }
+  if (d.del && confirm('Hapus item ini dari price list?')) { const tr = e.target.closest('tr'); await run(() => delItem(tr.dataset.cat, d.del), 'Item dihapus'); }
+  if (d.inc) { const p = Number($('pct-' + d.inc).value); const c = cats.find(x => x.id === d.inc);
+    if (!p || p < -50 || p > 100) return say('Isi persentase antara -50 dan 100 (negatif untuk turun)');
+    if (confirm(`Ubah SEMUA harga di "${c.name}" sebesar ${p > 0 ? '+' : ''}${p}%? (dibulatkan ke Rp100)`)) await run(() => increase(d.inc, p), `${c.items.length} item diperbarui`); }
+});
+document.addEventListener('input', e => { const tr = e.target.closest('tr[data-id]'); if (tr) tr.classList.add('changed'); });
+</script>
+</body>
+</html>

@@ -37,3 +37,6 @@ Butuh hosting yang menjalankan Node 22 atau Docker, dengan **penyimpanan permane
 - Di Railway/Render/Fly: pakai `Dockerfile` ini, pasang volume di `/data`, set `ADMIN_PASSWORD`, health check ke `/healthz`.
 - Pasang HTTPS (hampir semua hosting sudah menyediakan). `TRUST_PROXY=1` hanya dipakai jika server berada di belakang proxy hosting; cookie login otomatis `Secure` bila proxy mengirim `X-Forwarded-Proto: https`.
 - Jangan jalankan lebih dari satu instance (sesi login disimpan di memori).
+
+## Versi Firebase (gratis, tanpa server)
+Folder `firebase/` berisi versi yang berjalan di Firebase Hosting + Firestore + Authentication (paket Spark gratis), dengan tampilan dan fitur yang sama. Lihat `firebase/PANDUAN.md`. Versi Node + SQLite di atas tetap ada sebagai alternatif bila kamu punya server sendiri.

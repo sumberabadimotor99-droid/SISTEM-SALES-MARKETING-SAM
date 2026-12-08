@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Price List Grosir - Sumber Abadi Motor</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div><h1>SUMBER ABADI <b>MOTOR</b></h1><small>Price List Grosir · Samarinda</small></div>
+  <span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan</span></span>
+</header>
+<main>
+  <input id="q" type="search" placeholder="Cari produk, mis. 80/90-14, supra, revol, aerox" style="width:100%;font-size:16px">
+  <div class="tabs" id="tabs"></div>
+  <p class="note">Harga dalam Rupiah. Isi kolom <b>Jml</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan langsung tampil di halaman ini. <span class="sub-note" id="upd"></span></p>
+  <div id="list"></div>
+</main>
+<footer class="bot">WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
+<script type="module">
+import { db, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
+import { collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+
+let data = { categories: [] }, tab = 'all', prev = new Map(), qtys = new Map(), openOverride = new Map();
+const groupOf = c => c.group_name || 'Lainnya';
+const unitLabel = (c, i) => c.unit === 'dus' && i.pack_unit ? `/${i.pack_unit}` : '';
+const packInfo = (c, i) => c.unit === 'dus' && i.pack_size > 0 && i.pack_unit && i.pack_unit !== 'dus' ? `isi ${i.pack_size} ${i.pack_unit}/dus` : '';
+function totalHtml(c, i, n) {
+  if (!n) return '';
+  if (n < c.qty_low) return `<span class="warn">min. ${c.qty_low} ${c.unit}</span>`;
+  const unit = n >= 5 && i.price_5 != null ? i.price_5 : i.price_1;
+  if (c.unit === 'dus' && i.pack_size === 0) return '<span class="warn">isi/dus ?</span>';
+  return rp(unit * (c.unit === 'dus' ? i.pack_size : 1) * n);
+}
+function render(flash = new Set()) {
+  const term = $('q').value.trim().toLowerCase();
+  const groups = [...new Set(data.categories.map(groupOf))];
+  if (tab !== 'all' && !groups.includes(tab)) tab = 'all';
+  $('tabs').innerHTML = ['all', ...groups].map(g => `<button class="${tab === g ? 'on' : ''}" data-tab="${esc(g)}">${g === 'all' ? 'Semua' : esc(g)}</button>`).join('');
+  const html = data.categories.filter(c => term || tab === 'all' || groupOf(c) === tab).map(c => {
+    const items = c.items.filter(i => !term || `${i.name} ${i.variant} ${i.code} ${c.name} ${c.brand}`.toLowerCase().includes(term));
+    if (!items.length) return '';
+    const has5 = c.items.some(i => i.price_5 != null);
+    const open = openOverride.has(c.id) ? openOverride.get(c.id) : (term || tab !== 'all');
+    return `<details class="cat" data-cat="${esc(c.id)}" ${open ? 'open' : ''}><summary>${esc(c.name)} <span class="brand">${esc(c.brand)}</span><span class="cnt">${items.length} item</span></summary>
+      <div class="scroll"><table><tr><th>Produk</th><th class="n">Min. ${c.qty_low} ${c.unit}</th>${has5 ? `<th class="n">Min. 5 ${c.unit}</th>` : ''}<th class="n">Jml ${c.unit}</th><th class="n hide-s">Total</th></tr>
+      ${items.map(i => { const n = qtys.get(i.id) || ''; const info = [i.code, packInfo(c, i)].filter(Boolean).join(' · ');
+        return `<tr data-id="${esc(i.id)}" class="${flash.has(i.id) ? 'flash' : ''}"><td><div class="nm">${esc(i.name)}</div>${i.variant ? `<div class="sub">${esc(i.variant)}</div>` : ''}${info ? `<div class="sub">${esc(info)}</div>` : ''}</td>
+        <td class="n p1">${rp(i.price_1)}<small class="u">${unitLabel(c, i)}</small></td>${has5 ? `<td class="n p5">${i.price_5 != null ? rp(i.price_5) + `<small class="u">${unitLabel(c, i)}</small>` : '-'}</td>` : ''}
+        <td class="n"><input class="q" type="number" min="1" inputmode="numeric" value="${n}" data-qty="${esc(i.id)}"><div class="tot-s" data-s="${esc(i.id)}">${totalHtml(c, i, n)}</div></td><td class="n tot hide-s" data-t="${esc(i.id)}">${totalHtml(c, i, n)}</td></tr>`; }).join('')}
+      </table></div></details>`;
+  }).join('');
+  $('list').innerHTML = html || `<div class="empty">${data.categories.length ? 'Tidak ada produk yang cocok.' : 'Katalog belum diisi.'}</div>`;
+  const last = data.categories.map(c => c.updated_at).filter(Boolean).sort().pop();
+  $('upd').textContent = last ? 'Harga diperbarui: ' + fmtTime(last) : '';
+}
+function setQty(id, v) {
+  const n = parseInt(v, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id);
+  const c = data.categories.find(c => c.items.some(i => i.id === id)), i = c.items.find(i => i.id === id);
+  const h = totalHtml(c, i, n > 0 ? n : 0);
+  document.querySelectorAll(`[data-t="${CSS.escape(id)}"], [data-s="${CSS.escape(id)}"]`).forEach(el => el.innerHTML = h);
+}
+function update(snap) {
+  data = { categories: sortCats(snap.docs) };
+  const flash = new Set(), now = new Map();
+  for (const c of data.categories) for (const i of c.items) { const k = i.price_1 + '/' + i.price_5; now.set(i.id, k); if (prev.size && prev.get(i.id) !== k) flash.add(i.id); }
+  prev = now;
+  const a = document.activeElement, keep = a && a.dataset && a.dataset.qty, pos = keep ? a.selectionStart : null;
+  render(flash);
+  if (keep) { const el = document.querySelector(`[data-qty="${CSS.escape(keep)}"]`); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} } }
+}
+document.addEventListener('input', e => { if (e.target.id === 'q') render(); else if (e.target.dataset.qty) setQty(e.target.dataset.qty, e.target.value); });
+document.addEventListener('click', e => {
+  if (e.target.dataset.tab) { tab = e.target.dataset.tab; openOverride.clear(); render(); }
+  const sm = e.target.closest('summary'); if (sm) { const d = sm.parentElement; openOverride.set(d.dataset.cat, !d.open); }
+});
+if (!configured) { notConfigured($('list')); $('liveTxt').textContent = 'Belum diatur'; }
+else {
+  let first = true;
+  onSnapshot(collection(db, 'categories'), { includeMetadataChanges: true }, snap => {
+    const live = !snap.metadata.fromCache;
+    $('live').classList.toggle('on', live); $('liveTxt').textContent = live ? 'Live' : 'Offline';
+    if (first || snap.docChanges().length) { first = false; update(snap); }
+  }, () => { $('live').classList.remove('on'); $('liveTxt').textContent = 'Terputus'; });
+}
+</script>
+</body>
+</html>

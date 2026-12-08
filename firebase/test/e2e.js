@@ -1,0 +1,71 @@
+'use strict';
+// Uji end-to-end dengan emulator Firebase (tanpa proyek sungguhan):
+//   cd firebase && npx firebase-tools emulators:exec --only firestore,auth,hosting --project demo-grosir "node test/e2e.js"
+// Membutuhkan Java dan Playwright (NODE_PATH ke modul global playwright bila perlu).
+const fs = require('fs'), path = require('path');
+const { chromium } = require('playwright');
+const assert = require('assert');
+const BASE = 'http://127.0.0.1:5000', AUTH = 'http://127.0.0.1:9099', FS = 'http://127.0.0.1:8080';
+const post = async (url, body, method = 'POST', headers = {}) => { const r = await fetch(url, { method, headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) }); return { status: r.status, body: await r.json().catch(() => ({})) }; };
+const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com/v1/accounts:signUp?key=demo`, { email, password, returnSecureToken: true }).then(r => r.body);
+
+(async () => {
+  const admin = await signUp('admin@toko.test', 'rahasia123'); const stranger = await signUp('orang@toko.test', 'rahasia123');
+  const rules = fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8').replace('GANTI_DENGAN_UID_ADMIN', admin.localId);
+  assert.equal((await post(`${FS}/emulator/v1/projects/demo-grosir:securityRules`, { rules: { files: [{ name: 'firestore.rules', content: rules }] } }, 'PUT')).status, 200);
+  const doc = (p) => `${FS}/v1/projects/demo-grosir/databases/(default)/documents/${p}`;
+  // aturan keamanan: orang asing tidak bisa menulis, siapa pun bisa membaca
+  const w = (tok) => post(doc('categories') + '?documentId=x', { fields: { name: { stringValue: 'x' } } }, 'POST', tok ? { Authorization: 'Bearer ' + tok } : {});
+  assert.equal((await w(null)).status, 403, 'tanpa login harus ditolak');
+  assert.equal((await w(stranger.idToken)).status, 403, 'bukan admin harus ditolak');
+  assert.equal((await fetch(doc('categories'))).status, 200, 'baca publik harus boleh');
+  assert.equal((await fetch(doc('history'))).status, 403, 'riwayat hanya admin');
+  console.log('OK aturan keamanan Firestore');
+
+  assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); console.log('OK alamat /admin');
+  const b = await chromium.launch(); const errs = [];
+  const mk = async (w = 1100) => { const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); return p; };
+  const cust = await mk(); await cust.goto(`${BASE}/?emulator`); await cust.waitForFunction(() => document.getElementById('liveTxt').textContent === 'Live');
+  assert.match(await cust.textContent('#list'), /Katalog belum diisi/); console.log('OK customer: katalog kosong + status Live');
+
+  const adm = await mk(); await adm.goto(`${BASE}/admin.html?emulator`);
+  await adm.fill('#em', 'admin@toko.test'); await adm.fill('#pw', 'salah'); await adm.click('#btnLogin');
+  await adm.waitForFunction(() => document.getElementById('lerr').textContent.length > 0); assert.match(await adm.textContent('#lerr'), /salah/);
+  await adm.fill('#pw', 'rahasia123'); await adm.click('#btnLogin'); await adm.waitForSelector('#importBox:not(.hid)');
+  await adm.click('#btnImport'); await adm.waitForFunction(() => document.getElementById('msg').textContent.includes('diimpor'));
+  console.log('OK admin: login salah ditolak, login benar, impor:', await adm.textContent('#msg'));
+  await cust.waitForSelector('details.cat'); assert.equal(await cust.locator('details.cat').count(), 27); console.log('OK real-time: customer langsung melihat 27 kategori tanpa refresh');
+
+  // ubah harga -> customer berubah
+  await cust.click('[data-tab="Oli & Pelumas"]');
+  const row = cust.locator('tr', { hasText: 'REVOL 4T SAE 20W-50' }).filter({ hasText: '1 liter' }).first(); const id = await row.getAttribute('data-id');
+  await row.locator('input.q').fill('5'); assert.equal((await row.locator('td.tot').innerText()).trim(), 'Rp 6.468.000');
+  await adm.fill('#aq', 'REVOL 4T SAE 20W-50'); const ar = adm.locator(`tr[data-id="${id}"]`); await ar.waitFor();
+  await ar.locator('[data-f=price_1]').fill('58000'); await ar.locator('[data-f=price_5]').fill('56000'); await ar.locator('[data-save]').click();
+  await cust.waitForFunction(i => document.querySelector(`tr[data-id="${i}"]`)?.innerText.includes('58.000'), id, { timeout: 8000 });
+  assert.equal((await cust.locator(`tr[data-id="${id}"] td.tot`).innerText()).trim(), 'Rp 6.720.000');   // 56.000 x 24 x 5 (input jumlah tidak hilang)
+  console.log('OK real-time: ubah harga di admin -> customer berubah, jumlah yang diketik tetap');
+  // validasi
+  await ar.locator('[data-f=price_5]').fill('99999999'); await ar.locator('[data-save]').click(); await adm.waitForFunction(() => /tidak boleh lebih mahal/.test(document.getElementById('msg').textContent));
+  console.log('OK validasi: harga 5 > harga 1 ditolak');
+  // kenaikan massal
+  await adm.fill('#aq', ''); const cat0 = (await adm.locator('details.cat').first().getAttribute('data-cat'));
+  const before = await adm.locator('details.cat').first().evaluate(d => { d.open = true; return d.querySelector('[data-f=price_1]').value; });
+  await adm.fill(`#pct-${cat0}`, '10'); await adm.click(`[data-inc="${cat0}"]`); await adm.waitForFunction(() => /diperbarui/.test(document.getElementById('msg').textContent));
+  await adm.waitForFunction(([c, b]) => document.querySelector(`details[data-cat="${c}"] [data-f=price_1]`).value !== b, [cat0, before]);
+  const after = await adm.locator(`details[data-cat="${cat0}"] [data-f=price_1]`).first().inputValue();
+  assert.equal(Number(after), Math.round(Number(before) * 1.1 / 100) * 100); console.log('OK kenaikan massal +10%:', before, '->', after);
+  // tambah item & hapus
+  await adm.selectOption('#nCat', { index: 3 }); await adm.fill('#nName', 'ITEM UJI'); await adm.fill('#nVar', '1 liter'); await adm.fill('#nPack', '12'); await adm.fill('#nUnit', 'botol'); await adm.fill('#nP1', '50000'); await adm.fill('#nP5', '48000'); await adm.click('#btnAdd');
+  await adm.waitForFunction(() => document.getElementById('msg').textContent === 'Item ditambahkan');
+  await cust.fill('#q', 'item uji'); await cust.waitForSelector('tr[data-id]'); console.log('OK tambah item -> muncul di customer');
+  await adm.fill('#aq', 'ITEM UJI'); await adm.locator('tr[data-id] [data-del]').click(); await adm.waitForFunction(() => document.getElementById('msg').textContent === 'Item dihapus');
+  await cust.waitForFunction(() => !document.querySelector('tr[data-id]')); console.log('OK hapus item -> hilang di customer');
+  assert.match(await adm.textContent('#hist'), /REVOL 4T SAE 20W-50.*Rp 56.000|Penyesuaian \+10%/s); console.log('OK riwayat perubahan tercatat');
+  // akun biasa (bukan admin)
+  const st = await mk(); await st.goto(`${BASE}/admin.html?emulator`); await st.fill('#em', 'orang@toko.test'); await st.fill('#pw', 'rahasia123'); await st.click('#btnLogin'); await st.waitForSelector('#app:not(.hid)');
+  await st.fill('#nName', 'X'); await st.fill('#nP1', '1000'); await st.click('#btnAdd'); await st.waitForFunction(() => document.getElementById('msg').textContent.length > 0);
+  console.log('OK akun non-admin:', await st.textContent('#msg'));
+  assert.deepEqual(errs, [], 'error konsol: ' + errs);
+  await cust.screenshot({ path: process.env.SHOT || '/tmp/fb-cust.png' }); await b.close(); console.log('SEMUA LULUS');
+})().catch(e => { console.error('GAGAL:', e); process.exit(1); });
