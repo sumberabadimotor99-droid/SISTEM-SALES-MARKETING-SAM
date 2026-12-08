@@ -23,7 +23,6 @@ Di komputer dengan Node.js 18+ (folder `firebase/` dari repo ini):
 ```bash
 npm install -g firebase-tools
 firebase login
-firebase use --add      # pilih proyek yang tadi dibuat
 firebase deploy
 ```
 Selesai: alamat web tampil di terminal (`https://NAMA-PROYEK.web.app`).
