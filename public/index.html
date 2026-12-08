@@ -4,80 +4,81 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Price List Grosir - Sumber Abadi Motor</title>
-<style>
-  *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1c1e21}
-  header{background:#1f3a5f;color:#fff;padding:16px 20px} header h1{margin:0;font-size:20px} header small{opacity:.8}
-  .live{float:right;font-size:13px;display:flex;align-items:center;gap:6px} .dot{width:9px;height:9px;border-radius:50%;background:#aaa}
-  .live.on .dot{background:#3ddc84;box-shadow:0 0 6px #3ddc84}
-  main{max-width:900px;margin:16px auto;padding:0 12px}
-  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-  input{font:inherit;padding:9px;border:1px solid #ccd;border-radius:8px;flex:1;min-width:180px}
-  .tabs button{font:inherit;padding:8px 12px;border:1px solid #ccd;background:#fff;border-radius:20px;cursor:pointer;margin:0 4px 6px 0}
-  .tabs button.on{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
-  section{background:#fff;border-radius:10px;margin-bottom:16px;box-shadow:0 1px 3px #0001;overflow-x:auto}
-  h2{margin:0;padding:12px 14px;font-size:16px;background:#e9eef5} h2 small{font-weight:400;color:#555}
-  table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:9px 12px;border-bottom:1px solid #eee;text-align:left}
-  th{font-size:12px;color:#666;text-transform:uppercase} td.n,th.n{text-align:right;white-space:nowrap}
-  td.best{font-weight:700;color:#1e7e34} td input{width:70px;min-width:0;padding:5px;text-align:right}
-  @keyframes flash{from{background:#fff3a8}to{background:transparent}} .flash{animation:flash 3s}
-  .empty{padding:24px;text-align:center;color:#777} footer{text-align:center;color:#666;font-size:13px;padding:20px}
-  .note{font-size:12px;color:#777;margin:0 2px 12px}
-  @media(max-width:560px){th,td{padding:7px 4px;font-size:12px} .hide-s{display:none} td input{width:48px}}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<header><span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan…</span></span>
-  <h1>Price List Grosir</h1><small>Sumber Abadi Motor · Samarinda</small></header>
+<header class="top">
+  <div><h1>SUMBER ABADI <b>MOTOR</b></h1><small>Price List Grosir · Samarinda</small></div>
+  <span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan</span></span>
+</header>
 <main>
-  <div class="bar"><input id="q" type="search" placeholder="Cari tipe / ukuran, mis. 80/90-14 atau supra"></div>
+  <input id="q" type="search" placeholder="Cari produk, mis. 80/90-14, supra, revol, aerox" style="width:100%;font-size:16px">
   <div class="tabs" id="tabs"></div>
-  <p class="note">Harga per satuan (Rupiah): ban per pcs, gear set per dus. Isi kolom <b>Jml</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan tampil langsung di halaman ini. <span id="upd"></span></p>
+  <p class="note">Harga dalam Rupiah. Isi kolom <b>Jml</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan langsung tampil di halaman ini. <span class="sub-note" id="upd"></span></p>
   <div id="list"></div>
 </main>
-<footer>WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
+<footer class="bot">WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
 <script>
-const rp = n => n == null ? '-' : 'Rp ' + Number(n).toLocaleString('id-ID');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let data = { categories: [] }, tab = 'all', prev = new Map(), qtys = new Map();
 const $ = id => document.getElementById(id);
+const rp = n => 'Rp ' + Number(n).toLocaleString('id-ID');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let data = { categories: [] }, tab = 'all', prev = new Map(), qtys = new Map(), openOverride = new Map();
+const groupOf = c => c.group_name || 'Lainnya';
 
-function render(flashIds = new Set()) {
+const unitLabel = (c, i) => c.unit === 'dus' && i.pack_unit ? `/${i.pack_unit}` : '';
+const packInfo = (c, i) => c.unit === 'dus' && i.pack_size > 0 && i.pack_unit ? `isi ${i.pack_size} ${i.pack_unit}/dus` : '';
+function totalHtml(c, i, n) {
+  if (!n) return '';
+  if (n < c.qty_low) return `<span class="warn">min. ${c.qty_low} ${c.unit}</span>`;
+  const unit = n >= 5 && i.price_5 != null ? i.price_5 : i.price_1;
+  if (c.unit === 'dus' && i.pack_size === 0) return '<span class="warn">isi/dus ?</span>';
+  return rp(unit * (c.unit === 'dus' ? i.pack_size : 1) * n);
+}
+function render(flash = new Set()) {
   const term = $('q').value.trim().toLowerCase();
-  $('tabs').innerHTML = [['all','Semua'], ...data.categories.map(c => [c.id, c.name])]
-    .map(([id, n]) => `<button class="${String(tab)===String(id)?'on':''}" data-tab="${id}">${esc(n)}</button>`).join('');
-  const html = data.categories.filter(c => tab === 'all' || String(c.id) === String(tab)).map(c => {
-    const items = c.items.filter(i => !term || i.name.toLowerCase().includes(term));
+  const groups = [...new Set(data.categories.map(groupOf))];
+  if (tab !== 'all' && !groups.includes(tab)) tab = 'all';
+  $('tabs').innerHTML = ['all', ...groups].map(g => `<button class="${tab === g ? 'on' : ''}" data-tab="${esc(g)}">${g === 'all' ? 'Semua' : esc(g)}</button>`).join('');
+  let shown = 0;
+  const html = data.categories.filter(c => term || tab === 'all' || groupOf(c) === tab).map(c => {
+    const items = c.items.filter(i => !term || `${i.name} ${i.variant} ${i.code} ${c.name} ${c.brand}`.toLowerCase().includes(term));
     if (!items.length) return '';
-    return `<section><h2>${esc(c.name)} <small>${esc(c.brand)}</small></h2><table>
-      <tr><th>Tipe</th><th class="n">Min. ${c.qty_low} ${c.unit}</th><th class="n">Min. 5 ${c.unit}</th><th class="n">Jml ${c.unit}</th><th class="n hide-s">Total</th></tr>
-      ${items.map(i => { const qn = qtys.get(i.id) || ''; const unit = qn >= 5 && i.price_5 != null ? i.price_5 : i.price_1;
-        return `<tr data-id="${i.id}" class="${flashIds.has(i.id)?'flash':''}"><td>${esc(i.name)}</td><td class="n">${rp(i.price_1)}</td><td class="n best">${rp(i.price_5)}</td>
-        <td class="n"><input type="number" min="1" value="${qn}" data-qty="${i.id}"></td><td class="n hide-s" id="t${i.id}">${total(c, qn, unit)}</td></tr>`; }).join('')}
-    </table></section>`;
+    shown += items.length;
+    const has5 = c.items.some(i => i.price_5 != null);
+    const open = openOverride.has(c.id) ? openOverride.get(c.id) : (term || tab !== 'all');
+    return `<details class="cat" data-cat="${c.id}" ${open ? 'open' : ''}><summary>${esc(c.name)} <span class="brand">${esc(c.brand)}</span><span class="cnt">${items.length} item</span></summary>
+      <div class="scroll"><table><tr><th>Produk</th><th class="n">Min. ${c.qty_low} ${c.unit}</th>${has5 ? `<th class="n">Min. 5 ${c.unit}</th>` : ''}<th class="n">Jml ${c.unit}</th><th class="n hide-s">Total</th></tr>
+      ${items.map(i => { const n = qtys.get(i.id) || ''; const info = [i.code, packInfo(c, i)].filter(Boolean).join(' · ');
+        return `<tr data-id="${i.id}" class="${flash.has(i.id) ? 'flash' : ''}"><td><div class="nm">${esc(i.name)}</div>${i.variant ? `<div class="sub">${esc(i.variant)}</div>` : ''}${info ? `<div class="sub">${esc(info)}</div>` : ''}</td>
+        <td class="n p1">${rp(i.price_1)}<small class="u">${unitLabel(c, i)}</small></td>${has5 ? `<td class="n p5">${i.price_5 != null ? rp(i.price_5) + `<small class="u">${unitLabel(c, i)}</small>` : '-'}</td>` : ''}
+        <td class="n"><input class="q" type="number" min="1" inputmode="numeric" value="${n}" data-qty="${i.id}"><div class="tot-s" id="s${i.id}">${totalHtml(c, i, n)}</div></td><td class="n tot hide-s" id="t${i.id}">${totalHtml(c, i, n)}</td></tr>`; }).join('')}
+      </table></div></details>`;
   }).join('');
   $('list').innerHTML = html || '<div class="empty">Tidak ada produk yang cocok.</div>';
   $('upd').textContent = data.updated_at ? 'Harga diperbarui: ' + data.updated_at + ' UTC' : '';
 }
-const total = (c, n, unit) => !n ? '' : n < c.qty_low ? `<small style="color:#c0392b">min. ${c.qty_low} ${c.unit}</small>` : rp(unit * n);
 function setQty(id, v) {
   const n = parseInt(v, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id);
-  const c = data.categories.find(c => c.items.some(i => i.id === id)), item = c.items.find(i => i.id === id);
-  const unit = n >= 5 && item.price_5 != null ? item.price_5 : item.price_1;
-  const cell = $('t' + id); if (cell) cell.innerHTML = total(c, n > 0 ? n : 0, unit);
+  const c = data.categories.find(c => c.items.some(i => i.id === id)), i = c.items.find(i => i.id === id);
+  const h = totalHtml(c, i, n > 0 ? n : 0); for (const k of ['t', 's']) { const cell = $(k + id); if (cell) cell.innerHTML = h; }
 }
 async function load() {
   const r = await fetch('/api/catalog'); data = await r.json();
   const flash = new Set(), now = new Map();
   for (const c of data.categories) for (const i of c.items) { const k = i.price_1 + '/' + i.price_5; now.set(i.id, k); if (prev.size && prev.get(i.id) !== k) flash.add(i.id); }
-  prev = now; render(flash);
+  prev = now;
+  const a = document.activeElement, keep = a && a.dataset && a.dataset.qty, pos = keep ? a.selectionStart : null;
+  render(flash);
+  if (keep) { const el = document.querySelector(`[data-qty="${keep}"]`); if (el) { el.focus(); try { el.setSelectionRange(pos, pos); } catch {} } }
 }
 document.addEventListener('input', e => { if (e.target.id === 'q') render(); else if (e.target.dataset.qty) setQty(Number(e.target.dataset.qty), e.target.value); });
-document.addEventListener('click', e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; render(); } });
+document.addEventListener('click', e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; openOverride.clear(); render(); } });
+document.addEventListener('click', e => { const sm = e.target.closest('summary'); if (sm) { const d = sm.parentElement; openOverride.set(Number(d.dataset.cat), !d.open); } });
 function connect() {
   const es = new EventSource('/api/events');
   es.onopen = () => { $('live').classList.add('on'); $('liveTxt').textContent = 'Live'; load(); };
   es.addEventListener('change', load);
-  es.onerror = () => { $('live').classList.remove('on'); $('liveTxt').textContent = 'Terputus, mencoba lagi…'; };
+  es.onerror = () => { $('live').classList.remove('on'); $('liveTxt').textContent = 'Terputus'; };
 }
 load(); connect();
 </script>

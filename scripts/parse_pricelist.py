@@ -11,9 +11,9 @@ out = {}
 for line in txt.splitlines():
     if 'KINGLAND' in line: brand = 'Kingland'
     if 'HOT53 PRODUCT' in line: brand = 'HOT53'
-    if re.search(r'tipe tube\s*$', line, re.I) and 'less' not in line.lower(): cat = ('Ban Luar Motor Tube', 'Kingland', 'pcs', 3)
-    if re.search(r'tipe tubeless', line, re.I): cat = ('Ban Luar Motor Tubeless', 'Kingland', 'pcs', 3)
-    if re.match(r'\s*GEAR SET\s*$', line): cat = ('Gear Set Motor', 'HOT53', 'dus', 1)
+    if re.search(r'tipe tube\s*$', line, re.I) and 'less' not in line.lower(): cat = ('Ban Luar Motor Tube', 'Kingland', 'pcs', 3, 'Ban Luar Motor')
+    if re.search(r'tipe tubeless', line, re.I): cat = ('Ban Luar Motor Tubeless', 'Kingland', 'pcs', 3, 'Ban Luar Motor')
+    if re.match(r'\s*GEAR SET\s*$', line): cat = ('Gear Set Motor', 'HOT53', 'dus', 1, 'Gear Set')
     m = re.match(r'\s*(\d+)\s+(.+?)\s+Rp\s*([\d.]+)\s+Rp\s*([\d.]+)\s*$', line)
     if m and cat:
         def num(x):
@@ -22,7 +22,7 @@ for line in txt.splitlines():
         p1, p5 = num(m.group(3)), num(m.group(4))
         name = m.group(2).strip()
         if name in CORRECTIONS: p1, p5 = CORRECTIONS[name]
-        out.setdefault(cat[0], {'brand': cat[1], 'unit': cat[2], 'qty_low': cat[3], 'items': []})['items'].append(
+        out.setdefault(cat[0], {'brand': cat[1], 'unit': cat[2], 'qty_low': cat[3], 'group': cat[4], 'pack_unit': 'pcs' if cat[2] == 'pcs' else '', 'items': []})['items'].append(
             {'name': m.group(2).strip(), 'price_1': p1, 'price_5': p5, 'raw': [m.group(3), m.group(4)]})
 json.dump(out, open('seed/pricelist.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 for c, v in out.items():

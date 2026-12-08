@@ -20,19 +20,48 @@ async function withServer(fn) {
   try { await fn(ctx); } finally { server.closeAllConnections?.(); server.close(); }
 }
 
-test('katalog publik berisi 3 kategori dari price list', () => withServer(async (c) => {
+test('katalog publik berisi semua kategori dari kedua price list', () => withServer(async (c) => {
   const r = await c.j('/api/catalog');
-  assert.deepEqual(r.body.categories.map((x) => x.items.length), [27, 32, 5]);
+  assert.deepEqual(r.body.categories.slice(0, 3).map((x) => x.items.length), [27, 32, 5]);
+  assert.equal(r.body.categories.length, 27);
+  assert.equal(r.body.categories.reduce((n, x) => n + x.items.length, 0), 600);
   const it = r.body.categories[1].items.find((i) => i.name.includes('KJ/KT 70/90-14'));
   assert.equal(it.price_1, 167000); assert.equal(it.price_5, 162000);
 }));
 
 test('ban per pcs (min. 3 & 5), gear set per dus, salah ketik PDF sudah direvisi', () => withServer(async (c) => {
   const cats = (await c.j('/api/catalog')).body.categories;
-  assert.deepEqual(cats.map((x) => [x.unit, x.qty_low]), [['pcs', 3], ['pcs', 3], ['dus', 1]]);
+  assert.deepEqual(cats.slice(0, 3).map((x) => [x.unit, x.qty_low, x.group_name]), [['pcs', 3, 'Ban Luar Motor'], ['pcs', 3, 'Ban Luar Motor'], ['dus', 1, 'Gear Set']]);
   const t = cats[0].items[0]; assert.equal(t.price_1, 114500); assert.equal(t.price_5, 109500);
   assert.equal(cats[2].items.find((i) => i.name.includes('SUPRA FIT')).price_5, 72200);
-  assert.ok(cats.flatMap((x) => x.items).every((i) => i.price_5 <= i.price_1));
+  assert.ok(cats.flatMap((x) => x.items).every((i) => i.price_5 == null || i.price_5 <= i.price_1));
+}));
+
+test('oli: harga per botol, isi per dus, dan varian', () => withServer(async (c) => {
+  const cats = (await c.j('/api/catalog')).body.categories;
+  const it = cats.find((x) => x.name === 'Oli Mesin Manual').items.find((i) => i.name === 'REVOL 4T SAE 20W-50' && /1 liter/i.test(i.variant));
+  assert.equal(it.price_1, 55900); assert.equal(it.price_5, 53900); assert.equal(it.pack_size, 24); assert.equal(it.pack_unit, 'botol');
+  const merah = cats.find((x) => x.name === 'Shell Advance').items.filter((i) => i.name.includes('AX3 MANUAL 20W-50'));
+  assert.deepEqual(merah.map((i) => i.price_1), [55300, 66850]);   // baris yang ada teks promosi di ujungnya ikut terbaca
+}));
+
+test('shockbreaker: hanya 1 harga (tanpa tier 5), isi per dus dari PDF, typo 1.565.00 dikoreksi', () => withServer(async (c) => {
+  const cats = (await c.j('/api/catalog')).body.categories;
+  const sh = cats.filter((x) => x.group_name.startsWith('Shockbreaker'));
+  assert.equal(sh.length, 14);
+  assert.ok(sh.flatMap((x) => x.items).every((i) => i.price_5 == null));
+  const crf = cats.flatMap((x) => x.items).find((i) => i.name === 'CRF 150' && i.price_1 > 1000000);
+  assert.equal(crf.price_1, 1565000);
+  const first = sh[0].items[0]; assert.equal(first.pack_size, 20); assert.equal(first.pack_unit, 'set'); assert.equal(first.price_1, 106200);
+}));
+
+test('admin boleh mengosongkan harga 5 dan menambah item dengan varian & isi/dus', () => withServer(async (c) => {
+  await c.login();
+  const add = await c.j('/api/admin/products', 'POST', { category_id: 1, name: 'OLI X', variant: '1 liter', pack_size: 12, pack_unit: 'botol', price_1: 50000, price_5: 48000 });
+  assert.equal(add.status, 201);
+  assert.equal((await c.j(`/api/admin/products/${add.body.id}`, 'PUT', { price_5: '' })).status, 200);
+  const it = (await c.j('/api/catalog')).body.categories[0].items.find((i) => i.id === add.body.id);
+  assert.equal(it.price_5, null); assert.equal(it.variant, '1 liter'); assert.equal(it.pack_size, 12);
 }));
 
 test('endpoint admin ditolak tanpa login', () => withServer(async (c) => {

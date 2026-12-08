@@ -5,45 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin - Harga Grosir</title>
-<style>
-  *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1c1e21}
-  header{background:#7a1f1f;color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center} header h1{margin:0;font-size:18px}
-  main{max-width:1000px;margin:16px auto;padding:0 12px} section{background:#fff;border-radius:10px;margin-bottom:16px;box-shadow:0 1px 3px #0001;padding:14px}
-  h2{margin:0 0 10px;font-size:16px} input,select,button{font:inherit;padding:8px;border:1px solid #ccd;border-radius:6px}
-  button{background:#1f3a5f;color:#fff;border:0;cursor:pointer} button.r{background:#c0392b} button.g{background:#777} button:disabled{opacity:.5}
-  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px} .row>input.grow{flex:1;min-width:160px}
-  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px;border-bottom:1px solid #eee;text-align:left} td input{width:100%}
-  td.p input{width:110px;text-align:right} .msg{min-height:20px;font-size:14px} .err{color:#c0392b} .ok{color:#1e7e34}
-  #login{max-width:340px;margin:60px auto} #login input{width:100%;margin:8px 0} #login button{width:100%}
-  .hid{display:none} .changed input{background:#fff8d6}
-  .hist{font-size:13px;max-height:260px;overflow:auto} .hist div{padding:4px 0;border-bottom:1px solid #eee}
-</style>
+<link rel="stylesheet" href="/style.css">
 </head>
 <body>
-<div id="login"><section><h2>Login Admin</h2>
+<div id="login"><section class="box"><h2>Login Admin</h2>
   <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
   <button id="btnLogin">Masuk</button><div id="lerr" class="msg err"></div></section></div>
 
 <div id="app" class="hid">
-<header><h1>Admin · Harga Grosir</h1><div><a href="/" style="color:#fff;margin-right:12px">Lihat halaman customer</a><button class="g" id="btnLogout">Keluar</button></div></header>
+<header class="top"><div><h1>ADMIN <b>HARGA GROSIR</b></h1><small>Sumber Abadi Motor</small></div>
+  <div><a href="/" style="margin-right:14px">Lihat halaman customer</a><button class="ghost" style="background:transparent;color:#fff;border-color:#fff" id="btnLogout">Keluar</button></div></header>
 <main>
   <div class="msg" id="msg"></div>
-  <section><h2>Tambah item</h2><div class="row">
-    <select id="nCat"></select><input id="nName" class="grow" placeholder="Nama / tipe, mis. KJ 80/90-14">
-    <input id="nP1" type="number" min="0" placeholder="Harga tier 1 (min. 3 pcs / 1 dus)"><input id="nP5" type="number" min="0" placeholder="Harga min. 5">
-    <button id="btnAdd">Tambah</button></div>
-    <div class="row"><input id="cName" placeholder="Kategori baru" class="grow"><input id="cBrand" placeholder="Merek (opsional)"><select id="cUnit"><option value="dus">per dus (min. 1)</option><option value="pcs">per pcs (min. 3)</option></select><button id="btnCat" class="g">Tambah kategori</button></div>
+  <section class="box"><h2>Tambah item</h2>
+    <div class="row"><select id="nCat" class="grow"></select><input id="nName" class="grow" placeholder="Nama produk"><input id="nVar" class="grow" placeholder="Varian / isi (opsional)"></div>
+    <div class="row"><input id="nPack" type="number" min="0" placeholder="Isi per dus" style="width:120px"><input id="nUnit" placeholder="Satuan (botol/pcs/set)" style="width:170px">
+      <input id="nP1" type="number" min="0" placeholder="Harga tier-1"><input id="nP5" type="number" min="0" placeholder="Harga min. 5 (opsional)"><button id="btnAdd">Tambah</button></div>
+    <details><summary style="cursor:pointer;font-weight:600;margin-top:6px">Tambah kategori baru</summary>
+      <div class="row" style="margin-top:8px"><input id="cName" class="grow" placeholder="Nama kategori"><input id="cGroup" class="grow" placeholder="Kelompok (tab), mis. Oli &amp; Pelumas"><input id="cBrand" placeholder="Merek (opsional)">
+      <select id="cUnit"><option value="dus">dipesan per dus (min. 1)</option><option value="pcs">dipesan per pcs (min. 3)</option></select><button id="btnCat" class="dark">Tambah kategori</button></div></details>
   </section>
-  <div id="cats"></div>
-  <section><h2>Riwayat perubahan harga</h2><div class="hist" id="hist"></div></section>
+  <section class="box"><h2>Daftar harga</h2>
+    <input id="aq" type="search" placeholder="Cari item untuk diedit…" style="width:100%;margin-bottom:10px">
+    <div id="cats"></div></section>
+  <section class="box"><h2>Riwayat perubahan harga</h2><div class="hist" id="hist"></div></section>
 </main></div>
 <script>
 const $ = id => document.getElementById(id);
 const rp = n => n == null ? '-' : 'Rp ' + Number(n).toLocaleString('id-ID');
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let cats = [];
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let cats = [], openSet = new Set();
 async function api(url, method = 'GET', body) {
-  const r = await fetch(url, { method, headers: body ? { 'Content-Type': 'application/json' } : (method === 'GET' ? {} : { 'Content-Type': 'application/json' }), body: body ? JSON.stringify(body) : (method === 'GET' ? undefined : '{}') });
+  const r = await fetch(url, { method, headers: method === 'GET' ? {} : { 'Content-Type': 'application/json' }, body: method === 'GET' ? undefined : JSON.stringify(body || {}) });
   const j = await r.json().catch(() => ({}));
   if (r.status === 401 && url !== '/api/login') showLogin();
   if (!r.ok) throw new Error(j.error || 'Gagal');
@@ -51,33 +44,48 @@ async function api(url, method = 'GET', body) {
 }
 const say = (t, ok) => { $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); $('msg').textContent = t; };
 function showLogin() { $('login').classList.remove('hid'); $('app').classList.add('hid'); }
+function drawCats() {
+  const term = $('aq').value.trim().toLowerCase();
+  $('cats').innerHTML = cats.map(c => {
+    const items = c.items.filter(i => !term || `${i.name} ${i.variant} ${i.code} ${c.name}`.toLowerCase().includes(term));
+    if (!items.length) return '';
+    const open = term || openSet.has(c.id);
+    return `<details class="cat" data-cat="${c.id}" ${open ? 'open' : ''}><summary>${esc(c.name)} <span class="brand">${esc(c.brand)}</span><span class="cnt">${items.length} item</span></summary>
+    <div class="row" style="padding:10px 10px 0"><input id="pct${c.id}" type="number" step="0.1" placeholder="% naik/turun" style="width:130px"><button class="dark" data-inc="${c.id}">Ubah semua harga kategori ini</button></div>
+    <div class="scroll"><table><tr><th>Produk</th><th>Varian / isi</th><th>Isi/dus</th><th>Tier-1 (${c.qty_low} ${c.unit})</th><th>Min. 5</th><th></th></tr>
+    ${items.map(i => `<tr data-id="${i.id}" data-cat="${c.id}"><td class="ed"><input data-f="name" value="${esc(i.name)}"></td><td class="ed"><input data-f="variant" value="${esc(i.variant)}"></td>
+      <td class="ed" style="white-space:nowrap"><input class="num" style="width:64px" data-f="pack_size" type="number" min="0" value="${i.pack_size}"> <input style="width:60px" data-f="pack_unit" value="${esc(i.pack_unit)}"></td>
+      <td class="ed"><input class="num" data-f="price_1" type="number" min="0" value="${i.price_1}"></td><td class="ed"><input class="num" data-f="price_5" type="number" min="0" value="${i.price_5 ?? ''}" placeholder="-"></td>
+      <td style="white-space:nowrap"><button data-save="${i.id}">Simpan</button> <button class="ghost" data-del="${i.id}">Hapus</button></td></tr>`).join('')}</table></div></details>`;
+  }).join('') || '<div class="empty">Tidak ada item yang cocok.</div>';
+}
 async function load() {
   const [c, h] = await Promise.all([api('/api/catalog'), api('/api/admin/history')]);
   cats = c.categories;
-  const editing = document.activeElement && document.activeElement.closest('tr[data-id]');
+  const a = document.activeElement;
   $('nCat').innerHTML = cats.map(x => `<option value="${x.id}">${esc(x.name)}</option>`).join('');
-  if (!editing) $('cats').innerHTML = cats.map(c => `<section><div class="row"><h2 style="margin:0;flex:1">${esc(c.name)} <small style="font-weight:400">${esc(c.brand)}</small></h2>
-    <input id="pct${c.id}" type="number" step="0.1" placeholder="% naik" style="width:90px"><button class="g" data-inc="${c.id}">Naikkan semua harga</button></div>
-    <table><tr><th>Tipe</th><th>Min. ${c.qty_low} ${c.unit}</th><th>Min. 5 ${c.unit}</th><th></th></tr>
-    ${c.items.map(i => `<tr data-id="${i.id}" data-cat="${c.id}"><td><input data-f="name" value="${esc(i.name)}"></td>
-      <td class="p"><input data-f="price_1" type="number" min="0" value="${i.price_1}"></td><td class="p"><input data-f="price_5" type="number" min="0" value="${i.price_5 ?? ''}"></td>
-      <td style="white-space:nowrap"><button data-save="${i.id}">Simpan</button> <button class="r" data-del="${i.id}">Hapus</button></td></tr>`).join('')}</table></section>`).join('');
-  $('hist').innerHTML = h.map(x => `<div>${esc(x.changed_at)} · <b>${esc(x.product_name)}</b>: ${rp(x.old_price_1)}→${rp(x.new_price_1)} / ${rp(x.old_price_5)}→${rp(x.new_price_5)} <i>${esc(x.note)}</i></div>`).join('') || 'Belum ada perubahan.';
+  if (!(a && a.closest && a.closest('tr[data-id]'))) drawCats();   // jangan timpa baris yang sedang diedit
+  $('hist').innerHTML = h.map(x => `<div>${esc(x.changed_at)} · <b>${esc(x.product_name)}</b>: ${rp(x.old_price_1)} → ${rp(x.new_price_1)} / ${rp(x.old_price_5)} → ${rp(x.new_price_5)} <i>${esc(x.note)}</i></div>`).join('') || 'Belum ada perubahan.';
 }
 async function enter() { $('login').classList.add('hid'); $('app').classList.remove('hid'); await load(); }
 $('btnLogin').onclick = async () => { try { await api('/api/login', 'POST', { password: $('pw').value }); $('pw').value = ''; $('lerr').textContent = ''; await enter(); } catch (e) { $('lerr').textContent = e.message; } };
 $('pw').onkeydown = e => e.key === 'Enter' && $('btnLogin').click();
 $('btnLogout').onclick = async () => { await api('/api/logout', 'POST'); showLogin(); };
-$('btnAdd').onclick = async () => { try { await api('/api/admin/products', 'POST', { category_id: $('nCat').value, name: $('nName').value, price_1: $('nP1').value, price_5: $('nP5').value }); ['nName','nP1','nP5'].forEach(i => $(i).value = ''); say('Item ditambahkan', true); await load(); } catch (e) { say(e.message); } };
-$('btnCat').onclick = async () => { try { await api('/api/admin/categories', 'POST', { name: $('cName').value, brand: $('cBrand').value, unit: $('cUnit').value, qty_low: $('cUnit').value === 'pcs' ? 3 : 1 }); $('cName').value = $('cBrand').value = ''; say('Kategori ditambahkan', true); await load(); } catch (e) { say(e.message); } };
+$('aq').oninput = drawCats;
+$('btnAdd').onclick = async () => { try {
+  await api('/api/admin/products', 'POST', { category_id: $('nCat').value, name: $('nName').value, variant: $('nVar').value, pack_size: $('nPack').value || 1, pack_unit: $('nUnit').value, price_1: $('nP1').value, price_5: $('nP5').value });
+  ['nName','nVar','nPack','nUnit','nP1','nP5'].forEach(i => $(i).value = ''); say('Item ditambahkan', true); await load(); } catch (e) { say(e.message); } };
+$('btnCat').onclick = async () => { try { await api('/api/admin/categories', 'POST', { name: $('cName').value, brand: $('cBrand').value, group_name: $('cGroup').value, unit: $('cUnit').value, qty_low: $('cUnit').value === 'pcs' ? 3 : 1 }); ['cName','cBrand','cGroup'].forEach(i => $(i).value = ''); say('Kategori ditambahkan', true); await load(); } catch (e) { say(e.message); } };
 document.addEventListener('click', async e => {
+  const sm = e.target.closest('summary'); if (sm && sm.parentElement.dataset.cat) { const id = Number(sm.parentElement.dataset.cat); sm.parentElement.open ? openSet.delete(id) : openSet.add(id); return; }
   const d = e.target.dataset;
   try {
     if (d.save) { const tr = e.target.closest('tr'); const v = f => tr.querySelector(`[data-f=${f}]`).value;
-      await api('/api/admin/products/' + d.save, 'PUT', { name: v('name'), category_id: tr.dataset.cat, price_1: v('price_1'), price_5: v('price_5') }); say('Tersimpan', true); document.activeElement.blur(); await load(); }
+      await api('/api/admin/products/' + d.save, 'PUT', { name: v('name'), variant: v('variant'), pack_size: v('pack_size') || 0, pack_unit: v('pack_unit'), category_id: tr.dataset.cat, price_1: v('price_1'), price_5: v('price_5') });
+      say('Tersimpan', true); document.activeElement.blur(); await load(); }
     if (d.del && confirm('Hapus item ini dari price list?')) { await api('/api/admin/products/' + d.del, 'DELETE'); say('Item dihapus', true); await load(); }
     if (d.inc) { const p = Number($('pct' + d.inc).value); const c = cats.find(x => x.id == d.inc);
-      if (!p) return say('Isi persentase kenaikan dulu');
+      if (!p) return say('Isi persentase dulu (negatif untuk turun)');
       if (confirm(`Ubah SEMUA harga di "${c.name}" sebesar ${p > 0 ? '+' : ''}${p}%? (dibulatkan ke Rp100)`)) { const r = await api(`/api/admin/categories/${d.inc}/increase`, 'POST', { percent: p }); say(`${r.updated} item diperbarui`, true); await load(); } }
   } catch (err) { say(err.message); }
 });

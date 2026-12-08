@@ -1,0 +1,5018 @@
+{
+ "Gear Oil": {
+  "group": "Oli & Pelumas",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "GEAR OIL MATIC",
+    "variant": "100ml",
+    "code": "",
+    "pack_size": 48,
+    "pack_unit": "botol",
+    "price_1": 9800,
+    "price_5": 9300
+   },
+   {
+    "name": "GEAR OIL MATIC",
+    "variant": "120ml",
+    "code": "",
+    "pack_size": 48,
+    "pack_unit": "botol",
+    "price_1": 10400,
+    "price_5": 9800
+   },
+   {
+    "name": "GEAR OIL MATIC",
+    "variant": "140ml",
+    "code": "",
+    "pack_size": 48,
+    "pack_unit": "botol",
+    "price_1": 11300,
+    "price_5": 10800
+   },
+   {
+    "name": "GEAR OIL MATIC",
+    "variant": "150ml",
+    "code": "",
+    "pack_size": 48,
+    "pack_unit": "botol",
+    "price_1": 11900,
+    "price_5": 11500
+   }
+  ]
+ },
+ "Oli Mesin Manual": {
+  "group": "Oli & Pelumas",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "PETRO MAX 1 SAE 20W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 43600,
+    "price_5": 41600
+   },
+   {
+    "name": "PETRO MAX 1 SAE 20W-40",
+    "variant": "1 liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 51000,
+    "price_5": 49000
+   },
+   {
+    "name": "PETRO ICONIC SPORT SAE 20W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 43600,
+    "price_5": 41600
+   },
+   {
+    "name": "REVOL POWER SAE 20W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 43200,
+    "price_5": 41200
+   },
+   {
+    "name": "REVOL POWER SAE 20W-40",
+    "variant": "1 liter",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 50600,
+    "price_5": 48600
+   },
+   {
+    "name": "REVOL 4T SAE 20W-50",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 48400,
+    "price_5": 46400
+   },
+   {
+    "name": "REVOL 4T SAE 20W-50",
+    "variant": "1 liter",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 55900,
+    "price_5": 53900
+   },
+   {
+    "name": "REVOL RACING SAE 10W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 46900,
+    "price_5": 44900
+   },
+   {
+    "name": "REVOL RACING SAE 10W-40",
+    "variant": "1 liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 53500,
+    "price_5": 51500
+   }
+  ]
+ },
+ "Oli Mesin Matic": {
+  "group": "Oli & Pelumas",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "PETRO MAX 2 SAE 20W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 43600,
+    "price_5": 41600
+   },
+   {
+    "name": "PETRO ICONIC MATIC SAE 20W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 43600,
+    "price_5": 41600
+   },
+   {
+    "name": "REVOL MATIC SAE 10W-40",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 47900,
+    "price_5": 45900
+   },
+   {
+    "name": "REVOL MATIC SAE 10W-40",
+    "variant": "1 liter",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 54900,
+    "price_5": 52900
+   },
+   {
+    "name": "REVOL SPORT SAE 10W-30",
+    "variant": "0.8ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 50400,
+    "price_5": 48400
+   },
+   {
+    "name": "REVOL SPORT SAE 10W-30",
+    "variant": "1 liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 57800,
+    "price_5": 55800
+   }
+  ]
+ },
+ "Oli Mesin 2T": {
+  "group": "Oli & Pelumas",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "REVOL 2T 0,7L",
+    "variant": "Jaso FB",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 37200,
+    "price_5": 35200
+   },
+   {
+    "name": "REVOL 2T 0,7L",
+    "variant": "Jaso FC",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 40900,
+    "price_5": 38900
+   }
+  ]
+ },
+ "Minyak Rem": {
+  "group": "Cairan & Grease",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "MINYAK REM MERAH & NETRAL DOT 3",
+    "variant": "50ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 5950,
+    "price_5": 5450
+   },
+   {
+    "name": "MINYAK REM MERAH & NETRAL DOT 3",
+    "variant": "300ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 16100,
+    "price_5": 15600
+   },
+   {
+    "name": "MINYAK REM MERAH & NETRAL DOT 3",
+    "variant": "500ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 24300,
+    "price_5": 23800
+   },
+   {
+    "name": "MINYAK REM MERAH & NETRAL DOT 3",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 42800,
+    "price_5": 41800
+   },
+   {
+    "name": "MINYAK REM CLEAR DOT 4",
+    "variant": "50ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 7900,
+    "price_5": 7400
+   },
+   {
+    "name": "MINYAK REM CLEAR DOT 4",
+    "variant": "300ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 18500,
+    "price_5": 18000
+   },
+   {
+    "name": "MINYAK REM CLEAR DOT 4",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 50500,
+    "price_5": 49500
+   }
+  ]
+ },
+ "Radiator Coolant": {
+  "group": "Cairan & Grease",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "RADIATOR COOLANT MERAH & HIJAU",
+    "variant": "500ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 11600,
+    "price_5": 11100
+   },
+   {
+    "name": "RADIATOR COOLANT MERAH & HIJAU",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 12700,
+    "price_5": 12200
+   },
+   {
+    "name": "RADIATOR COOLANT MERAH & HIJAU",
+    "variant": "5 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 33600,
+    "price_5": 32600
+   }
+  ]
+ },
+ "Chain Lube": {
+  "group": "Cairan & Grease",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "CHAIN LUBE",
+    "variant": "300ml",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 18800,
+    "price_5": 18300
+   }
+  ]
+ },
+ "Grease / Gemuk": {
+  "group": "Cairan & Grease",
+  "brand": "Pertoasia",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "GEMUK CHASIS",
+    "variant": "Hitam 100gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 8100,
+    "price_5": 7600
+   },
+   {
+    "name": "GEMUK CHASIS",
+    "variant": "Hijau 100gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 8800,
+    "price_5": 8300
+   },
+   {
+    "name": "GEMUK CHASIS",
+    "variant": "Hijau 500gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 28000,
+    "price_5": 26500
+   },
+   {
+    "name": "GEMUK CHASIS",
+    "variant": "Coklat 500gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 29700,
+    "price_5": 28200
+   },
+   {
+    "name": "GEMUK MULTIPURPOSE",
+    "variant": "100gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 15600,
+    "price_5": 14800
+   },
+   {
+    "name": "GEMUK MULTIPURPOSE",
+    "variant": "500gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 50500,
+    "price_5": 49000
+   },
+   {
+    "name": "GREASE COSMO LC EP-2 (HIGH TEMP)",
+    "variant": "100gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 16100,
+    "price_5": 15600
+   },
+   {
+    "name": "GREASE COSMO LC EP-2 (HIGH TEMP)",
+    "variant": "500gr",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "pcs",
+    "price_1": 65100,
+    "price_5": 63600
+   },
+   {
+    "name": "GEMUK CVT",
+    "variant": "100gr",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "pcs",
+    "price_1": 7100,
+    "price_5": 6600
+   }
+  ]
+ },
+ "Shell Advance": {
+  "group": "Oli Shell Advance",
+  "brand": "Shell",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ADVANCE BIRU AX7 SCOOTER OIL 10W-30 4T",
+    "variant": "0,65 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 54900,
+    "price_5": 53400
+   },
+   {
+    "name": "ADVANCE BIRU AX7 SCOOTER OIL 10W-30 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 70000,
+    "price_5": 68500
+   },
+   {
+    "name": "ADVANCE BIRU AX7 SCOOTER OIL 10W-40 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 68200,
+    "price_5": 66700
+   },
+   {
+    "name": "ADVANCE BIRU AX7 SCOOTER OIL 10W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 85400,
+    "price_5": 83900
+   },
+   {
+    "name": "ADVANCE BIRU AX7 MATIC 10W-30 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 68200,
+    "price_5": 66700
+   },
+   {
+    "name": "ADVANCE BIRU AX7 MATIC 10W-30 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 81000,
+    "price_5": 79500
+   },
+   {
+    "name": "ADVANCE BIRU AX7 MANUAL 10W-40 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 68100,
+    "price_5": 66600
+   },
+   {
+    "name": "ADVANCE BIRU AX7 MANUAL 10W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 77900,
+    "price_5": 76400
+   },
+   {
+    "name": "HELIX KUNING HX5 15W-40",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 84490,
+    "price_5": 83000
+   },
+   {
+    "name": "ADVANCE KUNING AX5 MANUAL 15W-40 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 57800,
+    "price_5": 56300
+   },
+   {
+    "name": "ADVANCE KUNING AX5 MANUAL 15W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 68700,
+    "price_5": 67200
+   },
+   {
+    "name": "ADVANCE KUNING AX5 MANUAL 20W-40 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 55400,
+    "price_5": 53900
+   },
+   {
+    "name": "ADVANCE KUNING AX5 MANUAL 20W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 67400,
+    "price_5": 65900
+   },
+   {
+    "name": "ADVANCE KUNING AX5 MATIC 10W-30 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 55800,
+    "price_5": 54300
+   },
+   {
+    "name": "ADVANCE KUNING AX5 MATIC 20W-40 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 57500,
+    "price_5": 56000
+   },
+   {
+    "name": "ADVANCE MERAH AX3 MANUAL 20W-50 4T",
+    "variant": "0,8 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 55300,
+    "price_5": 53800
+   },
+   {
+    "name": "ADVANCE MERAH AX3 MANUAL 20W-50 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 66850,
+    "price_5": 65400
+   },
+   {
+    "name": "ADVANCE HIJAU AX3 MANUAL SX 2T",
+    "variant": "0,7 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 53100,
+    "price_5": 51600
+   },
+   {
+    "name": "ADVANCE SCOOTER GEAR OIL MATIC",
+    "variant": "0,12 Liter",
+    "code": "",
+    "pack_size": 24,
+    "pack_unit": "botol",
+    "price_1": 17700,
+    "price_5": 17200
+   },
+   {
+    "name": "ADVANCE ABU ULTRA MANUAL 10W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 143600,
+    "price_5": 142100
+   },
+   {
+    "name": "ADVANCE ABU ULTRA MANUAL 15W-50 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 166900,
+    "price_5": 165400
+   },
+   {
+    "name": "ADVANCE ABU ULTRA SCOOTER 5W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 134300,
+    "price_5": 132800
+   },
+   {
+    "name": "ADVANCE ABU CITY SCOOTER 10W-30 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 99300,
+    "price_5": 97800
+   },
+   {
+    "name": "ADVANCE ABU CITY SCOOTER 10W-40 4T",
+    "variant": "1 Liter",
+    "code": "",
+    "pack_size": 12,
+    "pack_unit": "botol",
+    "price_1": 101800,
+    "price_5": 100300
+   }
+  ]
+ },
+ "Ban Dalam Motor (Gentire)": {
+  "group": "Ban Dalam",
+  "brand": "Gentire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "GNT 300/350-08",
+    "variant": "",
+    "code": "GNT001-008",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24200,
+    "price_5": 23200
+   },
+   {
+    "name": "GNT 250/275-14",
+    "variant": "",
+    "code": "GNT.002-014",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24400,
+    "price_5": 23400
+   },
+   {
+    "name": "GNT 275/300-14",
+    "variant": "",
+    "code": "GNT.003-014",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24600,
+    "price_5": 23600
+   },
+   {
+    "name": "GNT 250/275-16",
+    "variant": "",
+    "code": "GNT.005-016",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24600,
+    "price_5": 23600
+   },
+   {
+    "name": "GNT 200-17 (200/225-17)",
+    "variant": "",
+    "code": "GNT.006-017",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24400,
+    "price_5": 23400
+   },
+   {
+    "name": "GNT 225/250-17",
+    "variant": "",
+    "code": "GNT.007-017",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24600,
+    "price_5": 23600
+   },
+   {
+    "name": "GNT 250-17",
+    "variant": "",
+    "code": "GNT.008-017",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24600,
+    "price_5": 23600
+   },
+   {
+    "name": "GNT 250/275-17",
+    "variant": "",
+    "code": "GNT.009-017",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24950,
+    "price_5": 23950
+   },
+   {
+    "name": "GNT 275-17",
+    "variant": "",
+    "code": "GNT.010-017",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 24950,
+    "price_5": 23950
+   },
+   {
+    "name": "GNT 300/325-17",
+    "variant": "",
+    "code": "GNT.011-017",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 27000,
+    "price_5": 26000
+   },
+   {
+    "name": "GNT 250/275-18",
+    "variant": "",
+    "code": "GNT.013-018",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 25700,
+    "price_5": 24700
+   },
+   {
+    "name": "GNT 275/300-18",
+    "variant": "",
+    "code": "GNT.014-018",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 26100,
+    "price_5": 25100
+   },
+   {
+    "name": "GNT 300/325-18",
+    "variant": "",
+    "code": "GNT.015-018",
+    "pack_size": 40,
+    "pack_unit": "pcs",
+    "price_1": 27500,
+    "price_5": 26500
+   }
+  ]
+ },
+ "Luminaire - As Peredam Kejut Depan": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ABSOLUTE REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "AEROX",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI ESP",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT STREET LED 2020",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "BLADE NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 244700,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "CB150R LED",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "CS1",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "FAZZIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "FIZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "FORCE FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "GENIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "GL PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "GRAND",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX KING",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "KARISMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "KAZE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "LEXI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "MIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "MIO J",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "MIO M3",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "MIO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "NEX/LEXI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "NINJA 250",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 232700,
+    "price_5": null
+   },
+   {
+    "name": "NINJA KR5/150 R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "NINJA KRL/RR",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "NOUVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "PRIMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "RC100",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150 FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "SCOOPY ESP LED 2020",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SCORPIO Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 110 NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 125 FL",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 125 SP",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SMASH",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150 R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "SPIN 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA FIT NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "THUNDER 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "TIGER",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "VARIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "VARIO TECHNO 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "VEGA R NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "VEGA ZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "VERZA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 177500,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "XEON",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "XEON RC / GT 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   },
+   {
+    "name": "ZX130",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 106200,
+    "price_5": null
+   }
+  ]
+ },
+ "Luminaire - As Shock Depan + Baut/Klip": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ABSOLUTE REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "ADV 150 / PCX 150 / PCX 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 157500,
+    "price_5": null
+   },
+   {
+    "name": "AEROX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "BEAT STREET",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "BLADE NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 268700,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "CB150R (K45) LED",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 215600,
+    "price_5": null
+   },
+   {
+    "name": "CRF 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 585000,
+    "price_5": null
+   },
+   {
+    "name": "FIZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "GL 100",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "GLPRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "GRAND",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX KING",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z1",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "KARISMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 215600,
+    "price_5": null
+   },
+   {
+    "name": "LEXI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO MONO 2011",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "MIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "MIO J",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "MIO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "NEX",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "NINJA 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 215600,
+    "price_5": null
+   },
+   {
+    "name": "NINJA RR",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 215600,
+    "price_5": null
+   },
+   {
+    "name": "N-MAX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 140400,
+    "price_5": null
+   },
+   {
+    "name": "PRIMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "RC100",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA FU 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "SCOOPY",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SCOOPY FI LED",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SCORPIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN / SATRIA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SMASH / SMASH NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "SPIN 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA GTR 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 142100,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "THUNDER 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "TIGER",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 160/GENIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "VEGA R NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "VEGA ZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "VERZA 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 201400,
+    "price_5": null
+   },
+   {
+    "name": "XEON",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "XEON RC",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 118200,
+    "price_5": null
+   }
+  ]
+ },
+ "Luminaire - Peredam Kejut Belakang": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ABSOLUTE REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "ADV 150 + TUBE (K0W)",
+    "variant": "",
+    "code": "",
+    "pack_size": 6,
+    "pack_unit": "set",
+    "price_1": 359900,
+    "price_5": null
+   },
+   {
+    "name": "AEROX 155 (B65-00)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 197400,
+    "price_5": null
+   },
+   {
+    "name": "AEROX 155 + TUBE (B65)",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 311400,
+    "price_5": null
+   },
+   {
+    "name": "ATHLETE",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 186000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "BEAT ESP/STREET",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "BLADE",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "BLADE NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 292000,
+    "price_5": null
+   },
+   {
+    "name": "C.70 L (BLACK)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 220200,
+    "price_5": null
+   },
+   {
+    "name": "C.70 L (RED)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 220200,
+    "price_5": null
+   },
+   {
+    "name": "C.70 S (BLACK)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 197400,
+    "price_5": null
+   },
+   {
+    "name": "C.70 S (RED)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 197400,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 217400,
+    "price_5": null
+   },
+   {
+    "name": "CRF 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 428300,
+    "price_5": null
+   },
+   {
+    "name": "CS1",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "FAZZIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 124400,
+    "price_5": null
+   },
+   {
+    "name": "FILANO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 124400,
+    "price_5": null
+   },
+   {
+    "name": "FIZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 174600,
+    "price_5": null
+   },
+   {
+    "name": "FREEGO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 124400,
+    "price_5": null
+   },
+   {
+    "name": "GENIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 124400,
+    "price_5": null
+   },
+   {
+    "name": "GL 100",
+    "variant": "",
+    "code": "",
+    "pack_size": 0,
+    "pack_unit": "",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "GL PRO NEOTECH",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "GRAND",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 203100,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 174600,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX KING",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 174600,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 186000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 168900,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 174600,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z1",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "KARISMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 206000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 379200,
+    "price_5": null
+   },
+   {
+    "name": "LEXI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 120500,
+    "price_5": null
+   },
+   {
+    "name": "LEXI + TUBE",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW (MONO)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 265800,
+    "price_5": null
+   },
+   {
+    "name": "MIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 110200,
+    "price_5": null
+   },
+   {
+    "name": "MIO J",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 110200,
+    "price_5": null
+   },
+   {
+    "name": "MIO M3",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 110200,
+    "price_5": null
+   },
+   {
+    "name": "MIO SOUL",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 110200,
+    "price_5": null
+   },
+   {
+    "name": "NEX/LETS",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 125000,
+    "price_5": null
+   },
+   {
+    "name": "NINJA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 190600,
+    "price_5": null
+   },
+   {
+    "name": "NMAX 155 (2DP)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "NMAX 155 + TABUNG (2DP)",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 311400,
+    "price_5": null
+   },
+   {
+    "name": "NMAX 155 NEW + TABUNG (B6H)",
+    "variant": "",
+    "code": "",
+    "pack_size": 6,
+    "pack_unit": "set",
+    "price_1": 311400,
+    "price_5": null
+   },
+   {
+    "name": "PCX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 214500,
+    "price_5": null
+   },
+   {
+    "name": "PCX 150 NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 225900,
+    "price_5": null
+   },
+   {
+    "name": "PCX 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 234500,
+    "price_5": null
+   },
+   {
+    "name": "PRIMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 217400,
+    "price_5": null
+   },
+   {
+    "name": "R15 NEW / R15 V3 LED",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "RC 100",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 180300,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW BLACK",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 211700,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW CHROME",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 225900,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "SCOOPY FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "SCOOPY FI ESP 2020",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 120500,
+    "price_5": null
+   },
+   {
+    "name": "SCORPIO Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 125 SP NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 125R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 217400,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "SKYWAVE",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 234500,
+    "price_5": null
+   },
+   {
+    "name": "SMASH CHROME",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 190600,
+    "price_5": null
+   },
+   {
+    "name": "SMASH NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 185400,
+    "price_5": null
+   },
+   {
+    "name": "SMASH TITAN",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "SMASH YELLOW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 185400,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150 / SUPRA GTR 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "SPACY",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 117600,
+    "price_5": null
+   },
+   {
+    "name": "SPIN 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "STYLO 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 0,
+    "pack_unit": "",
+    "price_1": 120500,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 174600,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA FIT NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "THUNDER 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 208800,
+    "price_5": null
+   },
+   {
+    "name": "TIGER NEW + TUBE (KCJ)",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 351300,
+    "price_5": null
+   },
+   {
+    "name": "TORNADO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 217400,
+    "price_5": null
+   },
+   {
+    "name": "TS 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 277200,
+    "price_5": null
+   },
+   {
+    "name": "VARIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 150 FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 125000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO TECHNO 125 FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "VEGA R NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 163800,
+    "price_5": null
+   },
+   {
+    "name": "VEGA ZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 163800,
+    "price_5": null
+   },
+   {
+    "name": "VERZA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 197400,
+    "price_5": null
+   },
+   {
+    "name": "VESPA SUPER / SPRINT",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 125000,
+    "price_5": null
+   },
+   {
+    "name": "VESPA PX 150 (FR/DEPAN)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 277200,
+    "price_5": null
+   },
+   {
+    "name": "VESPA PX 150 (RR/BELAKANG)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 192800,
+    "price_5": null
+   },
+   {
+    "name": "WR 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 431100,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE + TUBE (BY8)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 163800,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE RED",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 140400,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE WHITE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 140400,
+    "price_5": null
+   },
+   {
+    "name": "XEON / XEON RC",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 113600,
+    "price_5": null
+   },
+   {
+    "name": "XMAX 250 (B74)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 260100,
+    "price_5": null
+   }
+  ]
+ },
+ "Luminaire - Peredam Kejut Heavy Duty": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "280 HEAVY DUTY",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 203100,
+    "price_5": null
+   },
+   {
+    "name": "320 HEAVY DUTY",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 206000,
+    "price_5": null
+   },
+   {
+    "name": "340 HEAVY DUTY",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 206000,
+    "price_5": null
+   },
+   {
+    "name": "360 HEAVY DUTY",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 211700,
+    "price_5": null
+   },
+   {
+    "name": "BEAT/VARIO HEAVY DUTY BLACK",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 127900,
+    "price_5": null
+   },
+   {
+    "name": "BEAT/VARIO HEAVY DUTY RED",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 127900,
+    "price_5": null
+   }
+  ]
+ },
+ "Luminaire - Shock Variasi Non Tabung": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "LM 045-280",
+    "variant": "",
+    "code": "LM 045-280",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "LM 045-320",
+    "variant": "",
+    "code": "LM 045-320",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "LM 045-340",
+    "variant": "",
+    "code": "LM 045-340",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 171800,
+    "price_5": null
+   },
+   {
+    "name": "LM 045-MONO",
+    "variant": "",
+    "code": "LM 045-MONO",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 107900,
+    "price_5": null
+   }
+  ]
+ },
+ "Luminaire - As Shock Depan Black + Baut/Klip": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 223100,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 223100,
+    "price_5": null
+   }
+  ]
+ },
+ "Luminaire - As Shock Depan Gold + Baut/Klip": {
+  "group": "Shockbreaker Luminaire",
+  "brand": "Luminaire",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ADV 150 / PCX 150 / PCX 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 165500,
+    "price_5": null
+   },
+   {
+    "name": "AEROX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 134100,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI/VARIO 150 FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 142700,
+    "price_5": null
+   },
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 284000,
+    "price_5": null
+   },
+   {
+    "name": "CBR150R (K45)",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 248700,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 264700,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 239000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW MONO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 239000,
+    "price_5": null
+   },
+   {
+    "name": "MIO J / MIO M3",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 134100,
+    "price_5": null
+   },
+   {
+    "name": "NINJA RR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 239000,
+    "price_5": null
+   },
+   {
+    "name": "NMAX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 165500,
+    "price_5": null
+   },
+   {
+    "name": "RX KING / RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 223100,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 142700,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 211700,
+    "price_5": null
+   },
+   {
+    "name": "SCORPIO Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 239000,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150 R / SUPRA GTR",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 211700,
+    "price_5": null
+   },
+   {
+    "name": "TIGER / TIGER NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 230500,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 160 / GENIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 142700,
+    "price_5": null
+   },
+   {
+    "name": "VERZA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 230500,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 239000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW / R 15",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 223100,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 142700,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - As Peredam Kejut Depan": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ABSOLUTE REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "ADV 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 114200,
+    "price_5": null
+   },
+   {
+    "name": "AEROX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI ESP",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "BLADE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "BLADE NEW FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 220800,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "FIZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "GENIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "GL PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "GRAND",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX KING",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z1",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "KARISMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 181400,
+    "price_5": null
+   },
+   {
+    "name": "LEXI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW MONO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "MIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "MIO J",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "MIO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "MIO SOUL",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "NEX",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "NINJA 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 181400,
+    "price_5": null
+   },
+   {
+    "name": "NINJA RR",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 181400,
+    "price_5": null
+   },
+   {
+    "name": "NMAX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 99900,
+    "price_5": null
+   },
+   {
+    "name": "PCX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 114200,
+    "price_5": null
+   },
+   {
+    "name": "PCX 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 114200,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 145000,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 128400,
+    "price_5": null
+   },
+   {
+    "name": "SCORPIO Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SHOGUN NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SMASH",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 128400,
+    "price_5": null
+   },
+   {
+    "name": "SPIN 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA FIT NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA GTR 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 114200,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "THUNDER 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 145000,
+    "price_5": null
+   },
+   {
+    "name": "TIGER",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 145000,
+    "price_5": null
+   },
+   {
+    "name": "TIGER NEW REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 153500,
+    "price_5": null
+   },
+   {
+    "name": "VARIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 150 FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO TECHNO 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "VEGA R NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "VEGA ZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "VERZA",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 115000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 115000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 115000,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 115000,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "XEON RC",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - Segitiga Atas / Kupu-Kupu": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 139300,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 220800,
+    "price_5": null
+   },
+   {
+    "name": "CBR150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 220800,
+    "price_5": null
+   },
+   {
+    "name": "CRF 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 237300,
+    "price_5": null
+   },
+   {
+    "name": "GL PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 82300,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 149000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150 LONG",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 149000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 95400,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO MONO",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 180300,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW / TIGER",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 95400,
+    "price_5": null
+   },
+   {
+    "name": "NINJA",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 149000,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 90800,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 90800,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 130700,
+    "price_5": null
+   },
+   {
+    "name": "TS 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 130700,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 130700,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 139300,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 95400,
+    "price_5": null
+   },
+   {
+    "name": "WR 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 305700,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - Shock Variasi Non Tabung": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "SC X8118T-280",
+    "variant": "RED-BLACK / GOLD-BLACK / GOLD RED",
+    "code": "SC X8118T-280",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 187700,
+    "price_5": null
+   },
+   {
+    "name": "SC X8118T-320",
+    "variant": "RED-BLACK / GOLD-BLACK / GOLD RED",
+    "code": "SC X8118T-320",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 196300,
+    "price_5": null
+   },
+   {
+    "name": "SC X8118T-340",
+    "variant": "RED-BLACK / GOLD-BLACK / GOLD RED",
+    "code": "SC X8118T-340",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 196300,
+    "price_5": null
+   },
+   {
+    "name": "SC X8118T-360",
+    "variant": "RED-BLACK / GOLD-BLACK / GOLD RED",
+    "code": "SC X8118T-360",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 202000,
+    "price_5": null
+   },
+   {
+    "name": "SC X8118T-MONO 310",
+    "variant": "RED-BLACK / GOLD-BLACK / GOLD RED",
+    "code": "SC X8118T-MONO 310",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 120500,
+    "price_5": null
+   },
+   {
+    "name": "SC X8118T-MONO 330",
+    "variant": "RED-BLACK / GOLD-BLACK / GOLD RED",
+    "code": "SC X8118T-MONO 330",
+    "pack_size": 20,
+    "pack_unit": "pcs",
+    "price_1": 120500,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-280",
+    "variant": "BLACK-BLUE / GOLD / RED, TITAN-ORANGE",
+    "code": "SC K8228J-280",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 315300,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-340",
+    "variant": "BLACK-BLUE / GOLD / RED, TITAN-ORANGE BLACK-BLUE / GOLD / PURPLE/ RED",
+    "code": "SC K8228J-340",
+    "pack_size": 10,
+    "pack_unit": "set",
+    "price_1": 315300,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-MONO 310",
+    "variant": "TITAN-ORANGE",
+    "code": "SC K8228J-MONO 310",
+    "pack_size": 15,
+    "pack_unit": "pcs",
+    "price_1": 183200,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-MONO 310",
+    "variant": "CHROME-ICE BLUE BLACK-BLUE / GOLD / PURPLE/ RED",
+    "code": "SC K8228J-MONO 310",
+    "pack_size": 15,
+    "pack_unit": "pcs",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-MONO 330",
+    "variant": "TITAN-ORANGE",
+    "code": "SC K8228J-MONO 330",
+    "pack_size": 15,
+    "pack_unit": "pcs",
+    "price_1": 183200,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-MONO 330",
+    "variant": "CHROME-ICE BLUE",
+    "code": "SC K8228J-MONO 330",
+    "pack_size": 15,
+    "pack_unit": "pcs",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-MONO 310 (AS GOLD)",
+    "variant": "BLACK-BLACK / BLUE / GOLD / PURPLE/ RED",
+    "code": "SC K8228J-MONO 310 (AS GOLD)",
+    "pack_size": 15,
+    "pack_unit": "pcs",
+    "price_1": 191700,
+    "price_5": null
+   },
+   {
+    "name": "SC K8228J-MONO 330 (AS GOLD)",
+    "variant": "BLACK-BLACK / BLUE / GOLD / PURPLE/ RED",
+    "code": "SC K8228J-MONO 330 (AS GOLD)",
+    "pack_size": 15,
+    "pack_unit": "pcs",
+    "price_1": 191700,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - Shock Variasi Tabung": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "SC-K7001J-305 / AEROX",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7001J-305 / AEROX",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 555400,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7001J-335 / N-MAX",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7001J-335 / N-MAX",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 555400,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7001J-350 / PCX",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7001J-350 / PCX",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 555400,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7001J-310MM MIO",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7001J-310MM MIO",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 285200,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7001J-330MM VARIO",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7001J-330MM VARIO",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 285200,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7002J-280",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7002J-280",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 520000,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7002J-320",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7002J-320",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 555400,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7002J-340",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7002J-340",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 520000,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7002J-310 / MIO",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7002J-310 / MIO",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 267500,
+    "price_5": null
+   },
+   {
+    "name": "SC-K7002J-330 / VARIO",
+    "variant": "BLACK-BLACK / RED",
+    "code": "SC-K7002J-330 / VARIO",
+    "pack_size": 10,
+    "pack_unit": "pcs",
+    "price_1": 267500,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - Oil Seal Shock": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "DC 26 X 37 X 10,5",
+    "variant": "SUPRA, BEAT, MIO",
+    "code": "DC 26 X 37 X 10,5",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 9000,
+    "price_5": null
+   },
+   {
+    "name": "DC 27 X 39 X 10,5",
+    "variant": "SATRIA, SHOGUN, WIN",
+    "code": "DC 27 X 39 X 10,5",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 9000,
+    "price_5": null
+   },
+   {
+    "name": "DC 31 X 43 X 10,5",
+    "variant": "GL PRO",
+    "code": "DC 31 X 43 X 10,5",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 9000,
+    "price_5": null
+   },
+   {
+    "name": "DC 33 X 46 X 11",
+    "variant": "KLX 150",
+    "code": "DC 33 X 46 X 11",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 10100,
+    "price_5": null
+   },
+   {
+    "name": "DC 37 X 50 X 11",
+    "variant": "CRF 150",
+    "code": "DC 37 X 50 X 11",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 10100,
+    "price_5": null
+   },
+   {
+    "name": "DC 41 X 53 X 8 / 10,5",
+    "variant": "BYSON",
+    "code": "DC 41 X 53 X 8 / 10,5",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 10100,
+    "price_5": null
+   },
+   {
+    "name": "DCX4 30 X 40,5 X 10,5",
+    "variant": "RX KING, TIGER, THUNDER",
+    "code": "DCX4 30 X 40,5 X 10,5",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 9000,
+    "price_5": null
+   },
+   {
+    "name": "DCX4 33 X 45 X 10,5",
+    "variant": "VIXION, SCORPIO",
+    "code": "DCX4 33 X 45 X 10,5",
+    "pack_size": 500,
+    "pack_unit": "set",
+    "price_1": 9600,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - As + Tabung Peredam Kejut Depan": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "ABSOLUTE REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "AEROX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 307000,
+    "price_5": null
+   },
+   {
+    "name": "ADV 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT OLD",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "BEAT POP FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "BLADE",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 396000,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 413000,
+    "price_5": null
+   },
+   {
+    "name": "FIZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "FORCE 1 TROMOL",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "GL PRO NEOTECH",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 257000,
+    "price_5": null
+   },
+   {
+    "name": "GRAND",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX KING",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER MX NEW 2010",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "JUPITER Z NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "KARISMA",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 380000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150 LONG",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 396000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 297000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 297000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW MONO",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "MIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "MIO J",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "MIO M3",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "MIO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "MIO SOUL",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "NMAX 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 230000,
+    "price_5": null
+   },
+   {
+    "name": "PCX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "PCX 160",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 257000,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA F 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 263000,
+    "price_5": null
+   },
+   {
+    "name": "SMASH",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA FIT NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA GTR",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA TROMOL",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "SUPRA X 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "TIGER NEW REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 297000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO 150 FI",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO OLD (DOUBLE PISTON)",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VARIO TECHNO 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VEGA R NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VEGA ZR",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VERZA",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 330000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 380000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 380000,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 253000,
+    "price_5": null
+   },
+   {
+    "name": "WR 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 1171000,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 190000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 115000,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 115000,
+    "price_5": null
+   },
+   {
+    "name": "X RIDE",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   },
+   {
+    "name": "XEON RC",
+    "variant": "",
+    "code": "",
+    "pack_size": 5,
+    "pack_unit": "set",
+    "price_1": 76000,
+    "price_5": null
+   }
+  ]
+ },
+ "Scorch - Peredam Kejut Depan + Tabung": {
+  "group": "Shockbreaker Scorch",
+  "brand": "Scorch",
+  "unit": "dus",
+  "qty_low": 1,
+  "items": [
+   {
+    "name": "BYSON",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 550000,
+    "price_5": null
+   },
+   {
+    "name": "BYSON NEW (PNP HONDA)",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 560000,
+    "price_5": null
+   },
+   {
+    "name": "CBR150",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 807000,
+    "price_5": null
+   },
+   {
+    "name": "CB150R",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 770000,
+    "price_5": null
+   },
+   {
+    "name": "CRF 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 1565000,
+    "price_5": null
+   },
+   {
+    "name": "GL PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 365000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 565000,
+    "price_5": null
+   },
+   {
+    "name": "KLX 150 LONG",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 580000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 415000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 480000,
+    "price_5": null
+   },
+   {
+    "name": "MEGA PRO NEW MONO",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 565000,
+    "price_5": null
+   },
+   {
+    "name": "NINJA 150 (PNP HONDA)",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 685000,
+    "price_5": null
+   },
+   {
+    "name": "RX KING NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 365000,
+    "price_5": null
+   },
+   {
+    "name": "SATRIA FU 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 415000,
+    "price_5": null
+   },
+   {
+    "name": "SONIC 150",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 565000,
+    "price_5": null
+   },
+   {
+    "name": "TIGER NEW REVO",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 415000,
+    "price_5": null
+   },
+   {
+    "name": "TS 125",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 565000,
+    "price_5": null
+   },
+   {
+    "name": "VERZA",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 565000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 555000,
+    "price_5": null
+   },
+   {
+    "name": "VIXION NEW",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 555000,
+    "price_5": null
+   },
+   {
+    "name": "WIN",
+    "variant": "",
+    "code": "",
+    "pack_size": 2,
+    "pack_unit": "set",
+    "price_1": 365000,
+    "price_5": null
+   },
+   {
+    "name": "WR 155",
+    "variant": "",
+    "code": "",
+    "pack_size": 1,
+    "pack_unit": "set",
+    "price_1": 1765000,
+    "price_5": null
+   }
+  ]
+ }
+}

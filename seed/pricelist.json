@@ -3,6 +3,8 @@
   "brand": "Kingland",
   "unit": "pcs",
   "qty_low": 3,
+  "group": "Ban Luar Motor",
+  "pack_unit": "pcs",
   "items": [
    {
     "name": "KJ/KL/KT 70/90-14",
@@ -253,6 +255,8 @@
   "brand": "Kingland",
   "unit": "pcs",
   "qty_low": 3,
+  "group": "Ban Luar Motor",
+  "pack_unit": "pcs",
   "items": [
    {
     "name": "KJ/KT 70/90-14",
@@ -548,6 +552,8 @@
   "brand": "HOT53",
   "unit": "dus",
   "qty_low": 1,
+  "group": "Gear Set",
+  "pack_unit": "",
   "items": [
    {
     "name": "HOT53 BLADE X NEW (106L-428H-106L-37T-14T)",

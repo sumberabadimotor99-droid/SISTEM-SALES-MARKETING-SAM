@@ -1,22 +1,28 @@
 # Sistem Harga Grosir - Sumber Abadi Motor
 
-Katalog price list grosir untuk customer (`/`) dan panel admin (`/admin`). Harga berubah real-time (SSE) di semua layar yang terbuka.
+Katalog price list grosir untuk customer (`/`) dan panel admin (`/admin`). Harga berubah real-time (SSE) di semua layar yang terbuka. Tema putih-merah-hitam (`public/style.css`).
 
 ## Menjalankan
 ```bash
 ADMIN_PASSWORD='ganti-password-kuat' npm start   # Node.js >= 22, tanpa dependency
 ```
-Tanpa `ADMIN_PASSWORD`, server membuat password sementara dan menampilkannya di log. Data tersimpan di `data/grosir.db` (SQLite) dan diisi awal dari `seed/pricelist.json` saat database masih kosong.
+Tanpa `ADMIN_PASSWORD`, server membuat password sementara dan menampilkannya di log. Data tersimpan di `data/grosir.db` (SQLite). Saat start, kategori dari `seed/*.json` yang belum ada otomatis diimpor (kategori yang sudah ada tidak ditimpa). Database versi lama dimigrasi otomatis.
 
-## Fitur
-- **Customer**: lihat harga per kategori, cari tipe, hitung total per jumlah. Ban: min. 3 pcs dan 5 pcs; gear set: per dus (1 dus dan 5 dus).
-- **Admin** (`/admin`): tambah item/kategori, ubah harga, hapus item, naikkan semua harga satu kategori sebesar persen tertentu (dibulatkan Rp100), riwayat perubahan harga.
+## Isi katalog (600 item, 27 kategori)
+- **Ban Luar Motor** (Tube, Tubeless) dan **Gear Set**: `seed/pricelist.json`
+- **Oli & Pelumas, Cairan & Grease, Oli Shell Advance, Ban Dalam, Shockbreaker Luminaire/Scorch**: `seed/pricelist_distributor.json`
 
-## Impor ulang price list dari PDF
+Aturan harga: ban dipesan per pcs (min. 3 dan 5 pcs); lainnya per dus (min. 1 dus dan 5 dus). Harga oli, grease, ban dalam, dan shockbreaker adalah **per botol/pcs/set**, total = harga × isi per dus × jumlah dus. Shockbreaker hanya punya satu harga (min. 1 dus).
+
+## Fitur admin
+Tambah/ubah/hapus item, tambah kategori, kosongkan harga 5 (untuk item satu harga), naikkan/turunkan semua harga satu kategori dengan persen (dibulatkan Rp100), riwayat perubahan harga. Login dibatasi 5 kali gagal per 15 menit.
+
+## Impor ulang dari PDF
 ```bash
-pdftotext -layout PRICELIST.pdf out.txt && python3 scripts/parse_pricelist.py out.txt
+pdftotext -layout PRICELIST_BAN_DAN_GEAR_SET.pdf a.txt && python3 scripts/parse_pricelist.py a.txt
+pdftotext -layout "PRICELIST GROSIR.pdf" b.txt      && python3 scripts/parse_distributor.py b.txt
 ```
-Skrip mencetak `ANOMALI` bila selisih harga 1 dus dan 5 dus bukan Rp5.000, supaya salah ketik di PDF bisa dicek. Hapus `data/` lalu jalankan ulang server untuk memuat seed baru.
+Kedua skrip mencetak baris `PERIKSA` / `ANOMALI` untuk angka yang janggal, dan `parse_distributor.py` memvalidasi jumlah baris terhadap jumlah harga di teks PDF. Koreksi salah ketik yang sudah dikonfirmasi ada di `CORRECTIONS` pada `parse_pricelist.py`. Untuk memuat seed baru, hapus `data/` lalu jalankan ulang server.
 
 ## Tes
 ```bash

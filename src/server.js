@@ -7,7 +7,7 @@ const { openDb, seedIfEmpty } = require('./db');
 const { calculatePrice } = require('./pricing');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
-const PAGES = { '/': 'index.html', '/admin': 'admin.html' };
+const PAGES = { '/': 'index.html', '/admin': 'admin.html', '/style.css': 'style.css' };
 const SESSION_MS = 12 * 3600e3;
 const MAX_FAILS = 5, FAIL_WINDOW_MS = 15 * 60e3;
 
@@ -21,16 +21,17 @@ function createServer(db, { adminPassword }) {
   const clients = new Set();  // koneksi SSE
 
   const q = {
-    cats: db.prepare('SELECT id,name,brand,unit,qty_low FROM categories ORDER BY sort,id'),
-    prods: db.prepare(`SELECT p.id,p.category_id,p.name,p.unit,p.base_price AS price_1,
+    cats: db.prepare('SELECT id,name,brand,unit,qty_low,group_name FROM categories ORDER BY sort,id'),
+    prods: db.prepare(`SELECT p.id,p.category_id,p.name,p.variant,p.code,p.pack_size,p.pack_unit,p.base_price AS price_1,
         (SELECT price FROM price_tiers t WHERE t.product_id=p.id AND t.min_qty=5) AS price_5, p.updated_at
         FROM products p ORDER BY p.category_id,p.id`),
     prod: db.prepare('SELECT * FROM products WHERE id=?'),
     tiers: db.prepare('SELECT min_qty,price FROM price_tiers WHERE product_id=? ORDER BY min_qty'),
     cat: db.prepare('SELECT * FROM categories WHERE id=?'),
-    addCat: db.prepare('INSERT INTO categories (name,brand,sort,unit,qty_low) VALUES (?,?,(SELECT COALESCE(MAX(sort),0)+1 FROM categories),?,?)'),
-    addProd: db.prepare('INSERT INTO products (category_id,name,unit,base_price) VALUES (?,?,?,?)'),
-    setProd: db.prepare("UPDATE products SET name=?,category_id=?,base_price=?,updated_at=datetime('now') WHERE id=?"),
+    addCat: db.prepare('INSERT INTO categories (name,brand,sort,unit,qty_low,group_name) VALUES (?,?,(SELECT COALESCE(MAX(sort),0)+1 FROM categories),?,?,?)'),
+    addProd: db.prepare('INSERT INTO products (category_id,name,variant,code,pack_size,pack_unit,base_price) VALUES (?,?,?,?,?,?,?)'),
+    setProd: db.prepare("UPDATE products SET name=?,variant=?,code=?,pack_size=?,pack_unit=?,category_id=?,base_price=?,updated_at=datetime('now') WHERE id=?"),
+    delTier5: db.prepare('DELETE FROM price_tiers WHERE product_id=? AND min_qty=5'),
     setTier: db.prepare('INSERT INTO price_tiers (product_id,min_qty,price) VALUES (?,5,?) ON CONFLICT(product_id,min_qty) DO UPDATE SET price=excluded.price'),
     delProd: db.prepare('DELETE FROM products WHERE id=?'),
     hist: db.prepare('INSERT INTO price_history (product_name,old_price_1,new_price_1,old_price_5,new_price_5,note) VALUES (?,?,?,?,?,?)'),
@@ -45,7 +46,11 @@ function createServer(db, { adminPassword }) {
   const rupiah = (v, name) => { const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > 1e9) throw new HttpError(400, `${name} harus bilangan bulat Rupiah >= 0`); return n; };
   const text = (v, name, max = 120) => { const s = String(v ?? '').trim(); if (!s || s.length > max) throw new HttpError(400, `${name} wajib diisi (maks ${max} karakter)`); return s; };
   const idOf = (v) => { const n = Number(v); if (!Number.isInteger(n) || n < 1) throw new HttpError(400, 'id tidak valid'); return n; };
-  const checkPair = (p1, p5) => { if (p5 > p1) throw new HttpError(400, 'Harga min. 5 dus tidak boleh lebih mahal dari harga min. 1 dus'); };
+  const optPrice = (v, name) => (v === null || v === undefined || v === '' ? null : rupiah(v, name));
+  const opt = (v, max = 120) => String(v ?? '').trim().slice(0, max);
+  const packSize = (v) => { const n = Number(v ?? 1); if (!Number.isInteger(n) || n < 0 || n > 100000) throw new HttpError(400, 'pack_size harus bilangan bulat >= 0'); return n; };
+  const setTier5 = (pid, p5) => (p5 == null ? q.delTier5.run(pid) : q.setTier.run(pid, p5));
+  const checkPair = (p1, p5) => { if (p5 != null && p5 > p1) throw new HttpError(400, 'Harga min. 5 dus tidak boleh lebih mahal dari harga min. 1 dus'); };
 
   const readBody = (req) => new Promise((resolve, reject) => {
     let data = '', big = false;
@@ -77,7 +82,8 @@ function createServer(db, { adminPassword }) {
       if (!prod) throw new HttpError(404, 'Produk tidak ada');
       const qty = Number(url.searchParams.get('qty'));
       if (!Number.isInteger(qty) || qty < 1) throw new HttpError(400, 'qty harus bilangan bulat >= 1');
-      return json(res, 200, { name: prod.name, ...calculatePrice(prod, q.tiers.all(prod.id), qty) });
+      const r = calculatePrice(prod, q.tiers.all(prod.id), qty);
+      return json(res, 200, { name: prod.name, pack_size: prod.pack_size, ...r, total: prod.pack_size > 0 ? r.subtotal * prod.pack_size : null });
     }
 
     if (a === 'events' && m === 'GET') {
@@ -116,7 +122,7 @@ function createServer(db, { adminPassword }) {
 
     if (b === 'categories' && !c && m === 'POST') {
       const body = await readBody(req);
-      const id = Number(q.addCat.run(text(body.name, 'name', 80), String(body.brand || '').slice(0, 80), body.unit === 'pcs' ? 'pcs' : 'dus', Math.min(Math.max(parseInt(body.qty_low, 10) || 1, 1), 5)).lastInsertRowid);
+      const id = Number(q.addCat.run(text(body.name, 'name', 80), String(body.brand || '').slice(0, 80), body.unit === 'pcs' ? 'pcs' : 'dus', Math.min(Math.max(parseInt(body.qty_low, 10) || 1, 1), 5), String(body.group_name || '').trim().slice(0, 80)).lastInsertRowid);
       broadcast(); return json(res, 201, { id });
     }
 
@@ -131,9 +137,9 @@ function createServer(db, { adminPassword }) {
         const items = q.prods.all().filter((p) => p.category_id === cid);
         for (const p of items) {
           const n1 = round(p.price_1), n5 = p.price_5 == null ? null : Math.min(round(p.price_5), n1);
-          q.setProd.run(p.name, cid, n1, p.id);
+          q.setProd.run(p.name, p.variant, p.code, p.pack_size, p.pack_unit, cid, n1, p.id);
           if (n5 != null) q.setTier.run(p.id, n5);
-          q.hist.run(p.name, p.price_1, n1, p.price_5, n5, `Penyesuaian ${pct > 0 ? '+' : ''}${pct}%`);
+          q.hist.run(p.name + (p.variant ? ' ' + p.variant : ''), p.price_1, n1, p.price_5, n5, `Penyesuaian ${pct > 0 ? '+' : ''}${pct}%`);
         }
         return items.length;
       });
@@ -143,19 +149,24 @@ function createServer(db, { adminPassword }) {
     if (b === 'products' && !c && m === 'POST') {
       const body = await readBody(req);
       const cid = idOf(body.category_id); if (!q.cat.get(cid)) throw new HttpError(404, 'Kategori tidak ada');
-      const name = text(body.name, 'name'), p1 = rupiah(body.price_1, 'price_1'), p5 = rupiah(body.price_5, 'price_5');
+      const name = text(body.name, 'name'), p1 = rupiah(body.price_1, 'price_1'), p5 = optPrice(body.price_5, 'price_5');
+      const variant = opt(body.variant), code = opt(body.code, 60), size = packSize(body.pack_size), unit = opt(body.pack_unit, 20);
       checkPair(p1, p5);
-      const id = tx(() => { const i = Number(q.addProd.run(cid, name, q.cat.get(cid).unit, p1).lastInsertRowid); q.setTier.run(i, p5); q.hist.run(name, null, p1, null, p5, 'Item baru'); return i; });
+      const id = tx(() => { const i = Number(q.addProd.run(cid, name, variant, code, size, unit, p1).lastInsertRowid); if (p5 != null) q.setTier.run(i, p5); q.hist.run(name + (variant ? ' ' + variant : ''), null, p1, null, p5, 'Item baru'); return i; });
       broadcast(); return json(res, 201, { id });
     }
     if (b === 'products' && c && m === 'PUT') {
       const pid = idOf(c); const old = q.prods.all().find((p) => p.id === pid);
       if (!old) throw new HttpError(404, 'Produk tidak ada');
       const body = await readBody(req);
+      const has = (k) => Object.prototype.hasOwnProperty.call(body, k);
       const name = text(body.name ?? old.name, 'name'), cid = idOf(body.category_id ?? old.category_id);
-      const p1 = rupiah(body.price_1 ?? old.price_1, 'price_1'), p5 = rupiah(body.price_5 ?? old.price_5, 'price_5');
+      const variant = has('variant') ? opt(body.variant) : old.variant, code = has('code') ? opt(body.code, 60) : old.code;
+      const size = has('pack_size') ? packSize(body.pack_size) : old.pack_size, unit = has('pack_unit') ? opt(body.pack_unit, 20) : old.pack_unit;
+      const p1 = rupiah(body.price_1 ?? old.price_1, 'price_1'), p5 = has('price_5') ? optPrice(body.price_5, 'price_5') : old.price_5;
       checkPair(p1, p5); if (!q.cat.get(cid)) throw new HttpError(404, 'Kategori tidak ada');
-      tx(() => { q.setProd.run(name, cid, p1, pid); q.setTier.run(pid, p5); if (p1 !== old.price_1 || p5 !== old.price_5) q.hist.run(name, old.price_1, p1, old.price_5, p5, 'Ubah harga'); });
+      tx(() => { q.setProd.run(name, variant, code, size, unit, cid, p1, pid); setTier5(pid, p5);
+        if (p1 !== old.price_1 || p5 !== old.price_5) q.hist.run(name + (variant ? ' ' + variant : ''), old.price_1, p1, old.price_5, p5, 'Ubah harga'); });
       broadcast(); return json(res, 200, { ok: true });
     }
     if (b === 'products' && c && m === 'DELETE') { q.delProd.run(idOf(c)); broadcast(); return json(res, 200, { ok: true }); }
@@ -170,7 +181,7 @@ function createServer(db, { adminPassword }) {
       if (parts[0] === 'api') return await handleApi(req, res, url, parts);
       const file = PAGES[url.pathname];
       if (!file || req.method !== 'GET') throw new HttpError(404, 'Tidak ditemukan');
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Cache-Control': 'no-cache' });
+      res.writeHead(200, { 'Content-Type': file.endsWith('.css') ? 'text/css; charset=utf-8' : 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Cache-Control': 'no-cache' });
       res.end(fs.readFileSync(path.join(PUBLIC, file)));
     } catch (e) {
       if (res.headersSent) return res.end();
