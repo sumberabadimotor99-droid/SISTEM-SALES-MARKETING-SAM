@@ -12,7 +12,9 @@ function openDb(file = path.join(__dirname, '..', 'data', 'grosir.db')) {
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       name TEXT NOT NULL UNIQUE,
       brand TEXT NOT NULL DEFAULT '',
-      sort INTEGER NOT NULL DEFAULT 0
+      sort INTEGER NOT NULL DEFAULT 0,
+      unit TEXT NOT NULL DEFAULT 'dus',        -- satuan kategori (dus / pcs)
+      qty_low INTEGER NOT NULL DEFAULT 1       -- jumlah minimum untuk harga tier-1
     );
     CREATE TABLE IF NOT EXISTS products (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -39,6 +41,9 @@ function openDb(file = path.join(__dirname, '..', 'data', 'grosir.db')) {
       changed_at TEXT NOT NULL DEFAULT (datetime('now'))
     );
   `);
+  const cols = db.prepare('PRAGMA table_info(categories)').all().map((c) => c.name);   // migrasi database lama
+  if (!cols.includes('unit')) db.exec("ALTER TABLE categories ADD COLUMN unit TEXT NOT NULL DEFAULT 'dus'");
+  if (!cols.includes('qty_low')) db.exec('ALTER TABLE categories ADD COLUMN qty_low INTEGER NOT NULL DEFAULT 1');
   return db;
 }
 
@@ -46,16 +51,16 @@ function openDb(file = path.join(__dirname, '..', 'data', 'grosir.db')) {
 function seedIfEmpty(db, file = path.join(__dirname, '..', 'seed', 'pricelist.json')) {
   if (db.prepare('SELECT COUNT(*) c FROM categories').get().c > 0 || !fs.existsSync(file)) return;
   const data = JSON.parse(fs.readFileSync(file, 'utf8'));
-  const addC = db.prepare('INSERT INTO categories (name,brand,sort) VALUES (?,?,?)');
+  const addC = db.prepare('INSERT INTO categories (name,brand,sort,unit,qty_low) VALUES (?,?,?,?,?)');
   const addP = db.prepare('INSERT INTO products (category_id,name,unit,base_price) VALUES (?,?,?,?)');
   const addT = db.prepare('INSERT INTO price_tiers (product_id,min_qty,price) VALUES (?,?,?)');
   let sort = 0;
   db.exec('BEGIN');
   try {
     for (const [name, c] of Object.entries(data)) {
-      const cid = addC.run(name, c.brand, sort++).lastInsertRowid;
+      const cid = addC.run(name, c.brand, sort++, c.unit || 'dus', c.qty_low || 1).lastInsertRowid;
       for (const it of c.items) {
-        const pid = addP.run(cid, it.name, 'dus', it.price_1).lastInsertRowid;
+        const pid = addP.run(cid, it.name, c.unit || 'dus', it.price_1).lastInsertRowid;
         addT.run(pid, 5, it.price_5);
       }
     }

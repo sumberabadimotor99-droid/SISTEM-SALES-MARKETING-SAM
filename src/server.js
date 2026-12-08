@@ -21,14 +21,14 @@ function createServer(db, { adminPassword }) {
   const clients = new Set();  // koneksi SSE
 
   const q = {
-    cats: db.prepare('SELECT id,name,brand FROM categories ORDER BY sort,id'),
+    cats: db.prepare('SELECT id,name,brand,unit,qty_low FROM categories ORDER BY sort,id'),
     prods: db.prepare(`SELECT p.id,p.category_id,p.name,p.unit,p.base_price AS price_1,
         (SELECT price FROM price_tiers t WHERE t.product_id=p.id AND t.min_qty=5) AS price_5, p.updated_at
         FROM products p ORDER BY p.category_id,p.id`),
     prod: db.prepare('SELECT * FROM products WHERE id=?'),
     tiers: db.prepare('SELECT min_qty,price FROM price_tiers WHERE product_id=? ORDER BY min_qty'),
     cat: db.prepare('SELECT * FROM categories WHERE id=?'),
-    addCat: db.prepare('INSERT INTO categories (name,brand,sort) VALUES (?,?,(SELECT COALESCE(MAX(sort),0)+1 FROM categories))'),
+    addCat: db.prepare('INSERT INTO categories (name,brand,sort,unit,qty_low) VALUES (?,?,(SELECT COALESCE(MAX(sort),0)+1 FROM categories),?,?)'),
     addProd: db.prepare('INSERT INTO products (category_id,name,unit,base_price) VALUES (?,?,?,?)'),
     setProd: db.prepare("UPDATE products SET name=?,category_id=?,base_price=?,updated_at=datetime('now') WHERE id=?"),
     setTier: db.prepare('INSERT INTO price_tiers (product_id,min_qty,price) VALUES (?,5,?) ON CONFLICT(product_id,min_qty) DO UPDATE SET price=excluded.price'),
@@ -116,7 +116,7 @@ function createServer(db, { adminPassword }) {
 
     if (b === 'categories' && !c && m === 'POST') {
       const body = await readBody(req);
-      const id = Number(q.addCat.run(text(body.name, 'name', 80), String(body.brand || '').slice(0, 80)).lastInsertRowid);
+      const id = Number(q.addCat.run(text(body.name, 'name', 80), String(body.brand || '').slice(0, 80), body.unit === 'pcs' ? 'pcs' : 'dus', Math.min(Math.max(parseInt(body.qty_low, 10) || 1, 1), 5)).lastInsertRowid);
       broadcast(); return json(res, 201, { id });
     }
 
@@ -145,7 +145,7 @@ function createServer(db, { adminPassword }) {
       const cid = idOf(body.category_id); if (!q.cat.get(cid)) throw new HttpError(404, 'Kategori tidak ada');
       const name = text(body.name, 'name'), p1 = rupiah(body.price_1, 'price_1'), p5 = rupiah(body.price_5, 'price_5');
       checkPair(p1, p5);
-      const id = tx(() => { const i = Number(q.addProd.run(cid, name, 'dus', p1).lastInsertRowid); q.setTier.run(i, p5); q.hist.run(name, null, p1, null, p5, 'Item baru'); return i; });
+      const id = tx(() => { const i = Number(q.addProd.run(cid, name, q.cat.get(cid).unit, p1).lastInsertRowid); q.setTier.run(i, p5); q.hist.run(name, null, p1, null, p5, 'Item baru'); return i; });
       broadcast(); return json(res, 201, { id });
     }
     if (b === 'products' && c && m === 'PUT') {

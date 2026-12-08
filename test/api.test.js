@@ -27,6 +27,14 @@ test('katalog publik berisi 3 kategori dari price list', () => withServer(async 
   assert.equal(it.price_1, 167000); assert.equal(it.price_5, 162000);
 }));
 
+test('ban per pcs (min. 3 & 5), gear set per dus, salah ketik PDF sudah direvisi', () => withServer(async (c) => {
+  const cats = (await c.j('/api/catalog')).body.categories;
+  assert.deepEqual(cats.map((x) => [x.unit, x.qty_low]), [['pcs', 3], ['pcs', 3], ['dus', 1]]);
+  const t = cats[0].items[0]; assert.equal(t.price_1, 114500); assert.equal(t.price_5, 109500);
+  assert.equal(cats[2].items.find((i) => i.name.includes('SUPRA FIT')).price_5, 72200);
+  assert.ok(cats.flatMap((x) => x.items).every((i) => i.price_5 <= i.price_1));
+}));
+
 test('endpoint admin ditolak tanpa login', () => withServer(async (c) => {
   assert.equal((await c.j('/api/admin/products', 'POST', { category_id: 1, name: 'x', price_1: 1, price_5: 1 })).status, 401);
   assert.equal((await c.j('/api/admin/history')).status, 401);

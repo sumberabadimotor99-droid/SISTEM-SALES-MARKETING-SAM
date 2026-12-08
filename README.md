@@ -9,7 +9,7 @@ ADMIN_PASSWORD='ganti-password-kuat' npm start   # Node.js >= 22, tanpa dependen
 Tanpa `ADMIN_PASSWORD`, server membuat password sementara dan menampilkannya di log. Data tersimpan di `data/grosir.db` (SQLite) dan diisi awal dari `seed/pricelist.json` saat database masih kosong.
 
 ## Fitur
-- **Customer**: lihat harga per kategori, cari tipe, hitung total per jumlah dus (min. 5 dus otomatis pakai harga 5 dus).
+- **Customer**: lihat harga per kategori, cari tipe, hitung total per jumlah. Ban: min. 3 pcs dan 5 pcs; gear set: per dus (1 dus dan 5 dus).
 - **Admin** (`/admin`): tambah item/kategori, ubah harga, hapus item, naikkan semua harga satu kategori sebesar persen tertentu (dibulatkan Rp100), riwayat perubahan harga.
 
 ## Impor ulang price list dari PDF

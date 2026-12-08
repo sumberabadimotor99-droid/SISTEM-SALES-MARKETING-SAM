@@ -31,7 +31,7 @@
 <main>
   <div class="bar"><input id="q" type="search" placeholder="Cari tipe / ukuran, mis. 80/90-14 atau supra"></div>
   <div class="tabs" id="tabs"></div>
-  <p class="note">Harga per dus (Rupiah). Isi kolom <b>Jml dus</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan tampil langsung di halaman ini. <span id="upd"></span></p>
+  <p class="note">Harga per satuan (Rupiah): ban per pcs, gear set per dus. Isi kolom <b>Jml</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan tampil langsung di halaman ini. <span id="upd"></span></p>
   <div id="list"></div>
 </main>
 <footer>WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
@@ -49,20 +49,21 @@ function render(flashIds = new Set()) {
     const items = c.items.filter(i => !term || i.name.toLowerCase().includes(term));
     if (!items.length) return '';
     return `<section><h2>${esc(c.name)} <small>${esc(c.brand)}</small></h2><table>
-      <tr><th>Tipe</th><th class="n">Min. 1 dus</th><th class="n">Min. 5 dus</th><th class="n">Jml dus</th><th class="n hide-s">Total</th></tr>
+      <tr><th>Tipe</th><th class="n">Min. ${c.qty_low} ${c.unit}</th><th class="n">Min. 5 ${c.unit}</th><th class="n">Jml ${c.unit}</th><th class="n hide-s">Total</th></tr>
       ${items.map(i => { const qn = qtys.get(i.id) || ''; const unit = qn >= 5 && i.price_5 != null ? i.price_5 : i.price_1;
         return `<tr data-id="${i.id}" class="${flashIds.has(i.id)?'flash':''}"><td>${esc(i.name)}</td><td class="n">${rp(i.price_1)}</td><td class="n best">${rp(i.price_5)}</td>
-        <td class="n"><input type="number" min="1" value="${qn}" data-qty="${i.id}"></td><td class="n hide-s" id="t${i.id}">${qn ? rp(unit * qn) : ''}</td></tr>`; }).join('')}
+        <td class="n"><input type="number" min="1" value="${qn}" data-qty="${i.id}"></td><td class="n hide-s" id="t${i.id}">${total(c, qn, unit)}</td></tr>`; }).join('')}
     </table></section>`;
   }).join('');
   $('list').innerHTML = html || '<div class="empty">Tidak ada produk yang cocok.</div>';
   $('upd').textContent = data.updated_at ? 'Harga diperbarui: ' + data.updated_at + ' UTC' : '';
 }
+const total = (c, n, unit) => !n ? '' : n < c.qty_low ? `<small style="color:#c0392b">min. ${c.qty_low} ${c.unit}</small>` : rp(unit * n);
 function setQty(id, v) {
   const n = parseInt(v, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id);
-  const item = data.categories.flatMap(c => c.items).find(i => i.id === id);
+  const c = data.categories.find(c => c.items.some(i => i.id === id)), item = c.items.find(i => i.id === id);
   const unit = n >= 5 && item.price_5 != null ? item.price_5 : item.price_1;
-  const cell = $('t' + id); if (cell) cell.textContent = n > 0 ? rp(unit * n) : '';
+  const cell = $('t' + id); if (cell) cell.innerHTML = total(c, n > 0 ? n : 0, unit);
 }
 async function load() {
   const r = await fetch('/api/catalog'); data = await r.json();

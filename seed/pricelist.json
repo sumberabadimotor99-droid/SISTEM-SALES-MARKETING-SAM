@@ -1,11 +1,13 @@
 {
  "Ban Luar Motor Tube": {
   "brand": "Kingland",
+  "unit": "pcs",
+  "qty_low": 3,
   "items": [
    {
     "name": "KJ/KL/KT 70/90-14",
     "price_1": 114500,
-    "price_5": 139500,
+    "price_5": 109500,
     "raw": [
      "114.500",
      "139.500"
@@ -249,6 +251,8 @@
  },
  "Ban Luar Motor Tubeless": {
   "brand": "Kingland",
+  "unit": "pcs",
+  "qty_low": 3,
   "items": [
    {
     "name": "KJ/KT 70/90-14",
@@ -542,6 +546,8 @@
  },
  "Gear Set Motor": {
   "brand": "HOT53",
+  "unit": "dus",
+  "qty_low": 1,
   "items": [
    {
     "name": "HOT53 BLADE X NEW (106L-428H-106L-37T-14T)",
@@ -573,7 +579,7 @@
    {
     "name": "HOT53 SUPRA FIT NEW (428H-106L-36T-14T)",
     "price_1": 77200,
-    "price_5": 72100,
+    "price_5": 72200,
     "raw": [
      "77.200",
      "72.100"
