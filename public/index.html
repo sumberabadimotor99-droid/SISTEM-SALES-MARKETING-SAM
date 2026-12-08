@@ -3,94 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sistem Harga Grosir</title>
+<title>Price List Grosir - Sumber Abadi Motor</title>
 <style>
   *{box-sizing:border-box} body{font-family:system-ui,sans-serif;margin:0;background:#f4f5f7;color:#1c1e21}
-  header{background:#1f3a5f;color:#fff;padding:14px 20px;font-size:18px;font-weight:600}
-  main{max-width:1000px;margin:20px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
-  @media(max-width:760px){main{grid-template-columns:1fr}}
-  section{background:#fff;border-radius:10px;padding:16px;box-shadow:0 1px 3px #0001}
-  h2{margin:0 0 12px;font-size:16px} label{display:block;font-size:13px;margin:8px 0 3px;color:#555}
-  input,select,button{font:inherit;padding:8px;border:1px solid #ccd;border-radius:6px;width:100%}
-  button{background:#1f3a5f;color:#fff;border:0;cursor:pointer;margin-top:10px} button.s{width:auto;padding:3px 8px;margin:0;background:#c0392b}
-  .row{display:flex;gap:8px} .row>*{flex:1}
-  .result{background:#eef5ff;border-radius:8px;padding:12px;margin-top:12px;line-height:1.6}
-  .big{font-size:24px;font-weight:700;color:#1f3a5f} .hint{color:#1e7e34;font-size:13px}
-  table{width:100%;border-collapse:collapse;font-size:14px} td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}
-  .full{grid-column:1/-1} .err{color:#c0392b;font-size:13px;min-height:16px}
+  header{background:#1f3a5f;color:#fff;padding:16px 20px} header h1{margin:0;font-size:20px} header small{opacity:.8}
+  .live{float:right;font-size:13px;display:flex;align-items:center;gap:6px} .dot{width:9px;height:9px;border-radius:50%;background:#aaa}
+  .live.on .dot{background:#3ddc84;box-shadow:0 0 6px #3ddc84}
+  main{max-width:900px;margin:16px auto;padding:0 12px}
+  .bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  input{font:inherit;padding:9px;border:1px solid #ccd;border-radius:8px;flex:1;min-width:180px}
+  .tabs button{font:inherit;padding:8px 12px;border:1px solid #ccd;background:#fff;border-radius:20px;cursor:pointer;margin:0 4px 6px 0}
+  .tabs button.on{background:#1f3a5f;color:#fff;border-color:#1f3a5f}
+  section{background:#fff;border-radius:10px;margin-bottom:16px;box-shadow:0 1px 3px #0001;overflow-x:auto}
+  h2{margin:0;padding:12px 14px;font-size:16px;background:#e9eef5} h2 small{font-weight:400;color:#555}
+  table{width:100%;border-collapse:collapse;font-size:14px} th,td{padding:9px 12px;border-bottom:1px solid #eee;text-align:left}
+  th{font-size:12px;color:#666;text-transform:uppercase} td.n,th.n{text-align:right;white-space:nowrap}
+  td.best{font-weight:700;color:#1e7e34} td input{width:70px;min-width:0;padding:5px;text-align:right}
+  @keyframes flash{from{background:#fff3a8}to{background:transparent}} .flash{animation:flash 3s}
+  .empty{padding:24px;text-align:center;color:#777} footer{text-align:center;color:#666;font-size:13px;padding:20px}
+  .note{font-size:12px;color:#777;margin:0 2px 12px}
+  @media(max-width:560px){th,td{padding:7px 4px;font-size:12px} .hide-s{display:none} td input{width:48px}}
 </style>
 </head>
 <body>
-<header>Sistem Harga Grosir</header>
+<header><span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan…</span></span>
+  <h1>Price List Grosir</h1><small>Sumber Abadi Motor · Samarinda</small></header>
 <main>
-  <section>
-    <h2>Hitung Harga</h2>
-    <label>Produk</label><select id="cProduct"></select>
-    <label>Level pelanggan</label><select id="cLevel"></select>
-    <label>Jumlah</label><input id="cQty" type="number" min="1" value="1">
-    <div id="result" class="result">Pilih produk dan jumlah.</div>
-  </section>
-  <section>
-    <h2>Tambah Produk</h2>
-    <div class="row"><div><label>SKU</label><input id="pSku"></div><div><label>Satuan</label><input id="pUnit" value="pcs"></div></div>
-    <label>Nama</label><input id="pName">
-    <label>Harga eceran (Rp)</label><input id="pPrice" type="number" min="0">
-    <button onclick="addProduct()">Simpan produk</button><div id="pErr" class="err"></div>
-    <h2 style="margin-top:18px">Level Pelanggan</h2>
-    <table id="levels"></table>
-    <div class="row"><input id="lName" placeholder="Nama level"><input id="lDisc" type="number" placeholder="Diskon %" min="0" max="100"></div>
-    <button onclick="addLevel()">Tambah level</button><div id="lErr" class="err"></div>
-  </section>
-  <section class="full">
-    <h2>Daftar Produk &amp; Tier Harga</h2>
-    <div id="products"></div><div id="tErr" class="err"></div>
-  </section>
+  <div class="bar"><input id="q" type="search" placeholder="Cari tipe / ukuran, mis. 80/90-14 atau supra"></div>
+  <div class="tabs" id="tabs"></div>
+  <p class="note">Harga per dus (Rupiah). Isi kolom <b>Jml dus</b> untuk menghitung total otomatis. Harga bisa berubah sewaktu-waktu dan tampil langsung di halaman ini. <span id="upd"></span></p>
+  <div id="list"></div>
 </main>
+<footer>WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
 <script>
-const rp = n => 'Rp' + Number(n).toLocaleString('id-ID');
-const api = async (url, opt) => {
-  const r = await fetch(url, opt && { method: opt.method, headers: {'Content-Type':'application/json'}, body: opt.body && JSON.stringify(opt.body) });
-  const j = await r.json(); if (!r.ok) throw new Error(j.error); return j;
-};
+const rp = n => n == null ? '-' : 'Rp ' + Number(n).toLocaleString('id-ID');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let products = [], levels = [];
+let data = { categories: [] }, tab = 'all', prev = new Map(), qtys = new Map();
+const $ = id => document.getElementById(id);
 
+function render(flashIds = new Set()) {
+  const term = $('q').value.trim().toLowerCase();
+  $('tabs').innerHTML = [['all','Semua'], ...data.categories.map(c => [c.id, c.name])]
+    .map(([id, n]) => `<button class="${String(tab)===String(id)?'on':''}" data-tab="${id}">${esc(n)}</button>`).join('');
+  const html = data.categories.filter(c => tab === 'all' || String(c.id) === String(tab)).map(c => {
+    const items = c.items.filter(i => !term || i.name.toLowerCase().includes(term));
+    if (!items.length) return '';
+    return `<section><h2>${esc(c.name)} <small>${esc(c.brand)}</small></h2><table>
+      <tr><th>Tipe</th><th class="n">Min. 1 dus</th><th class="n">Min. 5 dus</th><th class="n">Jml dus</th><th class="n hide-s">Total</th></tr>
+      ${items.map(i => { const qn = qtys.get(i.id) || ''; const unit = qn >= 5 && i.price_5 != null ? i.price_5 : i.price_1;
+        return `<tr data-id="${i.id}" class="${flashIds.has(i.id)?'flash':''}"><td>${esc(i.name)}</td><td class="n">${rp(i.price_1)}</td><td class="n best">${rp(i.price_5)}</td>
+        <td class="n"><input type="number" min="1" value="${qn}" data-qty="${i.id}"></td><td class="n hide-s" id="t${i.id}">${qn ? rp(unit * qn) : ''}</td></tr>`; }).join('')}
+    </table></section>`;
+  }).join('');
+  $('list').innerHTML = html || '<div class="empty">Tidak ada produk yang cocok.</div>';
+  $('upd').textContent = data.updated_at ? 'Harga diperbarui: ' + data.updated_at + ' UTC' : '';
+}
+function setQty(id, v) {
+  const n = parseInt(v, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id);
+  const item = data.categories.flatMap(c => c.items).find(i => i.id === id);
+  const unit = n >= 5 && item.price_5 != null ? item.price_5 : item.price_1;
+  const cell = $('t' + id); if (cell) cell.textContent = n > 0 ? rp(unit * n) : '';
+}
 async function load() {
-  [products, levels] = await Promise.all([api('/api/products'), api('/api/levels')]);
-  const pv = cProduct.value, lv = cLevel.value;
-  cProduct.innerHTML = products.map(p => `<option value="${p.id}">${esc(p.name)} (${esc(p.sku)})</option>`).join('');
-  cLevel.innerHTML = '<option value="">Tanpa level</option>' + levels.map(l => `<option value="${l.id}">${esc(l.name)} (-${l.discount_percent}%)</option>`).join('');
-  if (pv) cProduct.value = pv; if (lv) cLevel.value = lv;
-  document.getElementById('levels').innerHTML = '<tr><th>Level</th><th>Diskon</th><th></th></tr>' +
-    levels.map(l => `<tr><td>${esc(l.name)}</td><td>${l.discount_percent}%</td><td><button class="s" onclick="del('/api/levels/${l.id}')">hapus</button></td></tr>`).join('');
-  document.getElementById('products').innerHTML = products.map(p => `
-    <div style="margin-bottom:16px"><b>${esc(p.name)}</b> <small>${esc(p.sku)} · per ${esc(p.unit)}</small>
-      <table><tr><th>Mulai jumlah</th><th>Harga/satuan</th><th></th></tr>
-        <tr><td>1</td><td>${rp(p.base_price)}</td><td></td></tr>
-        ${p.tiers.map(t => `<tr><td>${t.min_qty}+</td><td>${rp(t.price)}</td><td><button class="s" onclick="del('/api/products/${p.id}/tiers/${t.min_qty}')">hapus</button></td></tr>`).join('')}
-      </table>
-      <div class="row" style="margin-top:6px"><input id="tq${p.id}" type="number" min="2" placeholder="Min. jumlah"><input id="tp${p.id}" type="number" min="0" placeholder="Harga"><button style="margin:0" onclick="addTier(${p.id})">+ Tier</button><button class="s" style="width:auto" onclick="del('/api/products/${p.id}')">hapus produk</button></div>
-    </div>`).join('');
-  calc();
+  const r = await fetch('/api/catalog'); data = await r.json();
+  const flash = new Set(), now = new Map();
+  for (const c of data.categories) for (const i of c.items) { const k = i.price_1 + '/' + i.price_5; now.set(i.id, k); if (prev.size && prev.get(i.id) !== k) flash.add(i.id); }
+  prev = now; render(flash);
 }
-async function calc() {
-  if (!cProduct.value) return;
-  try {
-    const qs = new URLSearchParams({ product_id: cProduct.value, qty: cQty.value, level_id: cLevel.value });
-    const r = await api('/api/price?' + qs);
-    result.innerHTML = `Harga satuan: <span class="big">${rp(r.unit_price)}</span> / ${esc(r.product.unit)}<br>
-      Total (${r.qty} ${esc(r.product.unit)}): <b>${rp(r.subtotal)}</b><br>
-      <small>Tier ${r.tier_min_qty}+ = ${rp(r.tier_price)}${r.level ? ` · level ${esc(r.level)} -${r.discount_percent}%` : ''}</small>` +
-      (r.next_tier ? `<div class="hint">Tambah ${r.next_tier.add_qty} lagi (jadi ${r.next_tier.min_qty}) → ${rp(r.next_tier.unit_price)}/satuan, hemat ${rp(r.next_tier.saving_vs_now)}</div>` : '');
-  } catch (e) { result.textContent = e.message; }
+document.addEventListener('input', e => { if (e.target.id === 'q') render(); else if (e.target.dataset.qty) setQty(Number(e.target.dataset.qty), e.target.value); });
+document.addEventListener('click', e => { if (e.target.dataset.tab) { tab = e.target.dataset.tab; render(); } });
+function connect() {
+  const es = new EventSource('/api/events');
+  es.onopen = () => { $('live').classList.add('on'); $('liveTxt').textContent = 'Live'; load(); };
+  es.addEventListener('change', load);
+  es.onerror = () => { $('live').classList.remove('on'); $('liveTxt').textContent = 'Terputus, mencoba lagi…'; };
 }
-async function guard(errEl, fn) { try { document.getElementById(errEl).textContent = ''; await fn(); await load(); } catch (e) { document.getElementById(errEl).textContent = e.message; } }
-const addProduct = () => guard('pErr', () => api('/api/products', { method:'POST', body:{ sku:pSku.value, name:pName.value, unit:pUnit.value, base_price:pPrice.value } }));
-const addLevel = () => guard('lErr', () => api('/api/levels', { method:'POST', body:{ name:lName.value, discount_percent:lDisc.value } }));
-const addTier = id => guard('tErr', () => api(`/api/products/${id}/tiers`, { method:'POST', body:{ min_qty:document.getElementById('tq'+id).value, price:document.getElementById('tp'+id).value } }));
-const del = url => confirm('Yakin hapus?') && guard('tErr', () => api(url, { method:'DELETE' }));
-[cProduct, cLevel, cQty].forEach(e => e.addEventListener('input', calc));
-load();
+load(); connect();
 </script>
 </body>
 </html>

@@ -2,108 +2,195 @@
 const http = require('node:http');
 const fs = require('node:fs');
 const path = require('node:path');
+const crypto = require('node:crypto');
 const { openDb, seedIfEmpty } = require('./db');
 const { calculatePrice } = require('./pricing');
 
 const PUBLIC = path.join(__dirname, '..', 'public');
+const PAGES = { '/': 'index.html', '/admin': 'admin.html' };
+const SESSION_MS = 12 * 3600e3;
+const MAX_FAILS = 5, FAIL_WINDOW_MS = 15 * 60e3;
 
-function createServer(db) {
+class HttpError extends Error { constructor(code, msg) { super(msg); this.code = code; } }
+const sha = (s) => crypto.createHash('sha256').update(String(s)).digest();
+
+function createServer(db, { adminPassword }) {
+  if (!adminPassword) throw new Error('adminPassword wajib diisi');
+  const sessions = new Map(); // token -> expiry
+  const fails = new Map();    // ip -> {n, until}
+  const clients = new Set();  // koneksi SSE
+
   const q = {
-    products: db.prepare('SELECT * FROM products ORDER BY name'),
-    product: db.prepare('SELECT * FROM products WHERE id = ?'),
-    tiers: db.prepare('SELECT min_qty, price FROM price_tiers WHERE product_id = ? ORDER BY min_qty'),
-    levels: db.prepare('SELECT * FROM customer_levels ORDER BY discount_percent'),
-    level: db.prepare('SELECT * FROM customer_levels WHERE id = ?'),
-    addProduct: db.prepare('INSERT INTO products (sku,name,unit,base_price) VALUES (?,?,?,?)'),
-    delProduct: db.prepare('DELETE FROM products WHERE id = ?'),
-    addTier: db.prepare('INSERT OR REPLACE INTO price_tiers (product_id,min_qty,price) VALUES (?,?,?)'),
-    delTier: db.prepare('DELETE FROM price_tiers WHERE product_id = ? AND min_qty = ?'),
-    addLevel: db.prepare('INSERT INTO customer_levels (name,discount_percent) VALUES (?,?)'),
-    delLevel: db.prepare('DELETE FROM customer_levels WHERE id = ?'),
+    cats: db.prepare('SELECT id,name,brand FROM categories ORDER BY sort,id'),
+    prods: db.prepare(`SELECT p.id,p.category_id,p.name,p.unit,p.base_price AS price_1,
+        (SELECT price FROM price_tiers t WHERE t.product_id=p.id AND t.min_qty=5) AS price_5, p.updated_at
+        FROM products p ORDER BY p.category_id,p.id`),
+    prod: db.prepare('SELECT * FROM products WHERE id=?'),
+    tiers: db.prepare('SELECT min_qty,price FROM price_tiers WHERE product_id=? ORDER BY min_qty'),
+    cat: db.prepare('SELECT * FROM categories WHERE id=?'),
+    addCat: db.prepare('INSERT INTO categories (name,brand,sort) VALUES (?,?,(SELECT COALESCE(MAX(sort),0)+1 FROM categories))'),
+    addProd: db.prepare('INSERT INTO products (category_id,name,unit,base_price) VALUES (?,?,?,?)'),
+    setProd: db.prepare("UPDATE products SET name=?,category_id=?,base_price=?,updated_at=datetime('now') WHERE id=?"),
+    setTier: db.prepare('INSERT INTO price_tiers (product_id,min_qty,price) VALUES (?,5,?) ON CONFLICT(product_id,min_qty) DO UPDATE SET price=excluded.price'),
+    delProd: db.prepare('DELETE FROM products WHERE id=?'),
+    hist: db.prepare('INSERT INTO price_history (product_name,old_price_1,new_price_1,old_price_5,new_price_5,note) VALUES (?,?,?,?,?,?)'),
+    histList: db.prepare('SELECT * FROM price_history ORDER BY id DESC LIMIT 100'),
+    lastUpdate: db.prepare('SELECT MAX(updated_at) m FROM products'),
+    p5: db.prepare('SELECT price FROM price_tiers WHERE product_id=? AND min_qty=5'),
   };
 
-  const send = (res, code, body) => {
-    res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' });
-    res.end(JSON.stringify(body));
-  };
+  const tx = (fn) => { db.exec('BEGIN'); try { const r = fn(); db.exec('COMMIT'); return r; } catch (e) { db.exec('ROLLBACK'); throw e; } };
+  const json = (res, code, body, headers = {}) => { res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', ...headers }); res.end(JSON.stringify(body)); };
+  const broadcast = () => { for (const c of clients) c.write(`event: change\ndata: ${Date.now()}\n\n`); };
+  const rupiah = (v, name) => { const n = Number(v); if (!Number.isInteger(n) || n < 0 || n > 1e9) throw new HttpError(400, `${name} harus bilangan bulat Rupiah >= 0`); return n; };
+  const text = (v, name, max = 120) => { const s = String(v ?? '').trim(); if (!s || s.length > max) throw new HttpError(400, `${name} wajib diisi (maks ${max} karakter)`); return s; };
+  const idOf = (v) => { const n = Number(v); if (!Number.isInteger(n) || n < 1) throw new HttpError(400, 'id tidak valid'); return n; };
+  const checkPair = (p1, p5) => { if (p5 > p1) throw new HttpError(400, 'Harga min. 5 dus tidak boleh lebih mahal dari harga min. 1 dus'); };
+
   const readBody = (req) => new Promise((resolve, reject) => {
-    let data = '';
-    req.on('data', (c) => { data += c; if (data.length > 1e6) req.destroy(); });
-    req.on('end', () => { try { resolve(data ? JSON.parse(data) : {}); } catch { reject(new Error('JSON tidak valid')); } });
+    let data = '', big = false;
+    req.on('data', (c) => { data += c; if (data.length > 1e6) { big = true; req.destroy(); } });
+    req.on('end', () => { if (big) return reject(new HttpError(413, 'Data terlalu besar')); try { resolve(data ? JSON.parse(data) : {}); } catch { reject(new HttpError(400, 'JSON tidak valid')); } });
+    req.on('error', reject);
   });
-  const int = (v, name, min = 0) => {
-    const n = Number(v);
-    if (!Number.isInteger(n) || n < min) throw new Error(`${name} harus bilangan bulat >= ${min}`);
-    return n;
+
+  const cookieToken = (req) => /(?:^|;\s*)sid=([a-f0-9]{64})/.exec(req.headers.cookie || '')?.[1];
+  const isAdmin = (req) => { const t = cookieToken(req); const exp = t && sessions.get(t); if (exp && exp > Date.now()) return true; if (t) sessions.delete(t); return false; };
+  const requireAdmin = (req) => { if (!isAdmin(req)) throw new HttpError(401, 'Silakan login sebagai admin'); };
+
+  const catalog = () => {
+    const prods = q.prods.all();
+    return {
+      updated_at: q.lastUpdate.get().m,
+      categories: q.cats.all().map((c) => ({ ...c, items: prods.filter((p) => p.category_id === c.id) })),
+    };
   };
 
-  return http.createServer(async (req, res) => {
+  async function handleApi(req, res, url, parts) {
+    const [, a, b, c] = parts; const m = req.method;
+    if (m !== 'GET' && !/^application\/json/.test(req.headers['content-type'] || '')) throw new HttpError(415, 'Content-Type harus application/json');
+
+    if (a === 'catalog' && m === 'GET') return json(res, 200, catalog());
+
+    if (a === 'price' && m === 'GET') {
+      const prod = q.prod.get(idOf(url.searchParams.get('product_id')));
+      if (!prod) throw new HttpError(404, 'Produk tidak ada');
+      const qty = Number(url.searchParams.get('qty'));
+      if (!Number.isInteger(qty) || qty < 1) throw new HttpError(400, 'qty harus bilangan bulat >= 1');
+      return json(res, 200, { name: prod.name, ...calculatePrice(prod, q.tiers.all(prod.id), qty) });
+    }
+
+    if (a === 'events' && m === 'GET') {
+      res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-store', Connection: 'keep-alive', 'X-Accel-Buffering': 'no' });
+      res.write('retry: 3000\n\n');
+      clients.add(res);
+      req.on('close', () => clients.delete(res));
+      return;
+    }
+
+    if (a === 'login' && m === 'POST') {
+      const ip = req.socket.remoteAddress; const f = fails.get(ip);
+      if (f && f.n >= MAX_FAILS && f.until > Date.now()) throw new HttpError(429, 'Terlalu banyak percobaan, coba lagi nanti');
+      const body = await readBody(req);
+      if (!crypto.timingSafeEqual(sha(body.password), sha(adminPassword))) {
+        const cur = f && f.until > Date.now() ? f : { n: 0, until: Date.now() + FAIL_WINDOW_MS };
+        cur.n++; fails.set(ip, cur);
+        throw new HttpError(401, 'Password salah');
+      }
+      fails.delete(ip);
+      const token = crypto.randomBytes(32).toString('hex');
+      sessions.set(token, Date.now() + SESSION_MS);
+      const secure = req.headers['x-forwarded-proto'] === 'https' ? '; Secure' : '';
+      return json(res, 200, { ok: true }, { 'Set-Cookie': `sid=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_MS / 1000}${secure}` });
+    }
+    if (a === 'logout' && m === 'POST') {
+      const t = cookieToken(req); if (t) sessions.delete(t);
+      return json(res, 200, { ok: true }, { 'Set-Cookie': 'sid=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0' });
+    }
+    if (a === 'me' && m === 'GET') return json(res, 200, { admin: isAdmin(req) });
+
+    if (a !== 'admin') throw new HttpError(404, 'Endpoint tidak ada');
+    requireAdmin(req);
+
+    if (b === 'history' && m === 'GET') return json(res, 200, q.histList.all());
+
+    if (b === 'categories' && !c && m === 'POST') {
+      const body = await readBody(req);
+      const id = Number(q.addCat.run(text(body.name, 'name', 80), String(body.brand || '').slice(0, 80)).lastInsertRowid);
+      broadcast(); return json(res, 201, { id });
+    }
+
+    // Kenaikan harga massal per kategori: POST /api/admin/categories/:id/increase {percent}
+    if (b === 'categories' && c && parts[4] === 'increase' && m === 'POST') {
+      const cid = idOf(c); const body = await readBody(req);
+      const pct = Number(body.percent);
+      if (!(pct >= -50 && pct <= 100) || pct === 0) throw new HttpError(400, 'percent harus antara -50 dan 100 (bukan 0)');
+      if (!q.cat.get(cid)) throw new HttpError(404, 'Kategori tidak ada');
+      const round = (n) => Math.round(n * (1 + pct / 100) / 100) * 100; // dibulatkan ke Rp100 terdekat
+      const n = tx(() => {
+        const items = q.prods.all().filter((p) => p.category_id === cid);
+        for (const p of items) {
+          const n1 = round(p.price_1), n5 = p.price_5 == null ? null : Math.min(round(p.price_5), n1);
+          q.setProd.run(p.name, cid, n1, p.id);
+          if (n5 != null) q.setTier.run(p.id, n5);
+          q.hist.run(p.name, p.price_1, n1, p.price_5, n5, `Penyesuaian ${pct > 0 ? '+' : ''}${pct}%`);
+        }
+        return items.length;
+      });
+      broadcast(); return json(res, 200, { updated: n });
+    }
+
+    if (b === 'products' && !c && m === 'POST') {
+      const body = await readBody(req);
+      const cid = idOf(body.category_id); if (!q.cat.get(cid)) throw new HttpError(404, 'Kategori tidak ada');
+      const name = text(body.name, 'name'), p1 = rupiah(body.price_1, 'price_1'), p5 = rupiah(body.price_5, 'price_5');
+      checkPair(p1, p5);
+      const id = tx(() => { const i = Number(q.addProd.run(cid, name, 'dus', p1).lastInsertRowid); q.setTier.run(i, p5); q.hist.run(name, null, p1, null, p5, 'Item baru'); return i; });
+      broadcast(); return json(res, 201, { id });
+    }
+    if (b === 'products' && c && m === 'PUT') {
+      const pid = idOf(c); const old = q.prods.all().find((p) => p.id === pid);
+      if (!old) throw new HttpError(404, 'Produk tidak ada');
+      const body = await readBody(req);
+      const name = text(body.name ?? old.name, 'name'), cid = idOf(body.category_id ?? old.category_id);
+      const p1 = rupiah(body.price_1 ?? old.price_1, 'price_1'), p5 = rupiah(body.price_5 ?? old.price_5, 'price_5');
+      checkPair(p1, p5); if (!q.cat.get(cid)) throw new HttpError(404, 'Kategori tidak ada');
+      tx(() => { q.setProd.run(name, cid, p1, pid); q.setTier.run(pid, p5); if (p1 !== old.price_1 || p5 !== old.price_5) q.hist.run(name, old.price_1, p1, old.price_5, p5, 'Ubah harga'); });
+      broadcast(); return json(res, 200, { ok: true });
+    }
+    if (b === 'products' && c && m === 'DELETE') { q.delProd.run(idOf(c)); broadcast(); return json(res, 200, { ok: true }); }
+
+    throw new HttpError(404, 'Endpoint tidak ada');
+  }
+
+  const server = http.createServer(async (req, res) => {
     const url = new URL(req.url, 'http://x');
     const parts = url.pathname.split('/').filter(Boolean);
     try {
-      if (parts[0] !== 'api') {
-        const file = url.pathname === '/' ? 'index.html' : path.normalize(url.pathname).replace(/^(\.\.[/\\])+/, '');
-        const full = path.join(PUBLIC, file);
-        if (!full.startsWith(PUBLIC) || !fs.existsSync(full) || fs.statSync(full).isDirectory()) return send(res, 404, { error: 'Tidak ditemukan' });
-        res.writeHead(200, { 'Content-Type': full.endsWith('.html') ? 'text/html; charset=utf-8' : 'text/plain' });
-        return res.end(fs.readFileSync(full));
-      }
-
-      const [, resource, id, sub, subId] = parts;
-      const m = req.method;
-
-      if (resource === 'products') {
-        if (!id && m === 'GET') return send(res, 200, q.products.all().map((p) => ({ ...p, tiers: q.tiers.all(p.id) })));
-        if (!id && m === 'POST') {
-          const b = await readBody(req);
-          if (!b.sku || !b.name) throw new Error('sku dan name wajib diisi');
-          const r = q.addProduct.run(String(b.sku), String(b.name), String(b.unit || 'pcs'), int(b.base_price, 'base_price'));
-          return send(res, 201, { id: Number(r.lastInsertRowid) });
-        }
-        if (id && !sub && m === 'DELETE') { q.delProduct.run(int(id, 'id', 1)); return send(res, 200, { ok: true }); }
-        if (id && sub === 'tiers' && m === 'POST') {
-          const b = await readBody(req);
-          const pid = int(id, 'id', 1);
-          if (!q.product.get(pid)) return send(res, 404, { error: 'Produk tidak ada' });
-          q.addTier.run(pid, int(b.min_qty, 'min_qty', 2), int(b.price, 'price'));
-          return send(res, 201, { ok: true });
-        }
-        if (id && sub === 'tiers' && subId && m === 'DELETE') { q.delTier.run(int(id, 'id', 1), int(subId, 'min_qty', 2)); return send(res, 200, { ok: true }); }
-      }
-
-      if (resource === 'levels') {
-        if (!id && m === 'GET') return send(res, 200, q.levels.all());
-        if (!id && m === 'POST') {
-          const b = await readBody(req);
-          const d = Number(b.discount_percent);
-          if (!b.name || !(d >= 0 && d <= 100)) throw new Error('name wajib dan discount_percent 0-100');
-          return send(res, 201, { id: Number(q.addLevel.run(String(b.name), d).lastInsertRowid) });
-        }
-        if (id && m === 'DELETE') { q.delLevel.run(int(id, 'id', 1)); return send(res, 200, { ok: true }); }
-      }
-
-      if (resource === 'price' && m === 'GET') {
-        const product = q.product.get(int(url.searchParams.get('product_id'), 'product_id', 1));
-        if (!product) return send(res, 404, { error: 'Produk tidak ada' });
-        const lid = url.searchParams.get('level_id');
-        const level = lid ? q.level.get(int(lid, 'level_id', 1)) : null;
-        const qty = int(url.searchParams.get('qty'), 'qty', 1);
-        return send(res, 200, { product: { id: product.id, sku: product.sku, name: product.name, unit: product.unit }, ...calculatePrice(product, q.tiers.all(product.id), qty, level) });
-      }
-
-      send(res, 404, { error: 'Endpoint tidak ada' });
+      if (parts[0] === 'api') return await handleApi(req, res, url, parts);
+      const file = PAGES[url.pathname];
+      if (!file || req.method !== 'GET') throw new HttpError(404, 'Tidak ditemukan');
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff', 'X-Frame-Options': 'DENY', 'Cache-Control': 'no-cache' });
+      res.end(fs.readFileSync(path.join(PUBLIC, file)));
     } catch (e) {
-      const msg = /UNIQUE/.test(e.message) ? 'Data sudah ada (duplikat)' : e.message;
-      send(res, 400, { error: msg });
+      if (res.headersSent) return res.end();
+      if (e instanceof HttpError) return json(res, e.code, { error: e.message });
+      const msg = /UNIQUE/.test(e.message) ? 'Data sudah ada (duplikat)' : null;
+      if (!msg) console.error(e);
+      json(res, msg ? 400 : 500, { error: msg || 'Terjadi kesalahan server' });
     }
   });
+  const hb = setInterval(() => { for (const c of clients) c.write(': ping\n\n'); }, 25000);
+  server.on('close', () => { clearInterval(hb); for (const c of clients) c.end(); });
+  return server;
 }
 
 if (require.main === module) {
-  const db = openDb();
-  seedIfEmpty(db);
+  let pw = process.env.ADMIN_PASSWORD;
+  if (!pw) { pw = crypto.randomBytes(9).toString('base64url'); console.log(`ADMIN_PASSWORD belum diset. Password sementara (hilang saat restart): ${pw}`); }
+  const db = openDb(); seedIfEmpty(db);
   const port = process.env.PORT || 3000;
-  createServer(db).listen(port, () => console.log(`Sistem harga grosir jalan di http://localhost:${port}`));
+  createServer(db, { adminPassword: pw }).listen(port, () => console.log(`Katalog: http://localhost:${port}  |  Admin: http://localhost:${port}/admin`));
 }
 
 module.exports = { createServer };
