@@ -26,7 +26,7 @@
     <div class="row"><input id="nPack" type="number" min="0" placeholder="Isi per dus" style="width:120px"><input id="nUnit" placeholder="Satuan (botol/pcs/set)" style="width:170px">
       <input id="nP1" type="number" min="0" placeholder="Harga tier-1"><input id="nP5" type="number" min="0" placeholder="Harga min. 5 (opsional)"><button id="btnAdd">Tambah</button></div>
     <details><summary style="cursor:pointer;font-weight:600;margin-top:6px">Tambah kategori baru</summary>
-      <div class="row" style="margin-top:8px"><input id="cName" class="grow" placeholder="Nama kategori"><input id="cGroup" class="grow" placeholder="Kelompok (tab), mis. Oli &amp; Pelumas"><input id="cBrand" placeholder="Merek (opsional)">
+      <div class="row" style="margin-top:8px"><input id="cName" class="grow" placeholder="Nama kategori"><input id="cBrand" class="grow" placeholder="Merek (jadi pilihan utama di halaman customer)">
       <select id="cUnit"><option value="dus">dipesan per dus (min. 1)</option><option value="pcs">dipesan per pcs (min. 3)</option></select><button id="btnCat" class="dark">Tambah kategori</button></div></details>
   </section>
   <section class="box"><h2>Daftar harga</h2>
@@ -84,7 +84,7 @@ const increase = (catId, pct) => editCategory(catId, (items, log) => { items.for
 async function addCategory(f) {
   const name = clean(f.name, 80); if (!name) throw new Error('Nama kategori wajib diisi');
   const id = String((cats.reduce((m, c) => Math.max(m, c.sort), -1) + 1)).padStart(2, '0') + '-' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '-' + Date.now().toString(36);
-  await setDoc(doc(db, 'categories', id), { name, brand: clean(f.brand, 80), group_name: clean(f.group_name, 80), unit: f.unit === 'pcs' ? 'pcs' : 'dus', qty_low: f.unit === 'pcs' ? 3 : 1,
+  await setDoc(doc(db, 'categories', id), { name, brand: clean(f.brand, 80), group_name: '', unit: f.unit === 'pcs' ? 'pcs' : 'dus', qty_low: f.unit === 'pcs' ? 3 : 1,
     sort: cats.reduce((m, c) => Math.max(m, c.sort), -1) + 1, items: [], updated_at: nowIso() });
 }
 async function importSeed() {
@@ -138,7 +138,7 @@ $('btnLogout').onclick = () => signOut(auth);
 $('aq').oninput = drawCats;
 const run = async (fn, okMsg) => { try { const r = await fn(); say(typeof okMsg === 'function' ? okMsg(r) : okMsg, true); return true; } catch (e) { say(errText(e)); return false; } };
 $('btnAdd').onclick = async () => { if (await run(() => addItem($('nCat').value, { name: $('nName').value, variant: $('nVar').value, pack_size: $('nPack').value || 1, pack_unit: $('nUnit').value, price_1: $('nP1').value, price_5: $('nP5').value }), 'Item ditambahkan')) ['nName','nVar','nPack','nUnit','nP1','nP5'].forEach(i => $(i).value = ''); };
-$('btnCat').onclick = async () => { if (await run(() => addCategory({ name: $('cName').value, brand: $('cBrand').value, group_name: $('cGroup').value, unit: $('cUnit').value }), 'Kategori ditambahkan')) ['cName','cBrand','cGroup'].forEach(i => $(i).value = ''); };
+$('btnCat').onclick = async () => { if (await run(() => addCategory({ name: $('cName').value, brand: $('cBrand').value, unit: $('cUnit').value }), 'Kategori ditambahkan')) ['cName','cBrand'].forEach(i => $(i).value = ''); };
 $('btnImport').onclick = () => run(importSeed, n => `${n} kategori diimpor`);
 document.addEventListener('click', async e => {
   const sm = e.target.closest('summary'); if (sm && sm.parentElement.dataset.cat) { const id = sm.parentElement.dataset.cat; sm.parentElement.open ? openSet.delete(id) : openSet.add(id); return; }

@@ -19,6 +19,9 @@ button.ghost{background:#fff;color:var(--ink);border:1.5px solid var(--ink)} but
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 .tabs button{background:#fff;color:var(--ink);border:1.5px solid var(--ink);border-radius:999px;padding:7px 14px;font-weight:600}
 .tabs button:hover{background:var(--red-l)} .tabs button.on{background:var(--red);border-color:var(--red);color:#fff}
+.tabs.sub{margin-top:-4px}
+.tabs.sub button{padding:5px 12px;font-size:13px;font-weight:500;border-color:#999;color:var(--ink2)}
+.tabs.sub button.on{background:var(--ink);border-color:var(--ink);color:#fff}
 .note{font-size:13px;color:var(--ink2);background:#fff;border-left:4px solid var(--red);padding:9px 12px;border-radius:4px;margin:0 0 14px}
 details.cat{background:#fff;border-radius:10px;margin-bottom:12px;box-shadow:0 1px 3px #0002;overflow:hidden;border:1px solid var(--line)}
 details.cat>summary{list-style:none;cursor:pointer;background:var(--ink);color:#fff;padding:12px 14px;font-weight:700;display:flex;gap:10px;align-items:center;border-left:5px solid var(--red)}

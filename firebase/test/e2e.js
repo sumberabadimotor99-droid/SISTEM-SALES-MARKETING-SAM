@@ -36,8 +36,21 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   console.log('OK admin: login salah ditolak, login benar, impor:', await adm.textContent('#msg'));
   await cust.waitForSelector('details.cat'); assert.equal(await cust.locator('details.cat').count(), 27); console.log('OK real-time: customer langsung melihat 27 kategori tanpa refresh');
 
+  // navigasi per merek, lalu pilihan di dalam merek
+  const SHOT = process.env.SHOT_DIR;
+  assert.deepEqual(await cust.locator('#tabs button').allInnerTexts(), ['Semua merek', 'Kingland · Ban Luar', 'HOT53 · Gear Set', 'Pertoasia · Oli & Pelumas', 'Shell Advance', 'Gentire · Ban Dalam', 'Luminaire · Shockbreaker', 'Scorch · Shockbreaker']);
+  await cust.click('[data-tab="Kingland"]');
+  assert.deepEqual(await cust.locator('#subtabs button').allInnerTexts(), ['Semua Kingland', 'Ban Luar Motor Tube', 'Ban Luar Motor Tubeless']);
+  assert.equal(await cust.locator('details.cat[open]').count(), 2, 'merek kecil langsung terbuka');
+  await cust.click('[data-tab="Shell"]'); assert.equal(await cust.locator('#subtabs button').count(), 0, 'merek dengan 1 kategori tanpa baris pilihan');
+  await cust.click('[data-tab="Luminaire"]');
+  assert.equal((await cust.locator('#subtabs button').allInnerTexts()).length, 8);
+  assert.equal(await cust.locator('details.cat[open]').count(), 0, 'merek besar tertutup sampai memilih');
+  await cust.click('#subtabs [data-sub]:nth-child(2)'); assert.equal(await cust.locator('details.cat').count(), 1); assert.equal(await cust.locator('details.cat[open]').count(), 1);
+  if (SHOT) await cust.screenshot({ path: SHOT + '/brand-luminaire.png' });
+  console.log('OK tampilan per merek: pilihan di dalam merek, buka otomatis hanya untuk pilihan kecil');
   // ubah harga -> customer berubah
-  await cust.click('[data-tab="Oli & Pelumas"]');
+  await cust.click('[data-tab="Pertoasia"]');
   const row = cust.locator('tr', { hasText: 'REVOL 4T SAE 20W-50' }).filter({ hasText: '1 liter' }).first(); const id = await row.getAttribute('data-id');
   await row.locator('input.q').fill('5'); assert.equal((await row.locator('td.tot').innerText()).trim(), 'Rp 6.468.000');
   await adm.fill('#aq', 'REVOL 4T SAE 20W-50'); const ar = adm.locator(`tr[data-id="${id}"]`); await ar.waitFor();
@@ -67,5 +80,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   await st.fill('#nName', 'X'); await st.fill('#nP1', '1000'); await st.click('#btnAdd'); await st.waitForFunction(() => document.getElementById('msg').textContent.length > 0);
   console.log('OK akun non-admin:', await st.textContent('#msg'));
   assert.deepEqual(errs, [], 'error konsol: ' + errs);
-  await cust.screenshot({ path: process.env.SHOT || '/tmp/fb-cust.png' }); await b.close(); console.log('SEMUA LULUS');
+  const mob = await mk(390); await mob.goto(`${BASE}/?emulator`); await mob.waitForSelector('#tabs button'); await mob.click('[data-tab="Pertoasia"]'); await mob.waitForSelector('details[open] tr[data-id]');
+  if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/brand-mobile.png' });
+  await b.close(); console.log('SEMUA LULUS');
 })().catch(e => { console.error('GAGAL:', e); process.exit(1); });
