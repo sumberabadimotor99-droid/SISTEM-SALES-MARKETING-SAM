@@ -92,11 +92,15 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   await mob.click('#cbOpen'); assert.equal(await mob.locator('.crow').count(), 2);
   if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/cart-mobile.png' });
   await mob.locator('[data-cq]').nth(1).fill('7'); assert.equal(await mob.locator('.crow').count(), 2, 'ubah jumlah di keranjang tidak menghilangkan baris');
-  await mob.fill('#custName', 'Toko Uji'); await mob.fill('#custCity', 'Balikpapan'); await mob.click('#sendWa');
+  await mob.fill('#custName', 'Toko Uji'); await mob.click('#sendWa');
+  assert.equal(await mob.evaluate(() => window.__wa), null, 'tanpa alamat/HP tidak terkirim'); assert.match(await mob.textContent('#shipErr'), /nomor HP.*alamat.*kota/);
+  await mob.fill('#custPhone', '0812 3456 7890'); await mob.fill('#custAddr', 'Jl. Mawar No. 5 RT 02, Kec. Balikpapan Kota'); await mob.fill('#custCity', 'Balikpapan');
+  if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/cart-form.png' });
+  await mob.click('#sendWa');
   const wa = await mob.evaluate(() => window.__wa); assert.ok(wa.startsWith('https://wa.me/6282225238243?text='));
-  const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Kirim ke: Balikpapan/); assert.match(txt, /Total barang: Rp .*belum termasuk ongkir/); assert.match(txt, /info ongkos kirim/); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
+  const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Kirim ke: Balikpapan/); assert.match(txt, /No\. HP: 0812 3456 7890/); assert.match(txt, /Alamat: Jl\. Mawar/); assert.match(txt, /Total barang: Rp .*belum termasuk ongkir/); assert.match(txt, /info ongkos kirim/); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
   await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
   await mob.reload(); await mob.waitForSelector('.cards .card'); assert.match(await mob.textContent('#cbCount'), /1 barang/, 'pesanan tersimpan setelah refresh');
-  console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi), ubah/hapus, tersimpan');
+  console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi, alamat & HP wajib), ubah/hapus, tersimpan');
   await b.close(); console.log('SEMUA LULUS');
 })().catch(e => { console.error('GAGAL:', e); process.exit(1); });

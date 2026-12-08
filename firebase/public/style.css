@@ -97,3 +97,7 @@ body{padding-bottom:76px}
 
 .shipnote{background:var(--red-l);border-left:4px solid var(--red);padding:10px 12px;font-size:14px;margin:0 0 10px;border-radius:6px}
 .cartname+.cartname{margin-top:10px}
+
+.cartname textarea{width:100%;margin-top:6px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;font-family:inherit}
+.req{color:var(--red);font-size:12px;font-weight:700;margin-left:4px}
+#shipErr{color:var(--red);font-weight:600;font-size:14px;margin:6px 0}
