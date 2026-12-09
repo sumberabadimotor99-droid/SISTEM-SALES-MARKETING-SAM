@@ -3,21 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
 <title>Price List Grosir - Sumber Abadi Motor</title>
 <link rel="stylesheet" href="/style.css">
 </head>
-<body>
+<body class="locked">
+<div id="gate" class="gate">
+  <div class="gbox" id="gLoad"><div class="gbrand">SUMBER ABADI <b>MOTOR</b></div><p>Memuat…</p></div>
+  <div class="gbox" id="gAsk" hidden>
+    <div class="gbrand">SUMBER ABADI <b>MOTOR</b></div>
+    <h1>Halo! Satu langkah lagi</h1>
+    <p>Ketik nomor HP Anda yang sudah didaftarkan di Sumber Abadi Motor untuk membuka daftar harga.</p>
+    <label for="gPhone" style="font-weight:700">Nomor HP</label>
+    <input id="gPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Contoh: 0812 3456 7890" maxlength="20">
+    <div id="gErr" class="gerr" role="alert"></div>
+    <button id="gGo" class="big">Buka Harga</button>
+    <p style="font-size:15px;text-align:center">Cukup sekali. Lain kali harga langsung terbuka.</p>
+  </div>
+  <div class="gbox" id="gLock" hidden style="text-align:center">
+    <div class="glock"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
+    <h1>Harga khusus pelanggan</h1>
+    <p id="lockMsg">Daftar harga hanya bisa dibuka lewat link dari admin.</p>
+    <a id="lockWa" class="big wabtn" target="_blank" rel="noopener" href="#"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg> Minta Link ke Admin</a>
+    <p style="font-size:15px">Anda akan diarahkan ke WhatsApp. Admin mengirim link setelah Anda terdaftar.</p>
+  </div>
+</div>
+<a id="waFab" class="wafab" target="_blank" rel="noopener" href="#" aria-label="Hubungi admin lewat WhatsApp"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 1 0 16 3zm0 23.7c-2 0-3.9-.6-5.5-1.6l-.4-.2-4 1 1.1-3.9-.3-.4A10.7 10.7 0 1 1 16 26.7zm5.9-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.3-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2.1-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.2-1.2 2.9s1.3 3.4 1.4 3.6c.2.2 2.5 3.8 6 5.3.8.4 1.5.6 2 .8.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.1-.3-.2-.6-.4z"/></svg></a>
 <header class="top">
   <div><h1>SUMBER ABADI <b>MOTOR</b></h1><small>Price List Grosir · Samarinda</small></div>
-  <span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan</span></span>
+  <div class="hright"><span class="live" id="live"><span class="dot"></span><span id="liveTxt">Menghubungkan</span></span><button id="myBtn" class="myBtn">📦 Pesanan Saya <span id="myBadge" class="badge hid"></span></button></div>
 </header>
 <main>
+  <div id="hello" class="hello"></div>
   <input id="q" type="search" placeholder="🔍 Cari barang, ketik ukuran atau nama (mis. 80/90-14, supra, revol)" style="width:100%;font-size:16px">
   <ol class="steps" id="steps"><li><b>Pilih merek</b> di bawah</li><li><b>Ketik jumlah</b> beli di kolom "Jumlah"</li><li><b>Total harga</b> muncul sendiri</li></ol>
   <div class="tabs" id="tabs"></div>
   <div class="tabs sub" id="subtabs"></div>
   <p class="note"><b>Pembayaran harus lunas</b> (belum menerima sistem invoice/tempo). Harga bisa berubah sewaktu-waktu dan langsung tampil di halaman ini. <span class="sub-note" id="upd"></span></p>
-  <div id="lastOrder" class="note hid"></div>
   <div id="list"></div>
 </main>
 <div id="cartbar" class="cartbar hid"><div><b id="cbCount"></b><span id="cbTotal"></span></div><button id="cbOpen">Lihat &amp; kirim pesanan</button></div>
@@ -41,10 +63,16 @@
   <p class="cartnote">Anda akan diarahkan ke WhatsApp dengan pesan yang sudah tertulis. Tinggal tekan kirim. Admin akan mengonfirmasi stok dan total akhir.</p>
   <button class="clear" id="cartClear">Kosongkan pesanan</button>
 </div></div>
+<div id="myOrders" class="cartov hid"><div class="cartbox">
+  <div class="carthead"><h2>Pesanan Saya</h2><button class="x" id="myClose" aria-label="Tutup">✕</button></div>
+  <div id="myMsg" class="warn"></div>
+  <div id="myList"></div>
+  <a id="myWa" class="big wabtn" target="_blank" rel="noopener" href="#">Tanya admin lewat WhatsApp</a>
+</div></div>
 <footer class="bot">WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
 <script type="module">
-import { db, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
-import { collection, onSnapshot, doc, setDoc, updateDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { db, configured, $, rp, esc, fmtTime, sortCats, notConfigured, normPhone, waUrl, ensureGuest } from './shared.js';
+import { collection, onSnapshot, doc, getDoc, setDoc, updateDoc, query, where } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 let data = { categories: [] }, tab = null, sub = 'all', prev = new Map(), qtys = new Map(), openOverride = new Map();
 const brandOf = c => c.brand || 'Lainnya';
@@ -152,11 +180,9 @@ function sendWa() {
   try { localStorage.setItem('sam-ship', JSON.stringify({ n: $('custName').value, p: $('custPhone').value, a: $('custAddr').value, c: $('custCity').value, v: $('custProv').value, k: $('custKec').value, l: $('custKel').value, z: $('custZip').value })); } catch {}
   const who = $('custName').value.trim(), city = $('custCity').value.trim(), addr = $('custAddr').value.trim(), prov = $('custProv').value, kec = $('custKec').value.trim(), kel = $('custKel').value.trim(), zip = $('custZip').value.trim(), phone = $('custPhone').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
   const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}No. HP: ${phone}\n\nALAMAT PENGIRIMAN:\n${addr}\n${kel ? 'Kel/Desa ' + kel + ', ' : ''}Kec. ${kec}\n${city}, ${prov}${zip ? ' ' + zip : ''}\n\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal barang: ${rp(sum)} (belum termasuk ongkir)\nMohon info ongkos kirim / ekspedisinya ya.\nSaya paham pembayaran harus lunas (belum menerima invoice/tempo); mohon info cara bayarnya.\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
-  // Simpan rekap pesanan untuk admin (gagal simpan tidak menghalangi kirim WhatsApp). ID disimpan di HP ini supaya pelanggan bisa membatalkan.
-  try { const ref = doc(collection(db, 'orders'));
-    setDoc(ref, { at: new Date().toISOString(), status: 'baru', name: who.slice(0, 80), phone: phone.slice(0, 30), address: addr.slice(0, 500), kec: kec.slice(0, 80), kel: kel.slice(0, 80), city: city.slice(0, 80), prov, zip: zip.slice(0, 10),
-      items: items.map(x => ({ name: nm(x).slice(0, 160), desc: String(x.desc || '').slice(0, 200), total: x.total })), total: sum })
-      .then(() => { try { localStorage.setItem('sam-last', JSON.stringify({ id: ref.id, at: new Date().toISOString(), total: sum, n: items.length })); } catch {} showLast(); }).catch(() => {}); } catch {}
+  // Simpan rekap pesanan untuk admin (gagal simpan tidak menghalangi kirim WhatsApp).
+  try { setDoc(doc(collection(db, 'orders')), { at: new Date().toISOString(), status: 'baru', uid: me.uid, cid: me.token, cname: me.name.slice(0, 80), name: who.slice(0, 80), phone: phone.slice(0, 30), address: addr.slice(0, 500), kec: kec.slice(0, 80), kel: kel.slice(0, 80), city: city.slice(0, 80), prov, zip: zip.slice(0, 10),
+    items: items.map(x => ({ name: nm(x).slice(0, 160), desc: String(x.desc || '').slice(0, 200), total: x.total })), total: sum }).catch(() => {}); } catch {}
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 ['custPhone', 'custAddr', 'custCity', 'custProv', 'custKec'].forEach(k => $(k).addEventListener('input', () => { $('shipErr').textContent = ''; }));
@@ -165,19 +191,26 @@ $('cart').addEventListener('click', e => { if (e.target === $('cart')) closeCart
 $('cartClear').addEventListener('click', () => { if (confirm('Kosongkan semua pesanan?')) { const ids = [...qtys.keys()]; qtys.clear(); ids.forEach(syncPageInput); render(); closeCart(); renderCart(); } });
 $('cartList').addEventListener('input', e => { const id = e.target.dataset.cq; if (!id) return; const n = parseInt(e.target.value, 10); n > 0 ? qtys.set(id, n) : qtys.delete(id); syncPageInput(id); setQtyViews(id); renderCartKeepFocus(); });
 $('cartList').addEventListener('click', e => { const id = e.target.dataset.cdel; if (id) { qtys.delete(id); syncPageInput(id); setQtyViews(id); renderCart(); } });
-function showLast() {
-  let l = null; try { l = JSON.parse(localStorage.getItem('sam-last') || 'null'); } catch {}
-  const el = $('lastOrder'); el.classList.toggle('hid', !l); if (!l) return;
-  el.innerHTML = `<b>Pesanan terakhir Anda</b> (${esc(fmtTime(l.at))}, ${l.n} barang, ${rp(l.total)}). Salah pesan? <button id="cancelLast" class="ghost">Batalkan pesanan ini</button><br><small>Hanya bisa dibatalkan sebelum diproses admin. Bila sudah diproses, hubungi admin lewat WhatsApp.</small><span id="cancelMsg" class="warn"></span>`;
+// ---- Pesanan Saya ----
+let myOrders = [];
+const ST = { baru: ['Pesanan diterima admin', 1], diproses: ['Sedang disiapkan', 2], selesai: ['Selesai', 3], batal: ['Dibatalkan', 0] };
+const stepsHtml = (lv) => ['Diterima', 'Disiapkan', 'Selesai'].map((t, k) => { const n = k + 1, st = lv === 3 || n < lv ? 'done' : n === lv ? 'now' : 'todo'; return `<div class="stp ${st}"><i>${st === 'done' ? '✓' : ''}</i><span>${t}</span></div>`; }).join('<b class="ln"></b>');
+function drawMy() {
+  const act = myOrders.filter(o => o.status === 'baru' || o.status === 'diproses').length;
+  $('myBadge').textContent = act; $('myBadge').classList.toggle('hid', !act);
+  $('myList').innerHTML = myOrders.map(o => { const [lab, lv] = ST[o.status] || [o.status, 0]; return `<div class="ord"><div class="oh"><span>${esc(fmtTime(o.at))}</span><b>${rp(o.total)}</b></div>
+    <div class="oi">${(o.items || []).map(i => esc(i.name) + ' · ' + esc(i.desc)).join('<br>')}</div><div class="os st-${esc(o.status)}">${esc(lab)}</div>
+    ${lv ? `<div class="stps">${stepsHtml(lv)}</div>` : ''}${o.status === 'baru' ? `<button class="ghost bigb" data-cancel="${esc(o.id)}">Batalkan pesanan</button>` : ''}</div>`; }).join('') || '<div class="empty">Belum ada pesanan.</div>';
 }
-document.addEventListener('click', async e => {
-  if (e.target.id !== 'cancelLast') return;
-  if (!confirm('Batalkan pesanan terakhir ini?')) return;
-  let l = null; try { l = JSON.parse(localStorage.getItem('sam-last') || 'null'); } catch {} if (!l) return;
-  try { await updateDoc(doc(db, 'orders', l.id), { status: 'batal' }); localStorage.removeItem('sam-last'); $('lastOrder').classList.remove('hid'); $('lastOrder').innerHTML = 'Pesanan dibatalkan. Mohon kabari admin lewat WhatsApp juga bila sudah terlanjur dikirim.'; }
-  catch { $('cancelMsg').textContent = ' Tidak bisa dibatalkan di sini (sudah diproses atau sudah dibatalkan). Silakan hubungi admin lewat WhatsApp.'; }
+const openMy = () => { $('myMsg').textContent = ''; $('myOrders').classList.remove('hid'); drawMy(); };
+$('myBtn').addEventListener('click', openMy); $('myClose').addEventListener('click', () => $('myOrders').classList.add('hid'));
+$('myOrders').addEventListener('click', async e => {
+  if (e.target === $('myOrders')) return $('myOrders').classList.add('hid');
+  const id = e.target.dataset.cancel; if (!id || !confirm('Batalkan pesanan ini?')) return;
+  try { await updateDoc(doc(db, 'orders', id), { status: 'batal' }); $('myMsg').textContent = ''; }
+  catch { $('myMsg').textContent = 'Pesanan ini tidak bisa dibatalkan di sini (sudah diproses). Silakan hubungi admin lewat WhatsApp.'; }
 });
-showLast();
+
 function renderCartKeepFocus() { const a = document.activeElement, id = a && a.dataset.cq; renderCart(); if (id) { const el = document.querySelector(`[data-cq="${CSS.escape(id)}"]`); if (el) { el.focus(); const l = el.value.length; try { el.setSelectionRange(l, l); } catch {} } } }
 try { const sh = JSON.parse(localStorage.getItem('sam-ship') || 'null'); if (sh) { $('custName').value = sh.n || ''; $('custPhone').value = sh.p || ''; $('custAddr').value = sh.a || ''; $('custCity').value = sh.c || ''; $('custProv').value = sh.v || ''; $('custKec').value = sh.k || ''; $('custKel').value = sh.l || ''; $('custZip').value = sh.z || ''; } } catch {}
 try { for (const [k, v] of JSON.parse(localStorage.getItem('sam-cart') || '[]')) if (v > 0) qtys.set(k, v); } catch {}
@@ -197,15 +230,59 @@ document.addEventListener('click', e => {
   if (e.target.dataset.sub) { sub = e.target.dataset.sub; openOverride.clear(); render(); }
   const sm = e.target.closest('summary'); if (sm) { const d = sm.parentElement; openOverride.set(d.dataset.cat, !d.open); }
 });
-if (!configured) { notConfigured($('list')); $('liveTxt').textContent = 'Belum diatur'; }
-else {
+// ---- gerbang akses: hanya pelanggan terdaftar (link pribadi + nomor HP cocok) ----
+const me = { uid: '', token: '', name: '', phone: '' };
+const params = new URLSearchParams(location.search), linkTok = params.get('k') || '';
+const showGate = id => ['gLoad', 'gAsk', 'gLock'].forEach(x => { $(x).hidden = x !== id; });
+const setWa = text => { $('waFab').href = waUrl(WA, text); $('myWa').href = waUrl(WA, text); };
+function lock(msg) {
+  document.body.classList.add('locked'); showGate('gLock'); if (msg) $('lockMsg').textContent = msg;
+  const t = 'Halo admin Sumber Abadi Motor, saya mau minta link akses harga grosir.'; $('lockWa').href = waUrl(WA, t); setWa(t);
+}
+function enter(c) {
+  me.name = c.name; document.body.classList.remove('locked'); $('hello').textContent = 'Halo, ' + c.name;
+  if (!$('custName').value) $('custName').value = c.name; if (!$('custPhone').value) $('custPhone').value = me.phone;
+  setWa(`Halo admin Sumber Abadi Motor, saya ${c.name}. `); startApp();
+  updateDoc(doc(db, 'customers', me.token), { last_seen: new Date().toISOString() }).catch(() => {});
+}
+function startApp() {
   let first = true;
   onSnapshot(collection(db, 'categories'), { includeMetadataChanges: true }, snap => {
     const live = !snap.metadata.fromCache;
     $('live').classList.toggle('on', live); $('liveTxt').textContent = live ? 'Live' : 'Offline';
     if (first || snap.docChanges().length) { first = false; update(snap); }
-  }, () => { $('live').classList.remove('on'); $('liveTxt').textContent = 'Terputus'; });
+  }, e => { $('live').classList.remove('on'); $('liveTxt').textContent = 'Terputus'; if (e && e.code === 'permission-denied') lock('Akses Anda sedang dinonaktifkan. Silakan hubungi admin.'); });
+  // Akses dicabut admin -> harga langsung tertutup (aturan database tidak mengecek ulang listener yang sedang berjalan).
+  onSnapshot(doc(db, 'customers', me.token), snap => { if (!snap.exists() || !snap.data().active) lock('Akses Anda sedang dinonaktifkan. Silakan hubungi admin.'); }, () => lock('Akses Anda sudah tidak berlaku. Silakan hubungi admin.'));
+  onSnapshot(query(collection(db, 'orders'), where('uid', '==', me.uid)), snap => {
+    myOrders = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.at).localeCompare(String(a.at))); drawMy();
+  }, () => {});
 }
+async function boot() {
+  if (!configured) { document.body.classList.remove('locked'); notConfigured($('list')); $('liveTxt').textContent = 'Belum diatur'; return; }
+  const user = await ensureGuest(); me.uid = user.uid;
+  let m; try { m = await getDoc(doc(db, 'members', user.uid)); } catch { return lock(); }
+  if (m.exists()) {
+    me.token = m.data().token; me.phone = m.data().phone;
+    try { const c = await getDoc(doc(db, 'customers', me.token)); if (c.exists() && c.data().active) return enter(c.data()); } catch {}
+    return lock('Akses Anda sedang dinonaktifkan atau sudah tidak berlaku. Silakan hubungi admin.');
+  }
+  if (linkTok) { me.token = linkTok; showGate('gAsk'); setWa('Halo admin Sumber Abadi Motor, saya mau tanya soal akses harga grosir.'); $('gPhone').focus(); } else lock();
+}
+$('gGo').addEventListener('click', async () => {
+  const phone = normPhone($('gPhone').value);
+  if (phone.length < 9) { $('gErr').textContent = 'Ketik nomor HP Anda dulu.'; return; }
+  $('gErr').textContent = ''; $('gGo').disabled = true;
+  try {
+    await setDoc(doc(db, 'members', me.uid), { token: me.token, phone, at: new Date().toISOString() });
+    const c = await getDoc(doc(db, 'customers', me.token)); me.phone = phone;
+    params.delete('k'); history.replaceState(null, '', location.pathname + (params.toString() ? '?' + params : '') + location.hash);
+    enter(c.data());
+  } catch { $('gErr').textContent = 'Nomor HP tidak cocok atau link sudah tidak berlaku. Silakan hubungi admin lewat WhatsApp (tombol hijau).'; }
+  $('gGo').disabled = false;
+});
+$('gPhone').addEventListener('keydown', e => { if (e.key === 'Enter') $('gGo').click(); });
+boot();
 </script>
 </body>
 </html>

@@ -7,9 +7,20 @@ service cloud.firestore {
       return request.auth != null && request.auth.uid == 'OvfIq6FnyjYxNSuf5VedI2FnMon1';
     }
 
-    // Price list: semua orang boleh melihat, hanya admin yang boleh mengubah.
+    // Pelanggan = HP yang sudah memasukkan nomor yang cocok lewat link pribadinya (dokumen members/{uid}).
+    function isMember() {
+      return request.auth != null && exists(/databases/$(database)/documents/members/$(request.auth.uid));
+    }
+    function myToken() {
+      return get(/databases/$(database)/documents/members/$(request.auth.uid)).data.token;
+    }
+    function isActiveMember() {
+      return isMember() && get(/databases/$(database)/documents/customers/$(myToken())).data.active == true;
+    }
+
+    // Price list: hanya admin dan pelanggan terdaftar yang aktif.
     match /categories/{id} {
-      allow read: if true;
+      allow read: if isAdmin() || isActiveMember();
       allow write: if isAdmin();
     }
 
@@ -18,18 +29,43 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
-    // Pesanan: pelanggan hanya boleh MEMBUAT (tidak bisa membaca/mengubah). Admin boleh semuanya.
+    // Daftar pelanggan (nama, nomor HP, link): admin. Pelanggan hanya boleh membaca dokumennya sendiri
+    // dan mencatat waktu terakhir buka.
+    match /customers/{token} {
+      allow read, write: if isAdmin();
+      allow get: if isMember() && myToken() == token;
+      allow update: if isMember() && myToken() == token
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['last_seen']);
+    }
+
+    // HP pelanggan yang sudah terverifikasi. Syarat: link (token) berlaku, masih aktif, dan nomor HP cocok.
+    match /members/{uid} {
+      allow create: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['token', 'phone', 'at'])
+        && request.resource.data.token is string
+        && exists(/databases/$(database)/documents/customers/$(request.resource.data.token))
+        && get(/databases/$(database)/documents/customers/$(request.resource.data.token)).data.active == true
+        && get(/databases/$(database)/documents/customers/$(request.resource.data.token)).data.phone == request.resource.data.phone;
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow read, delete: if isAdmin();
+    }
+
+    // Pesanan: pelanggan aktif boleh membuat, melihat pesanannya sendiri, dan membatalkannya selama masih 'baru'.
     match /orders/{id} {
-      allow create: if request.resource.data.keys().hasOnly(['at','status','name','phone','address','kec','kel','city','prov','zip','items','total'])
+      allow create: if isActiveMember()
+        && request.resource.data.keys().hasOnly(['at','status','name','phone','address','kec','kel','city','prov','zip','items','total','uid','cid','cname'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.cid == myToken()
         && request.resource.data.status == 'baru'
         && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
         && request.resource.data.address is string && request.resource.data.address.size() <= 500
         && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 100
         && request.resource.data.total is int && request.resource.data.total >= 0;
-      // Pelanggan boleh membatalkan pesanannya sendiri (ID acak hanya ada di HP pelanggan) selama masih berstatus 'baru'.
-      allow update: if resource.data.status == 'baru' && request.resource.data.status == 'batal'
+      allow read: if isAdmin() || (request.auth != null && resource.data.uid == request.auth.uid);
+      allow update: if request.auth != null && resource.data.uid == request.auth.uid
+        && resource.data.status == 'baru' && request.resource.data.status == 'batal'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
-      allow read, update, delete: if isAdmin();
+      allow update, delete: if isAdmin();
     }
 
     // Selain itu: tertutup.

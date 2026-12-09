@@ -18,20 +18,34 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   const w = (tok) => post(doc('categories') + '?documentId=x', { fields: { name: { stringValue: 'x' } } }, 'POST', tok ? { Authorization: 'Bearer ' + tok } : {});
   assert.equal((await w(null)).status, 403, 'tanpa login harus ditolak');
   assert.equal((await w(stranger.idToken)).status, 403, 'bukan admin harus ditolak');
-  assert.equal((await fetch(doc('categories'))).status, 200, 'baca publik harus boleh');
+  assert.equal((await fetch(doc('categories'))).status, 403, 'harga tertutup untuk umum (harus login sebagai pelanggan terdaftar/admin)');
   assert.equal((await fetch(doc('history'))).status, 403, 'riwayat hanya admin');
   console.log('OK aturan keamanan Firestore');
 
   assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); console.log('OK alamat /admin');
   const b = await chromium.launch(); const errs = [];
   const mk = async (w = 1100) => { const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); return p; };
-  const cust = await mk(); await cust.goto(`${BASE}/?emulator`); await cust.waitForFunction(() => document.getElementById('liveTxt').textContent === 'Live');
-  assert.match(await cust.textContent('#list'), /Katalog belum diisi/); console.log('OK customer: katalog kosong + status Live');
-
   const adm = await mk(); await adm.goto(`${BASE}/admin.html?emulator`);
   await adm.fill('#em', 'admin@toko.test'); await adm.fill('#pw', 'salah'); await adm.click('#btnLogin');
   await adm.waitForFunction(() => document.getElementById('lerr').textContent.length > 0); assert.match(await adm.textContent('#lerr'), /salah/);
-  await adm.fill('#pw', ''); await adm.locator('#pw').pressSequentially('rahasia123'); assert.equal(await adm.inputValue('#pw'), 'rahasia123', 'password harus bisa diketik'); await adm.press('#pw', 'Enter'); await adm.waitForSelector('#importBox:not(.hid)');
+  await adm.fill('#pw', ''); await adm.locator('#pw').pressSequentially('rahasia123'); assert.equal(await adm.inputValue('#pw'), 'rahasia123', 'password harus bisa diketik'); await adm.press('#pw', 'Enter'); await adm.waitForSelector('#app:not(.hid)');
+  // admin: menu tiga garis di HP, lalu daftarkan pelanggan -> link pribadi
+  const hp = await mk(390); await hp.goto(`${BASE}/admin.html?emulator`); await hp.fill('#em', 'admin@toko.test'); await hp.fill('#pw', 'rahasia123'); await hp.press('#pw', 'Enter'); await hp.waitForSelector('#app:not(.hid)');
+  assert.equal(await hp.locator('#drawer').evaluate(d => d.getBoundingClientRect().right <= 0), true, 'menu tertutup di HP'); await hp.click('#menuBtn'); await hp.waitForFunction(() => document.getElementById('drawer').getBoundingClientRect().right > 100); await hp.waitForTimeout(400); if (process.env.SHOT_DIR) await hp.screenshot({ path: process.env.SHOT_DIR + '/admin-menu.png' });
+  await hp.click('[data-nav=customers]'); assert.match(await hp.textContent('#viewTitle'), /Pelanggan/); await hp.waitForFunction(() => document.getElementById('drawer').getBoundingClientRect().right <= 0); await hp.close();
+  await adm.click('[data-nav=customers]');
+  await adm.fill('#cuName', 'Toko Budi'); await adm.fill('#cuPhone', '+62 812-3456-7890'); await adm.click('#btnCust'); await adm.waitForSelector('#cuNew:not(.hid) code');
+  const link = (await adm.textContent('#cuNew code')).trim() + '&emulator'; assert.match(link, /\/\?k=[A-Za-z0-9]{18}&emulator$/);
+  await adm.fill('#cuName', 'Dobel'); await adm.fill('#cuPhone', '0812 3456 7890'); await adm.click('#btnCust'); await adm.waitForFunction(() => /sudah terdaftar/.test(document.getElementById('msg').textContent));
+  assert.match(await adm.getAttribute('#custs .btnlink', 'href'), /^https:\/\/wa\.me\/6281234567890\?text=/); console.log('OK admin: pelanggan didaftarkan, link dibuat, nomor ganda ditolak');
+  // pelanggan: tanpa link tertutup; link + nomor salah ditolak; link + nomor benar terbuka
+  const nolink = await mk(); await nolink.goto(`${BASE}/?emulator`); await nolink.waitForSelector('#gLock:not([hidden])'); assert.match(await nolink.textContent('#gLock'), /Harga khusus pelanggan/); assert.equal(await nolink.locator('#list').isVisible(), false); if (process.env.SHOT_DIR) { await nolink.setViewportSize({ width: 390, height: 780 }); await nolink.screenshot({ path: process.env.SHOT_DIR + '/gate-lock.png' }); }
+  const access = async (pg, phone = '0812 3456 7890') => { await pg.goto(link); await pg.fill('#gPhone', phone); await pg.click('#gGo'); };
+  const cust = await mk(); await cust.goto(link); await cust.fill('#gPhone', '0899 1111 2222'); await cust.click('#gGo'); await cust.waitForFunction(() => /tidak cocok/.test(document.getElementById('gErr').textContent));
+  assert.equal(await cust.locator('#list').isVisible(), false); await cust.fill('#gPhone', '0812 3456 7890'); await cust.click('#gGo');
+  await cust.waitForFunction(() => document.getElementById('liveTxt').textContent === 'Live'); assert.match(await cust.textContent('#hello'), /Toko Budi/); assert.ok(!cust.url().includes('k='), 'token dihapus dari alamat');
+  assert.match(await cust.textContent('#list'), /Katalog belum diisi/); console.log('OK customer: tanpa link tertutup, nomor salah ditolak, nomor benar terbuka + Live');
+  await adm.click('[data-nav=prices]'); await adm.waitForSelector('#importBox:not(.hid)'); await adm.setInputFiles('#seedFile', require('path').join(__dirname, '..', 'data', 'seed.json'));
   await adm.click('#btnImport'); await adm.waitForFunction(() => document.getElementById('msg').textContent.includes('diimpor'));
   console.log('OK admin: login salah ditolak, login benar, impor:', await adm.textContent('#msg'));
   await cust.waitForSelector('.cards .card'); assert.equal(await cust.locator('.cards .card').count(), 7, '7 kartu merek'); assert.equal(await cust.locator('details.cat').count(), 0, 'layar awal tanpa daftar'); console.log('OK real-time: customer langsung melihat 7 merek tanpa refresh');
@@ -55,7 +69,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   await cust.click('[data-back]'); await cust.click('[data-tab="Pertoasia"]');
   const row = cust.locator('tr', { hasText: 'REVOL 4T SAE 20W-50' }).filter({ hasText: '1 liter' }).first(); const id = await row.getAttribute('data-id');
   await row.locator('input.q').fill('5'); assert.equal((await row.locator('td.tot').innerText()).replace(/\s+/g,' ').trim(), 'Total Rp 6.468.000');
-  await adm.fill('#aq', 'REVOL 4T SAE 20W-50'); const ar = adm.locator(`tr[data-id="${id}"]`); await ar.waitFor();
+  await adm.click('[data-nav=prices]'); await adm.fill('#aq', 'REVOL 4T SAE 20W-50'); const ar = adm.locator(`tr[data-id="${id}"]`); await ar.waitFor();
   await ar.locator('[data-f=price_1]').fill('58000'); await ar.locator('[data-f=price_5]').fill('56000'); await ar.locator('[data-save]').click();
   await cust.waitForFunction(i => document.querySelector(`tr[data-id="${i}"]`)?.innerText.includes('58.000'), id, { timeout: 8000 });
   assert.match((await cust.locator(`tr[data-id="${id}"] td.tot`).innerText()).replace(/\s+/g,' ').trim(), /^Total Rp 6\.720\.000$/);   // 56.000 x 24 x 5 (input jumlah tidak hilang)
@@ -71,18 +85,18 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   const after = await adm.locator(`details[data-cat="${cat0}"] [data-f=price_1]`).first().inputValue();
   assert.equal(Number(after), Math.round(Number(before) * 1.1 / 100) * 100); console.log('OK kenaikan massal +10%:', before, '->', after);
   // tambah item & hapus
-  await adm.selectOption('#nCat', { index: 3 }); await adm.fill('#nName', 'ITEM UJI'); await adm.fill('#nVar', '1 liter'); await adm.fill('#nPack', '12'); await adm.fill('#nUnit', 'botol'); await adm.fill('#nP1', '50000'); await adm.fill('#nP5', '48000'); await adm.click('#btnAdd');
+  await adm.click('[data-nav=add]'); await adm.selectOption('#nCat', { index: 3 }); await adm.fill('#nName', 'ITEM UJI'); await adm.fill('#nVar', '1 liter'); await adm.fill('#nPack', '12'); await adm.fill('#nUnit', 'botol'); await adm.fill('#nP1', '50000'); await adm.fill('#nP5', '48000'); await adm.click('#btnAdd');
   await adm.waitForFunction(() => document.getElementById('msg').textContent === 'Item ditambahkan');
   await cust.fill('#q', 'item uji'); await cust.waitForSelector('tr[data-id]'); console.log('OK tambah item -> muncul di customer');
-  await adm.fill('#aq', 'ITEM UJI'); await adm.locator('tr[data-id] [data-del]').click(); await adm.waitForFunction(() => document.getElementById('msg').textContent === 'Item dihapus');
+  await adm.click('[data-nav=prices]'); await adm.fill('#aq', 'ITEM UJI'); await adm.locator('tr[data-id] [data-del]').click(); await adm.waitForFunction(() => document.getElementById('msg').textContent === 'Item dihapus');
   await cust.waitForFunction(() => !document.querySelector('tr[data-id]')); console.log('OK hapus item -> hilang di customer');
-  assert.match(await adm.textContent('#hist'), /REVOL 4T SAE 20W-50.*Rp 56.000|Penyesuaian \+10%/s); console.log('OK riwayat perubahan tercatat');
+  await adm.click('[data-nav=history]'); assert.match(await adm.textContent('#hist'), /REVOL 4T SAE 20W-50.*Rp 56.000|Penyesuaian \+10%/s); console.log('OK riwayat perubahan tercatat');
   // akun biasa (bukan admin)
   const st = await mk(); await st.goto(`${BASE}/admin.html?emulator`); await st.fill('#em', 'orang@toko.test'); await st.fill('#pw', 'rahasia123'); await st.click('#btnLogin'); await st.waitForSelector('#app:not(.hid)');
-  await st.fill('#nName', 'X'); await st.fill('#nP1', '1000'); await st.click('#btnAdd'); await st.waitForFunction(() => document.getElementById('msg').textContent.length > 0);
+  await st.click('[data-nav=add]'); await st.fill('#nName', 'X'); await st.fill('#nP1', '1000'); await st.click('#btnAdd'); await st.waitForFunction(() => document.getElementById('msg').textContent.length > 0);
   console.log('OK akun non-admin:', await st.textContent('#msg'));
   assert.deepEqual(errs, [], 'error konsol: ' + errs);
-  const mob = await mk(390); await mob.goto(`${BASE}/?emulator`); await mob.waitForSelector('.cards .card'); if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/landing-mobile.png' }); await mob.click('[data-tab="Pertoasia"]'); await mob.waitForSelector('details[open] tr[data-id]');
+  const mob = await mk(390); await access(mob); await mob.waitForSelector('.cards .card'); if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/landing-mobile.png' }); await mob.click('[data-tab="Pertoasia"]'); await mob.waitForSelector('details[open] tr[data-id]');
   if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/brand-mobile.png' });
   // keranjang + kirim WhatsApp
   await mob.evaluate(() => { window.__wa = null; window.open = u => { window.__wa = u; }; });
@@ -93,28 +107,31 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/cart-mobile.png' });
   await mob.locator('[data-cq]').nth(1).fill('7'); assert.equal(await mob.locator('.crow').count(), 2, 'ubah jumlah di keranjang tidak menghilangkan baris');
   await mob.fill('#custName', 'Toko Uji'); await mob.click('#sendWa');
-  assert.equal(await mob.evaluate(() => window.__wa), null, 'tanpa alamat/HP tidak terkirim'); assert.match(await mob.textContent('#shipErr'), /nomor HP.*alamat.*provinsi.*kota.*kecamatan/);
+  assert.equal(await mob.evaluate(() => window.__wa), null, 'tanpa alamat/HP tidak terkirim'); assert.match(await mob.textContent('#shipErr'), /alamat.*provinsi.*kota.*kecamatan/);
   await mob.fill('#custPhone', '0812 3456 7890'); await mob.fill('#custAddr', 'Jl. Mawar No. 5 RT 02, Kec. Balikpapan Kota'); await mob.fill('#custCity', 'Kota Balikpapan'); await mob.selectOption('#custProv', 'Kalimantan Timur'); await mob.fill('#custKec', 'Balikpapan Selatan'); await mob.fill('#custKel', 'Sepinggan'); await mob.fill('#custZip', '76114');
   if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/cart-form.png' });
   await mob.click('#sendWa');
   const wa = await mob.evaluate(() => window.__wa); assert.ok(wa.startsWith('https://wa.me/6282225238243?text='));
   const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Kec\. Balikpapan Selatan/); assert.match(txt, /Kel\/Desa Sepinggan/); assert.match(txt, /Kota Balikpapan, Kalimantan Timur 76114/); assert.match(txt, /No\. HP: 0812 3456 7890/); assert.match(txt, /ALAMAT PENGIRIMAN:\nJl\. Mawar/); assert.match(txt, /Total barang: Rp .*belum termasuk ongkir/); assert.match(txt, /info ongkos kirim/); assert.match(txt, /pembayaran harus lunas/); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
-  // rekap pesanan: tersimpan dan tampil di admin; pelanggan/orang asing tidak bisa membaca
-  await adm.waitForSelector('details[data-ord]'); assert.match(await adm.textContent('#orders'), /Toko Uji/); assert.match(await adm.textContent('#orders'), /Balikpapan Selatan/);
-  assert.match(await adm.textContent('#ordCount'), /1 baru dari 1/);
+  // rekap pesanan di admin; Pesanan Saya + batal di pelanggan
+  await adm.click('[data-nav=orders]'); await adm.waitForSelector('details[data-ord]'); assert.match(await adm.textContent('#orders'), /Toko Budi/); assert.match(await adm.textContent('#orders'), /Balikpapan Selatan/);
+  assert.match(await adm.textContent('#ordCount'), /1 baru dari 1/); assert.equal(await adm.textContent('#navBadge'), '1');
   await adm.locator('details[data-ord] summary').click(); await adm.selectOption('[data-ordst]', 'selesai'); await adm.waitForFunction(() => /Selesai/.test(document.querySelector('details[data-ord] summary').textContent));
   assert.equal((await fetch(doc('orders'))).status, 403, 'pesanan tidak boleh dibaca publik');
   assert.equal((await post(doc('orders') + '?documentId=bad', { fields: { status: { stringValue: 'selesai' } } })).status, 403, 'pesanan tidak valid ditolak');
-  // pelanggan membatalkan pesanan sendiri (hanya selama status 'baru'); status 'selesai' (sudah diubah admin) tidak bisa
-  await mob.reload(); await mob.waitForSelector('#lastOrder:not(.hid)');
-  await mob.click('#cancelLast'); await mob.waitForFunction(() => /tidak bisa dibatalkan/i.test(document.getElementById('cancelMsg')?.textContent || ''), null, { timeout: 8000 });
-  await adm.selectOption('[data-ordst]', 'baru'); await adm.waitForFunction(() => /Baru/.test(document.querySelector('details[data-ord] summary').textContent));
-  await mob.click('#cancelLast'); await mob.waitForFunction(() => /dibatalkan/.test(document.getElementById('lastOrder').textContent), null, { timeout: 8000 });
+  await mob.click('#cartClose'); await mob.click('#myBtn'); await mob.waitForSelector('#myList .ord'); assert.match(await mob.textContent('#myList'), /Selesai/); assert.equal(await mob.locator('[data-cancel]').count(), 0, 'pesanan yang sudah diproses tidak bisa dibatalkan pelanggan');
+  await adm.selectOption('[data-ordst]', 'baru'); await mob.waitForSelector('[data-cancel]'); if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/mine-mobile.png' });
+  await mob.click('[data-cancel]'); await mob.waitForFunction(() => /Dibatalkan/.test(document.getElementById('myList').textContent)); assert.equal(await mob.locator('[data-cancel]').count(), 0);
   await adm.waitForFunction(() => /Batal/.test(document.querySelector('details[data-ord] summary').textContent)); await adm.selectOption('[data-ordst]', 'baru');
-  console.log('OK pelanggan bisa batalkan pesanan sendiri hanya saat status baru');
-  console.log('OK rekap pesanan: tersimpan, tampil di admin, status bisa diubah, tertutup untuk publik');
+  assert.equal(await mob.locator('#waFab').isVisible(), true, 'tombol WhatsApp admin terlihat'); assert.match(await mob.getAttribute('#waFab', 'href'), /^https:\/\/wa\.me\/6282225238243/);
+  await mob.click('#myClose');
+  console.log('OK rekap pesanan + Pesanan Saya + batal sendiri hanya saat status baru + tombol WhatsApp');
   await mob.click('#cbOpen'); await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
   await mob.reload(); await mob.waitForSelector('.cards .card'); assert.match(await mob.textContent('#cbCount'), /1 barang/, 'pesanan tersimpan setelah refresh');
   console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi, alamat & HP wajib), ubah/hapus, tersimpan');
+  // cabut akses: harga langsung tertutup; aktifkan lagi: terbuka lagi
+  await adm.click('[data-nav=customers]'); await adm.click('[data-toggle]'); await cust.waitForSelector('#gLock:not([hidden])', { timeout: 10000 }); assert.match(await cust.textContent('#lockMsg'), /dinonaktifkan/);
+  await adm.click('[data-toggle]'); await adm.waitForFunction(() => /Cabut akses/.test(document.getElementById('custs').textContent)); await cust.reload(); await cust.waitForSelector('.cards .card');
+  console.log('OK cabut akses menutup harga seketika, aktifkan lagi membukanya');
   await b.close(); console.log('SEMUA LULUS');
 })().catch(e => { console.error('GAGAL:', e); process.exit(1); });
