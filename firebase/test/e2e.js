@@ -22,7 +22,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   assert.equal((await fetch(doc('history'))).status, 403, 'riwayat hanya admin');
   console.log('OK aturan keamanan Firestore');
 
-  assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); console.log('OK alamat /admin');
+  assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); const mf = await (await fetch(`${BASE}/admin-manifest.webmanifest`)).json(); assert.equal(mf.start_url, '/admin'); for (const i of mf.icons) assert.equal((await fetch(BASE + i.src)).status, 200); assert.equal((await fetch(`${BASE}/sw.js`)).status, 200); console.log('OK alamat /admin + manifest aplikasi admin');
   const b = await chromium.launch(); const errs = [];
   const mk = async (w = 1100) => { const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); return p; };
   const adm = await mk(); await adm.goto(`${BASE}/admin.html?emulator`);
