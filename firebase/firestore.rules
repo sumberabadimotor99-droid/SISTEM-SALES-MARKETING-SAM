@@ -2,9 +2,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
-    // UID akun admin (Firebase Console > Authentication > Users > kolom "User UID"). Ganti bila akun admin diganti.
+    // UID akun admin (Firebase Console > Authentication > Users > kolom "User UID"). Tambah/ganti UID di dalam daftar bila admin berubah.
     function isAdmin() {
-      return request.auth != null && request.auth.uid == 'OvfIq6FnyjYxNSuf5VedI2FnMon1';
+      return request.auth != null && request.auth.uid in ['OvfIq6FnyjYxNSuf5VedI2FnMon1', 'T9rPTpsFtjO901cJV2KDC0ycOhp1'];
     }
 
     // Pelanggan = HP yang sudah memasukkan nomor yang cocok lewat link pribadinya (dokumen members/{uid}).
