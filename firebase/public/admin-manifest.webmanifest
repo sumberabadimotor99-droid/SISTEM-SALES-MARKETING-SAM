@@ -1,0 +1,17 @@
+{
+  "name": "Admin Sumber Abadi Motor",
+  "short_name": "Admin SAM",
+  "description": "Admin harga grosir, pesanan, dan pelanggan Sumber Abadi Motor",
+  "start_url": "/admin",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "lang": "id",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

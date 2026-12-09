@@ -11,7 +11,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
 
 (async () => {
   const admin = await signUp('admin@toko.test', 'rahasia123'); const stranger = await signUp('orang@toko.test', 'rahasia123');
-  const rules = fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8').replace(/request\.auth\.uid == '[^']*'/, `request.auth.uid == '${admin.localId}'`);
+  const rules = fs.readFileSync(path.join(__dirname, '..', 'firestore.rules'), 'utf8').replace(/request\.auth\.uid in \[[^\]]*\]/, `request.auth.uid in ['${admin.localId}']`);
   assert.equal((await post(`${FS}/emulator/v1/projects/demo-grosir:securityRules`, { rules: { files: [{ name: 'firestore.rules', content: rules }] } }, 'PUT')).status, 200);
   const doc = (p) => `${FS}/v1/projects/demo-grosir/databases/(default)/documents/${p}`;
   // aturan keamanan: orang asing tidak bisa menulis, siapa pun bisa membaca
@@ -22,7 +22,7 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   assert.equal((await fetch(doc('history'))).status, 403, 'riwayat hanya admin');
   console.log('OK aturan keamanan Firestore');
 
-  assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); console.log('OK alamat /admin');
+  assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); const mf = await (await fetch(`${BASE}/admin-manifest.webmanifest`)).json(); assert.equal(mf.start_url, '/admin'); for (const i of mf.icons) assert.equal((await fetch(BASE + i.src)).status, 200); assert.equal((await fetch(`${BASE}/sw.js`)).status, 200); console.log('OK alamat /admin + manifest aplikasi admin');
   const b = await chromium.launch(); const errs = [];
   const mk = async (w = 1100) => { const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); return p; };
   const adm = await mk(); await adm.goto(`${BASE}/admin.html?emulator`);
