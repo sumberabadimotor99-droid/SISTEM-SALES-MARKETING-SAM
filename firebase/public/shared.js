@@ -1,7 +1,7 @@
 // Inisialisasi Firebase + helper bersama. SDK dimuat dari CDN resmi Google (tanpa build).
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js';
 import { getFirestore, connectFirestoreEmulator } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
-import { getAuth, connectAuthEmulator } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
+import { getAuth, connectAuthEmulator, signInAnonymously, onAuthStateChanged } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 import { firebaseConfig, useEmulator } from './firebase-config.js';
 
 export const configured = useEmulator || !String(firebaseConfig.projectId).startsWith('GANTI');
@@ -21,3 +21,11 @@ export const sortCats = (docs) => docs.map((d) => ({ id: d.id, ...d.data() })).s
 export function notConfigured(el) {
   el.innerHTML = '<div class="empty"><b>Firebase belum dikonfigurasi.</b><br>Isi <code>public/firebase-config.js</code> dengan konfigurasi proyek Firebase kamu (lihat PANDUAN.md).</div>';
 }
+export const WA = '6282225238243';
+// Nomor HP disimpan seragam: hanya angka, diawali 0 (62812... -> 0812...).
+export const normPhone = (v) => { let d = String(v ?? '').replace(/\D/g, ''); if (d.startsWith('62')) d = '0' + d.slice(2); else if (d && !d.startsWith('0')) d = '0' + d; return d; };
+export const waUrl = (phone, text) => `https://wa.me/${phone}?text=${encodeURIComponent(text || '')}`;
+export const toWaNumber = (p) => '62' + normPhone(p).replace(/^0/, '');
+// Tunggu status login selesai (tamu/anonim dipakai untuk mengenali HP pelanggan).
+export function whenAuthReady() { return new Promise((res) => { const u = onAuthStateChanged(auth, (x) => { u(); res(x); }); }); }
+export async function ensureGuest() { const u = await whenAuthReady(); return u || (await signInAnonymously(auth)).user; }

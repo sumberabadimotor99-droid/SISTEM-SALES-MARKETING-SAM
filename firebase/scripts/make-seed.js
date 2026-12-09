@@ -1,5 +1,5 @@
 'use strict';
-// Membuat public/seed.json (format Firestore: satu dokumen per kategori) dari ../seed/*.json
+// Membuat data/seed.json (TIDAK dipublikasikan ke hosting, agar harga tidak bisa diunduh umum) (format Firestore: satu dokumen per kategori) dari ../seed/*.json
 const fs = require('fs'), path = require('path');
 const out = [];
 let sort = 0;
@@ -15,5 +15,5 @@ for (const f of ['pricelist.json', 'pricelist_distributor.json']) {
     });
   }
 }
-fs.writeFileSync(path.join(__dirname, '..', 'public', 'seed.json'), JSON.stringify(out));
-console.log(out.length, 'kategori,', out.reduce((n, c) => n + c.items.length, 0), 'item ->', 'public/seed.json');
+fs.writeFileSync(path.join(__dirname, '..', 'data', 'seed.json'), JSON.stringify(out));
+console.log(out.length, 'kategori,', out.reduce((n, c) => n + c.items.length, 0), 'item ->', 'data/seed.json');

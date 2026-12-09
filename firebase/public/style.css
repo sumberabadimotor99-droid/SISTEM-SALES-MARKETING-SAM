@@ -105,3 +105,53 @@ body{padding-bottom:76px}
 .cartname select{width:100%;margin-top:6px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:8px;background:#fff}
 .wa:hover:not(:disabled),.cartbar button:hover{background:#1fb855}
 .shipnote.pay{background:#f3f3f3;border-left-color:var(--ink)}
+
+/* ---- gerbang akses, Pesanan Saya, tombol WhatsApp ---- */
+body.locked>*:not(#gate):not(#waFab):not(script){display:none!important}
+body:not(.locked) #gate{display:none}
+.gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--bg)}
+.gbox{background:#fff;width:100%;max-width:440px;border:2px solid var(--ink);border-top:8px solid var(--red);border-radius:16px;padding:26px 22px;display:flex;flex-direction:column;gap:16px}
+.gbox[hidden]{display:none}
+.gbox h1{margin:0;font-size:28px;line-height:1.15} .gbox p{margin:0;font-size:18px;color:var(--ink2)}
+.gbox input{font-size:22px;padding:14px;border:2px solid var(--ink);border-radius:12px;width:100%}
+.gbrand{font-weight:800;letter-spacing:.5px;font-size:18px} .gbrand b{color:var(--red)}
+.gerr{color:var(--red);font-weight:700;font-size:16px}
+.glock{width:84px;height:84px;border-radius:50%;background:var(--bg);border:3px solid var(--ink);display:flex;align-items:center;justify-content:center;margin:0 auto}
+.big{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:60px;font-size:19px;font-weight:800;border-radius:14px;border:0;background:var(--red);color:#fff;text-decoration:none;cursor:pointer}
+.big:disabled{opacity:.5} a.big.wabtn{background:#25d366;color:#052e16} a.big.wabtn svg path{fill:#052e16}
+.wafab{position:fixed;right:14px;bottom:92px;z-index:35;width:60px;height:60px;border-radius:50%;background:#25d366;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 12px #0006}
+.wafab:hover{background:#1fb855} body.locked .wafab{bottom:20px}
+.hello{font-size:22px;font-weight:800;margin:4px 0 10px}
+.hright{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.myBtn{background:transparent;border:2px solid #fff;color:#fff;min-height:44px;padding:8px 14px;font-size:15px;font-weight:700;border-radius:12px;display:flex;align-items:center;gap:8px}
+.myBtn:hover{background:#333} .badge{background:var(--red);color:#fff;border-radius:12px;min-width:24px;height:24px;line-height:24px;text-align:center;font-size:13px;padding:0 6px}
+.ord{border:2px solid var(--ink);border-radius:14px;padding:14px;margin:12px 0;display:flex;flex-direction:column;gap:10px}
+.ord .oh{display:flex;justify-content:space-between;align-items:baseline;color:var(--mute);font-size:14px} .ord .oh b{font-size:20px;color:var(--ink)}
+.ord .oi{font-size:15px;line-height:1.45} .ord .os{font-size:18px;font-weight:800;color:var(--red)} .ord .os.st-batal{color:var(--mute)} .ord .os.st-selesai{color:var(--ink)}
+.stps{display:flex;align-items:flex-start}
+.stp{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;color:var(--mute);min-width:64px} .stp i{width:28px;height:28px;border-radius:50%;background:var(--line);color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center}
+.stp.done i,.stp.now i{background:var(--red)} .stp.now i{box-shadow:0 0 0 4px var(--red-l)} .stp.now,.stp.done{color:var(--ink);font-weight:700}
+.ln{flex:1;height:3px;background:var(--line);margin-top:13px} .stp.done+.ln{background:var(--red)}
+button.bigb{min-height:52px;font-size:17px;color:var(--red);border-color:var(--red);background:#fff} button.bigb:hover{background:var(--red);color:#fff}
+#myMsg{margin:8px 0;font-weight:700}
+#myOrders .big{margin-top:14px}
+@media(min-width:900px){.gbox{padding:34px 30px}}
+
+/* ---- admin: menu tiga garis ---- */
+.hamb{background:transparent;color:#fff;border:2px solid #fff;border-radius:12px;width:52px;height:48px;padding:0;display:flex;align-items:center;justify-content:center}
+.hamb:hover{background:#333}
+.shell{display:flex;align-items:flex-start}
+.shell main{flex:1;min-width:0;margin:16px auto}
+#drawer{position:fixed;left:0;top:0;bottom:0;width:290px;max-width:86vw;background:var(--ink);z-index:60;transform:translateX(-100%);transition:transform .2s;display:flex;flex-direction:column;overflow:auto;border-right:4px solid var(--red)}
+body.drawer-open #drawer{transform:none}
+#scrim{display:none;position:fixed;inset:0;background:#0009;z-index:55} body.drawer-open #scrim{display:block}
+#drawer .dh{height:68px;flex:none;display:flex;align-items:center;padding:0 20px;color:#fff;font-weight:800;font-size:19px;border-bottom:4px solid var(--red)}
+.nv{display:flex;align-items:center;gap:14px;width:100%;min-height:60px;padding:0 20px;background:none;color:#fff;border:0;border-radius:0;font-size:18px;font-weight:600;text-align:left;text-decoration:none;cursor:pointer;border-left:6px solid transparent}
+.nv:hover{background:#2a2a2a} .nv.on{background:#fff;color:var(--ink);border-left-color:var(--red);font-weight:800} .nv .badge{margin-left:auto}
+.dsp{flex:1;min-height:20px}
+.cu{border:2px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px} .cuh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:18px}
+.cus{font-size:14px;color:var(--ink2);margin:6px 0 10px;line-height:1.5} .pill{font-size:13px;font-weight:700;padding:3px 10px;border-radius:10px;background:var(--ink);color:#fff} .pill.off{background:var(--line);color:var(--mute)}
+.btnlink{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;background:var(--ink);color:#fff;font-weight:700;text-decoration:none} .btnlink.wa{background:#25d366;color:#052e16;margin-top:8px}
+.newlink{background:var(--ink);color:#fff;border-radius:12px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px} .newlink code{word-break:break-all;color:#fff;font-size:14px}
+.row button.ghost,.row .btnlink{min-height:44px}
+@media(min-width:900px){#drawer{position:sticky;transform:none;height:calc(100vh - 0px);top:0;width:260px;flex:none;align-self:stretch;min-height:calc(100vh - 80px)} .hamb{display:none} #scrim{display:none!important} #drawer .dh{display:none}}

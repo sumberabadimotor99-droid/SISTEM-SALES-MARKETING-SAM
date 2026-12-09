@@ -23,15 +23,6 @@
             "value": "DENY"
           }
         ]
-      },
-      {
-        "source": "/seed.json",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache"
-          }
-        ]
       }
     ],
     "rewrites": [

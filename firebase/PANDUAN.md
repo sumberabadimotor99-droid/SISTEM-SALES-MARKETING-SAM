@@ -43,5 +43,10 @@ npx firebase-tools emulators:exec --only firestore,auth,hosting --project demo-g
 ```
 Butuh Java dan Playwright. Uji ini memeriksa aturan keamanan, login, real-time, impor, edit harga, dan kenaikan massal.
 
+## Akses pelanggan (harga rahasia)
+Harga hanya terbuka untuk pelanggan terdaftar. Alurnya: admin menu **Pelanggan** > isi nama + nomor HP > **Buat link** > kirim lewat WhatsApp. Pelanggan menekan link, mengetik nomor HP yang sama, dan harga terbuka di HP itu.
+**Sekali saja sebelum deploy:** Firebase Console > Authentication > Sign-in method > aktifkan **Anonymous** (dipakai untuk mengenali HP pelanggan, tanpa akun/password).
+Deploy: `firebase deploy --only hosting,firestore:rules`. File `data/seed.json` tidak ikut di-hosting.
+
 ## Memperbarui seed
-Bila `../seed/*.json` berubah: `node scripts/make-seed.js`, lalu `firebase deploy`. Impor awal hanya jalan jika katalog masih kosong, jadi data yang sudah diubah admin tidak tertimpa.
+Bila `../seed/*.json` berubah: `node scripts/make-seed.js`, lalu `firebase deploy` (impor awal lewat menu Daftar Harga memakai file `data/seed.json`). Impor awal hanya jalan jika katalog masih kosong, jadi data yang sudah diubah admin tidak tertimpa.
