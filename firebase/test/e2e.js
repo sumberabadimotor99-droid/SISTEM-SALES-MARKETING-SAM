@@ -99,6 +99,13 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   await mob.click('#sendWa');
   const wa = await mob.evaluate(() => window.__wa); assert.ok(wa.startsWith('https://wa.me/6282225238243?text='));
   const txt = decodeURIComponent(wa.split('text=')[1]); assert.match(txt, /Nama: Toko Uji/); assert.match(txt, /Kec\. Balikpapan Selatan/); assert.match(txt, /Kel\/Desa Sepinggan/); assert.match(txt, /Kota Balikpapan, Kalimantan Timur 76114/); assert.match(txt, /No\. HP: 0812 3456 7890/); assert.match(txt, /ALAMAT PENGIRIMAN:\nJl\. Mawar/); assert.match(txt, /Total barang: Rp .*belum termasuk ongkir/); assert.match(txt, /info ongkos kirim/); assert.match(txt, /pembayaran harus lunas/); assert.match(txt, /1\. /); assert.match(txt, /7 dus/);
+  // rekap pesanan: tersimpan dan tampil di admin; pelanggan/orang asing tidak bisa membaca
+  await adm.waitForSelector('details[data-ord]'); assert.match(await adm.textContent('#orders'), /Toko Uji/); assert.match(await adm.textContent('#orders'), /Balikpapan Selatan/);
+  assert.match(await adm.textContent('#ordCount'), /1 baru dari 1/);
+  await adm.locator('details[data-ord] summary').click(); await adm.selectOption('[data-ordst]', 'selesai'); await adm.waitForFunction(() => /Selesai/.test(document.querySelector('details[data-ord] summary').textContent));
+  assert.equal((await fetch(doc('orders'))).status, 403, 'pesanan tidak boleh dibaca publik');
+  assert.equal((await post(doc('orders') + '?documentId=bad', { fields: { status: { stringValue: 'selesai' } } })).status, 403, 'pesanan tidak valid ditolak');
+  console.log('OK rekap pesanan: tersimpan, tampil di admin, status bisa diubah, tertutup untuk publik');
   await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
   await mob.reload(); await mob.waitForSelector('.cards .card'); assert.match(await mob.textContent('#cbCount'), /1 barang/, 'pesanan tersimpan setelah refresh');
   console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi, alamat & HP wajib), ubah/hapus, tersimpan');

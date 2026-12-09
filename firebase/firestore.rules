@@ -18,6 +18,17 @@ service cloud.firestore {
       allow read, write: if isAdmin();
     }
 
+    // Pesanan: pelanggan hanya boleh MEMBUAT (tidak bisa membaca/mengubah). Admin boleh semuanya.
+    match /orders/{id} {
+      allow create: if request.resource.data.keys().hasOnly(['at','status','name','phone','address','kec','kel','city','prov','zip','items','total'])
+        && request.resource.data.status == 'baru'
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 30
+        && request.resource.data.address is string && request.resource.data.address.size() <= 500
+        && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 100
+        && request.resource.data.total is int && request.resource.data.total >= 0;
+      allow read, update, delete: if isAdmin();
+    }
+
     // Selain itu: tertutup.
   }
 }

@@ -43,7 +43,7 @@
 <footer class="bot">WA 0822-2523-8243 · IG @sumberabadi.official · TikTok @sam.samarinda</footer>
 <script type="module">
 import { db, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
-import { collection, onSnapshot } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { collection, onSnapshot, addDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 
 let data = { categories: [] }, tab = null, sub = 'all', prev = new Map(), qtys = new Map(), openOverride = new Map();
 const brandOf = c => c.brand || 'Lainnya';
@@ -151,6 +151,9 @@ function sendWa() {
   try { localStorage.setItem('sam-ship', JSON.stringify({ n: $('custName').value, p: $('custPhone').value, a: $('custAddr').value, c: $('custCity').value, v: $('custProv').value, k: $('custKec').value, l: $('custKel').value, z: $('custZip').value })); } catch {}
   const who = $('custName').value.trim(), city = $('custCity').value.trim(), addr = $('custAddr').value.trim(), prov = $('custProv').value, kec = $('custKec').value.trim(), kel = $('custKel').value.trim(), zip = $('custZip').value.trim(), phone = $('custPhone').value.trim(), sum = items.reduce((t, x) => t + x.total, 0);
   const msg = `Halo Sumber Abadi Motor, saya mau pesan:\n${who ? 'Nama: ' + who + '\n' : ''}No. HP: ${phone}\n\nALAMAT PENGIRIMAN:\n${addr}\n${kel ? 'Kel/Desa ' + kel + ', ' : ''}Kec. ${kec}\n${city}, ${prov}${zip ? ' ' + zip : ''}\n\n` + items.map((x, k) => `${k + 1}. ${nm(x)}\n   ${x.desc} = ${rp(x.total)}`).join('\n') + `\n\nTotal barang: ${rp(sum)} (belum termasuk ongkir)\nMohon info ongkos kirim / ekspedisinya ya.\nSaya paham pembayaran harus lunas (belum menerima invoice/tempo); mohon info cara bayarnya.\n(sesuai price list di harga-grosir.web.app, mohon dikonfirmasi stok & totalnya)`;
+  // Simpan rekap pesanan untuk admin (gagal simpan tidak menghalangi kirim WhatsApp).
+  try { addDoc(collection(db, 'orders'), { at: new Date().toISOString(), status: 'baru', name: who.slice(0, 80), phone: phone.slice(0, 30), address: addr.slice(0, 500), kec: kec.slice(0, 80), kel: kel.slice(0, 80), city: city.slice(0, 80), prov, zip: zip.slice(0, 10),
+    items: items.map(x => ({ name: nm(x).slice(0, 160), desc: String(x.desc || '').slice(0, 200), total: x.total })), total: sum }).catch(() => {}); } catch {}
   window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, '_blank');
 }
 ['custPhone', 'custAddr', 'custCity', 'custProv', 'custKec'].forEach(k => $(k).addEventListener('input', () => { $('shipErr').textContent = ''; }));

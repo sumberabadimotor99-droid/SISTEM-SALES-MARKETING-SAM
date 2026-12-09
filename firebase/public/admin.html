@@ -32,14 +32,19 @@
   <section class="box"><h2>Daftar harga</h2>
     <input id="aq" type="search" placeholder="Cari item untuk diedit…" style="width:100%;margin-bottom:10px">
     <div id="cats"></div></section>
+  <section class="box"><h2>Rekap pesanan <small id="ordCount" style="font-weight:400"></small></h2>
+    <div class="row"><select id="ordFilter"><option value="">Semua status</option><option value="baru">Baru</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option><option value="batal">Batal</option></select>
+    <span class="grow" id="ordSum" style="align-self:center"></span></div>
+    <p style="margin:4px 0 8px;font-size:12px;color:#666">Pesanan masuk saat pelanggan menekan tombol kirim ke WhatsApp. Total belum termasuk ongkir.</p>
+    <div id="orders"></div></section>
   <section class="box"><h2>Riwayat perubahan harga</h2><div class="hist" id="hist"></div></section>
 </main></div>
 <script type="module">
 import { db, auth, configured, $, rp, esc, fmtTime, sortCats, notConfigured } from './shared.js';
-import { collection, doc, onSnapshot, query, orderBy, limit, runTransaction, setDoc, writeBatch } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { collection, doc, onSnapshot, query, orderBy, limit, runTransaction, setDoc, writeBatch, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
-let cats = [], openSet = new Set(), unsubs = [];
+let orders = [], cats = [], openSet = new Set(), unsubs = [];
 const say = (t, ok) => { $('msg').className = 'msg ' + (ok ? 'ok' : 'err'); $('msg').textContent = t; };
 const nowIso = () => new Date().toISOString();
 const errText = (e) => e && e.code === 'permission-denied' ? 'Akun ini bukan admin (UID belum dimasukkan di firestore.rules).' : (e && e.message) || 'Gagal';
@@ -118,7 +123,24 @@ function onCats(snap) {
   const a = document.activeElement;
   if (!(a && a.closest && a.closest('tr[data-id]'))) drawCats();   // jangan timpa baris yang sedang diedit
 }
+const ST = { baru: 'Baru', diproses: 'Diproses', selesai: 'Selesai', batal: 'Batal' };
+function drawOrders() {
+  const f = $('ordFilter').value, list = orders.filter(o => !f || o.status === f);
+  const sum = list.filter(o => o.status !== 'batal').reduce((t, o) => t + (o.total || 0), 0);
+  $('ordCount').textContent = `(${orders.filter(o => o.status === 'baru').length} baru dari ${orders.length})`;
+  $('ordSum').innerHTML = `Total tampil (tanpa batal): <b>${rp(sum)}</b>`;
+  $('orders').innerHTML = list.map(o => `<details class="cat" data-ord="${esc(o.id)}"><summary>${esc(fmtTime(o.at))} · <b>${esc(o.name || o.phone)}</b> · ${rp(o.total)} <span class="brand">${esc(ST[o.status] || o.status)}</span></summary>
+    <div style="padding:10px;font-size:13px"><div>HP: <a href="https://wa.me/${esc(String(o.phone).replace(/\D/g, '').replace(/^0/, '62'))}" target="_blank">${esc(o.phone)}</a></div>
+    <div>${esc(o.address)}, ${o.kel ? 'Kel. ' + esc(o.kel) + ', ' : ''}Kec. ${esc(o.kec)}, ${esc(o.city)}, ${esc(o.prov)} ${esc(o.zip)}</div>
+    <ol>${(o.items || []).map(i => `<li>${esc(i.name)} — ${esc(i.desc)} = <b>${rp(i.total)}</b></li>`).join('')}</ol>
+    <div class="row"><select data-ordst="${esc(o.id)}">${Object.entries(ST).map(([k, v]) => `<option value="${k}" ${k === o.status ? 'selected' : ''}>${v}</option>`).join('')}</select><button class="ghost" data-orddel="${esc(o.id)}">Hapus</button></div></div></details>`).join('') || '<div class="empty">Belum ada pesanan.</div>';
+}
 function start() {
+  unsubs.push(onSnapshot(query(collection(db, 'orders'), orderBy('at', 'desc'), limit(200)), snap => {
+    const open = new Set([...document.querySelectorAll('details[data-ord][open]')].map(d => d.dataset.ord));
+    orders = snap.docs.map(d => ({ id: d.id, ...d.data() })); drawOrders();
+    document.querySelectorAll('details[data-ord]').forEach(d => { if (open.has(d.dataset.ord)) d.open = true; });
+  }, () => { $('orders').textContent = 'Pesanan hanya bisa dilihat oleh admin.'; }));
   unsubs.push(onSnapshot(collection(db, 'categories'), onCats, e => say(errText(e))));
   unsubs.push(onSnapshot(query(collection(db, 'history'), orderBy('at', 'desc'), limit(100)), snap => {
     $('hist').innerHTML = snap.docs.map(d => d.data()).map(x => `<div>${esc(fmtTime(x.at))} · <b>${esc(x.product)}</b>: ${rp(x.old_1)} → ${rp(x.new_1)} / ${rp(x.old_5)} → ${rp(x.new_5)} <i>${esc(x.note)}</i></div>`).join('') || 'Belum ada perubahan.';
@@ -135,7 +157,7 @@ const authMsg = (e) => /invalid-credential|wrong-password|user-not-found|invalid
 $('btnLogin').onclick = async () => { try { $('lerr').textContent = ''; await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value); $('pw').value = ''; } catch (e) { $('lerr').textContent = authMsg(e); } };
 $('pw').addEventListener('keydown', e => { if (e.key === 'Enter') $('btnLogin').click(); });
 $('btnLogout').onclick = () => signOut(auth);
-$('aq').oninput = drawCats;
+$('aq').oninput = drawCats; $('ordFilter').onchange = drawOrders;
 const run = async (fn, okMsg) => { try { const r = await fn(); say(typeof okMsg === 'function' ? okMsg(r) : okMsg, true); return true; } catch (e) { say(errText(e)); return false; } };
 $('btnAdd').onclick = async () => { if (await run(() => addItem($('nCat').value, { name: $('nName').value, variant: $('nVar').value, pack_size: $('nPack').value || 1, pack_unit: $('nUnit').value, price_1: $('nP1').value, price_5: $('nP5').value }), 'Item ditambahkan')) ['nName','nVar','nPack','nUnit','nP1','nP5'].forEach(i => $(i).value = ''); };
 $('btnCat').onclick = async () => { if (await run(() => addCategory({ name: $('cName').value, brand: $('cBrand').value, unit: $('cUnit').value }), 'Kategori ditambahkan')) ['cName','cBrand'].forEach(i => $(i).value = ''); };
@@ -150,6 +172,8 @@ document.addEventListener('click', async e => {
     if (!p || p < -50 || p > 100) return say('Isi persentase antara -50 dan 100 (negatif untuk turun)');
     if (confirm(`Ubah SEMUA harga di "${c.name}" sebesar ${p > 0 ? '+' : ''}${p}%? (dibulatkan ke Rp100)`)) await run(() => increase(d.inc, p), `${c.items.length} item diperbarui`); }
 });
+document.addEventListener('change', e => { const id = e.target.dataset.ordst; if (id) run(() => updateDoc(doc(db, 'orders', id), { status: e.target.value }), 'Status pesanan diubah'); });
+document.addEventListener('click', e => { const id = e.target.dataset.orddel; if (id && confirm('Hapus pesanan ini dari rekap?')) run(() => deleteDoc(doc(db, 'orders', id)), 'Pesanan dihapus'); });
 document.addEventListener('input', e => { const tr = e.target.closest('tr[data-id]'); if (tr) tr.classList.add('changed'); });
 </script>
 </body>
