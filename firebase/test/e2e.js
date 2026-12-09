@@ -105,8 +105,15 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   await adm.locator('details[data-ord] summary').click(); await adm.selectOption('[data-ordst]', 'selesai'); await adm.waitForFunction(() => /Selesai/.test(document.querySelector('details[data-ord] summary').textContent));
   assert.equal((await fetch(doc('orders'))).status, 403, 'pesanan tidak boleh dibaca publik');
   assert.equal((await post(doc('orders') + '?documentId=bad', { fields: { status: { stringValue: 'selesai' } } })).status, 403, 'pesanan tidak valid ditolak');
+  // pelanggan membatalkan pesanan sendiri (hanya selama status 'baru'); status 'selesai' (sudah diubah admin) tidak bisa
+  await mob.reload(); await mob.waitForSelector('#lastOrder:not(.hid)');
+  await mob.click('#cancelLast'); await mob.waitForFunction(() => /tidak bisa dibatalkan/i.test(document.getElementById('cancelMsg')?.textContent || ''), null, { timeout: 8000 });
+  await adm.selectOption('[data-ordst]', 'baru'); await adm.waitForFunction(() => /Baru/.test(document.querySelector('details[data-ord] summary').textContent));
+  await mob.click('#cancelLast'); await mob.waitForFunction(() => /dibatalkan/.test(document.getElementById('lastOrder').textContent), null, { timeout: 8000 });
+  await adm.waitForFunction(() => /Batal/.test(document.querySelector('details[data-ord] summary').textContent)); await adm.selectOption('[data-ordst]', 'baru');
+  console.log('OK pelanggan bisa batalkan pesanan sendiri hanya saat status baru');
   console.log('OK rekap pesanan: tersimpan, tampil di admin, status bisa diubah, tertutup untuk publik');
-  await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
+  await mob.click('#cbOpen'); await mob.click('[data-cdel]'); assert.equal(await mob.locator('.crow').count(), 1);
   await mob.reload(); await mob.waitForSelector('.cards .card'); assert.match(await mob.textContent('#cbCount'), /1 barang/, 'pesanan tersimpan setelah refresh');
   console.log('OK keranjang: pilih -> kirim WhatsApp (pesan terisi, alamat & HP wajib), ubah/hapus, tersimpan');
   await b.close(); console.log('SEMUA LULUS');

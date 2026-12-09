@@ -26,6 +26,9 @@ service cloud.firestore {
         && request.resource.data.address is string && request.resource.data.address.size() <= 500
         && request.resource.data.items is list && request.resource.data.items.size() > 0 && request.resource.data.items.size() <= 100
         && request.resource.data.total is int && request.resource.data.total >= 0;
+      // Pelanggan boleh membatalkan pesanannya sendiri (ID acak hanya ada di HP pelanggan) selama masih berstatus 'baru'.
+      allow update: if resource.data.status == 'baru' && request.resource.data.status == 'batal'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
       allow read, update, delete: if isAdmin();
     }
 
