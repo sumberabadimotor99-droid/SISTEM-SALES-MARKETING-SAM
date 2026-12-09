@@ -22,8 +22,8 @@
   <div><h1>ADMIN <b>HARGA GROSIR</b></h1><small id="viewTitle">Sumber Abadi Motor</small></div></div></header>
 <div class="shell">
 <div id="scrim"></div>
-<nav id="drawer" aria-label="Menu admin"><div class="dh">MENU ADMIN</div><button class="nv" data-nav="orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>Rekap Pesanan</span><span id="navBadge" class="badge hid"></span></button><button class="nv" data-nav="prices"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8z"/><circle cx="8.5" cy="8.5" r="1"/></svg><span>Daftar Harga</span></button><button class="nv" data-nav="customers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.4 3 6"/></svg><span>Pelanggan</span></button><button class="nv" data-nav="add"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Barang</span></button><button class="nv" data-nav="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Riwayat Harga</span></button>
-  <div class="dsp"></div>
+<nav id="drawer" aria-label="Menu admin"><div class="dprofile"><div class="dlogo">SAM</div><div><div class="dhi">Halo, Admin SAM</div><div class="dmail" id="whoAmI">Sumber Abadi Motor</div></div></div><div class="dlabel">MENU</div><button class="nv" data-nav="orders"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><span>Rekap Pesanan</span><span id="navBadge" class="badge hid"></span></button><button class="nv" data-nav="prices"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12V4h8l8 8-8 8z"/><circle cx="8.5" cy="8.5" r="1"/></svg><span>Daftar Harga</span></button><button class="nv" data-nav="customers"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3.5 3.5 0 0 1 0 7M18 14c2 .6 3 2.4 3 6"/></svg><span>Pelanggan</span></button><button class="nv" data-nav="add"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span>Tambah Barang</span></button><button class="nv" data-nav="history"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg><span>Riwayat Harga</span></button>
+  <div class="dsp"></div><div class="dlabel">LAINNYA</div>
   <a class="nv" href="/"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><span>Lihat Tampilan Pelanggan</span></a>
   <button class="nv" id="btnLogout"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 5H5v14h5M15 8l4 4-4 4M19 12H9"/></svg><span>Keluar</span></button></nav>
 <main>
@@ -61,7 +61,7 @@
 </main></div></div>
 <script type="module">
 import { db, auth, configured, $, rp, esc, fmtTime, sortCats, notConfigured, normPhone, waUrl, toWaNumber } from './shared.js';
-import { collection, doc, onSnapshot, query, orderBy, limit, runTransaction, setDoc, writeBatch, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
+import { collection, doc, onSnapshot, query, orderBy, limit, runTransaction, setDoc, writeBatch, updateDoc, deleteDoc, getDocs, where } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js';
 import { onAuthStateChanged, signInWithEmailAndPassword, signOut } from 'https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js';
 
 let orders = [], cats = [], openSet = new Set(), unsubs = [];
@@ -162,7 +162,7 @@ function drawCusts() {
   $('custs').innerHTML = customers.map(c => `<div class="cu"><div class="cuh"><b>${esc(c.name)}</b><span class="pill ${c.active ? '' : 'off'}">${c.active ? 'Aktif' : 'Dicabut'}</span></div>
     <div class="cus">${esc(c.phone)}<br>${c.last_seen ? 'Terakhir buka harga: ' + esc(fmtTime(c.last_seen)) : 'Link belum dibuka'}</div>
     <div class="row"><a class="btnlink" target="_blank" rel="noopener" href="${esc(sendLink(c))}">Kirim link lewat WhatsApp</a><button class="ghost" data-copy="${esc(c.id)}">Salin link</button>
-    <button class="ghost" data-toggle="${esc(c.id)}">${c.active ? 'Cabut akses' : 'Aktifkan lagi'}</button></div></div>`).join('') || '<div class="empty">Belum ada pelanggan.</div>';
+    <button class="ghost" data-toggle="${esc(c.id)}">${c.active ? 'Cabut akses' : 'Aktifkan lagi'}</button><button class="ghost danger" data-delcust="${esc(c.id)}">Hapus</button></div></div>`).join('') || '<div class="empty">Belum ada pelanggan.</div>';
 }
 // ---- navigasi (menu tiga garis) ----
 const VIEWS = { orders: 'Rekap Pesanan', prices: 'Daftar Harga', customers: 'Pelanggan', add: 'Tambah Barang', history: 'Riwayat Harga' };
@@ -200,7 +200,7 @@ const stop = () => { unsubs.forEach(u => u()); unsubs = []; };
 if ('serviceWorker' in navigator && !location.search.includes('emulator')) navigator.serviceWorker.register('/sw.js').catch(() => {});
 if (!configured) { $('cfg').classList.remove('hid'); notConfigured($('cfg')); }
 else onAuthStateChanged(auth, user => {
-  stop(); $('login').classList.toggle('hid', !!user); $('app').classList.toggle('hid', !user);
+  stop(); $('whoAmI').textContent = user && user.email || 'Sumber Abadi Motor'; $('login').classList.toggle('hid', !!user); $('app').classList.toggle('hid', !user);
   if (user) start();
 });
 const authMsg = (e) => /invalid-credential|wrong-password|user-not-found|invalid-email/.test(e.code || '') ? 'Email atau password salah' : /too-many/.test(e.code || '') ? 'Terlalu banyak percobaan, coba lagi nanti' : (e.message || 'Gagal masuk');
@@ -215,6 +215,9 @@ $('btnCust').onclick = async () => { let c; if (await run(async () => { c = awai
   $('cuNew').innerHTML = `<div>Link untuk <b>${esc(c.name)}</b> sudah jadi:</div><code>${esc(linkOf(c.id))}</code><a class="btnlink wa" target="_blank" rel="noopener" href="${esc(sendLink(c))}">Kirim lewat WhatsApp</a>`; } };
 document.addEventListener('click', async e => {
   const cp = e.target.dataset.copy; if (cp) { try { await navigator.clipboard.writeText(linkOf(cp)); say('Link disalin', true); } catch { say('Tidak bisa menyalin, salin manual dari tombol Kirim link'); } }
+  const dc = e.target.dataset.delcust; if (dc) { const c = customers.find(x => x.id === dc); if (!c) return;
+    if (!confirm(`Hapus ${c.name} (${c.phone}) dari daftar?\n\nLink-nya tidak bisa dipakai lagi dan akses harganya langsung tertutup. Riwayat pesanannya tetap tersimpan. Nomor ini bisa didaftarkan lagi nanti.`)) return;
+    await run(async () => { const ms = await getDocs(query(collection(db, 'members'), where('token', '==', dc))); const b = writeBatch(db); ms.forEach(d => b.delete(d.ref)); b.delete(doc(db, 'customers', dc)); await b.commit(); }, 'Pelanggan dihapus'); return; }
   const tg = e.target.dataset.toggle; if (tg) { const c = customers.find(x => x.id === tg); if (!c) return;
     if (c.active && !confirm(`Cabut akses ${c.name}? Harga langsung tertutup untuknya.`)) return;
     await run(() => updateDoc(doc(db, 'customers', tg), { active: !c.active }), c.active ? 'Akses dicabut' : 'Akses diaktifkan lagi'); }

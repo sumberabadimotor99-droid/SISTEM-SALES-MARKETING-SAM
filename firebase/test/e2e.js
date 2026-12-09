@@ -133,5 +133,10 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   await adm.click('[data-nav=customers]'); await adm.click('[data-toggle]'); await cust.waitForSelector('#gLock:not([hidden])', { timeout: 10000 }); assert.match(await cust.textContent('#lockMsg'), /dinonaktifkan/);
   await adm.click('[data-toggle]'); await adm.waitForFunction(() => /Cabut akses/.test(document.getElementById('custs').textContent)); await cust.reload(); await cust.waitForSelector('.cards .card');
   console.log('OK cabut akses menutup harga seketika, aktifkan lagi membukanya');
+  // hapus pelanggan: akses tertutup, daftar bersih
+  if (process.env.SHOT_DIR) { await adm.screenshot({ path: process.env.SHOT_DIR + '/admin-laptop.png' }); }
+  await adm.click('[data-delcust]'); await adm.waitForFunction(() => /Belum ada pelanggan/.test(document.getElementById('custs').textContent));
+  await cust.waitForSelector('#gLock:not([hidden])', { timeout: 10000 }); await cust.reload(); await cust.waitForSelector('#gLock:not([hidden])');
+  console.log('OK hapus pelanggan: hilang dari daftar dan aksesnya tertutup');
   await b.close(); console.log('SEMUA LULUS');
 })().catch(e => { console.error('GAGAL:', e); process.exit(1); });

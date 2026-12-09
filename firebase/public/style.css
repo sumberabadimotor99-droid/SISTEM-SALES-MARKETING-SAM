@@ -155,3 +155,20 @@ body.drawer-open #drawer{transform:none}
 .newlink{background:var(--ink);color:#fff;border-radius:12px;padding:12px;margin-top:8px;display:flex;flex-direction:column;gap:8px} .newlink code{word-break:break-all;color:#fff;font-size:14px}
 .row button.ghost,.row .btnlink{min-height:44px}
 @media(min-width:900px){#drawer{position:sticky;transform:none;height:calc(100vh - 0px);top:0;width:260px;flex:none;align-self:stretch;min-height:calc(100vh - 80px)} .hamb{display:none} #scrim{display:none!important} #drawer .dh{display:none}}
+
+/* ---- admin: menu dirapikan ---- */
+#drawer{padding:0 12px 16px;border-right:0;background:#111}
+.dprofile{display:flex;align-items:center;gap:12px;padding:18px 6px 16px;border-bottom:1px solid #2c2c2c;margin-bottom:6px}
+.dlogo{flex:none;width:50px;height:50px;border-radius:14px;background:var(--red);color:#fff;font-weight:900;font-size:15px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center}
+.dhi{color:#fff;font-weight:800;font-size:18px;line-height:1.2} .dmail{color:#9a9a9a;font-size:12.5px;word-break:break-all;margin-top:2px}
+.dlabel{color:#7a7a7a;font-size:12px;font-weight:700;letter-spacing:1.4px;padding:16px 10px 6px}
+.nv{border-radius:12px;margin:3px 0;min-height:52px;padding:0 14px;border-left:0;font-size:17px}
+.nv:hover{background:#2a2a2a} .nv.on,.nv.on:hover{background:var(--red);color:#fff;border-left:0;font-weight:800}
+.nv.on .badge{background:#fff;color:var(--red)}
+.nv svg{flex:none;opacity:.95}
+.shell main section.box{border-radius:14px;box-shadow:0 2px 10px #0001;border-top-width:5px}
+.shell main section.box h2{font-size:18px}
+#viewTitle{font-size:15px!important;color:#fff!important;font-weight:600}
+button.danger{color:var(--red);border-color:var(--red)} button.danger:hover{background:var(--red);color:#fff}
+@media(min-width:900px){#drawer .dprofile{display:flex} #drawer{width:272px}}
+@media(min-width:900px){#drawer{height:auto;align-self:flex-start;min-height:calc(100vh - 80px)} .dsp{flex:none;min-height:6px}}
