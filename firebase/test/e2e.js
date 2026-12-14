@@ -24,7 +24,10 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
 
   assert.match(await (await fetch(`${BASE}/admin`)).text(), /Login Admin/); const mf = await (await fetch(`${BASE}/admin-manifest.webmanifest`)).json(); assert.equal(mf.start_url, '/admin'); for (const i of mf.icons) assert.equal((await fetch(BASE + i.src)).status, 200); assert.equal((await fetch(`${BASE}/sw.js`)).status, 200); console.log('OK alamat /admin + manifest aplikasi admin');
   const b = await chromium.launch(); const errs = [];
-  const mk = async (w = 1100) => { const p = await (await b.newContext({ viewport: { width: w, height: 900 } })).newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); return p; };
+  const mk = async (w = 1100) => { const ctx = await b.newContext({ viewport: { width: w, height: 900 } });
+    // hanya untuk pratinjau tampilan: font Google disajikan dari berkas lokal (FONT_FILE) bila jaringan tidak tersedia
+    if (process.env.FONT_FILE) await ctx.route(/fonts\.(googleapis|gstatic)\.com/, r => r.request().url().includes('googleapis') ? r.fulfill({ contentType: 'text/css', body: "@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:200 800;font-display:swap;src:url(https://fonts.gstatic.com/pjs.woff2) format('woff2')}" }) : r.fulfill({ contentType: 'font/woff2', body: fs.readFileSync(process.env.FONT_FILE) }));
+    const p = await ctx.newPage(); p.on('pageerror', e => errs.push(e.message)); p.on('dialog', d => d.accept()); return p; };
   const adm = await mk(); await adm.goto(`${BASE}/admin.html?emulator`);
   await adm.fill('#em', 'admin@toko.test'); await adm.fill('#pw', 'salah'); await adm.click('#btnLogin');
   await adm.waitForFunction(() => document.getElementById('lerr').textContent.length > 0); assert.match(await adm.textContent('#lerr'), /salah/);
@@ -64,12 +67,13 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   assert.equal(await cust.locator('details.cat[open]').count(), 0, 'merek besar tertutup sampai memilih');
   await cust.click('#subtabs button:nth-of-type(2)'); assert.equal(await cust.locator('details.cat').count(), 1); assert.equal(await cust.locator('details.cat[open]').count(), 1);
   if (SHOT) await cust.screenshot({ path: SHOT + '/brand-luminaire.png' });
+  if (SHOT) { await cust.click('[data-back]'); await cust.click('[data-tab="Pertoasia"]'); await cust.waitForSelector('details[open] tr[data-id]'); await cust.locator('input.q').nth(0).fill('2'); await cust.screenshot({ path: SHOT + '/laptop-list.png' }); await cust.click('[data-back]'); await cust.click('[data-tab="Luminaire"]'); }
   console.log('OK tampilan per merek: pilihan di dalam merek, buka otomatis hanya untuk pilihan kecil');
   // ubah harga -> customer berubah
   await cust.click('[data-back]'); await cust.click('[data-tab="Pertoasia"]');
   const row = cust.locator('tr', { hasText: 'REVOL 4T SAE 20W-50' }).filter({ hasText: '1 liter' }).first(); const id = await row.getAttribute('data-id');
   await row.locator('input.q').fill('5'); assert.equal((await row.locator('td.tot').innerText()).replace(/\s+/g,' ').trim(), 'Total Rp 6.468.000');
-  await adm.click('[data-nav=prices]'); await adm.fill('#aq', 'REVOL 4T SAE 20W-50'); const ar = adm.locator(`tr[data-id="${id}"]`); await ar.waitFor();
+  await adm.click('[data-nav=prices]'); await adm.fill('#aq', 'REVOL 4T SAE 20W-50'); const ar = adm.locator(`tr[data-id="${id}"]`); await ar.waitFor(); if (SHOT) await adm.screenshot({ path: SHOT + '/admin-prices.png' });
   await ar.locator('[data-f=price_1]').fill('58000'); await ar.locator('[data-f=price_5]').fill('56000'); await ar.locator('[data-save]').click();
   await cust.waitForFunction(i => document.querySelector(`tr[data-id="${i}"]`)?.innerText.includes('58.000'), id, { timeout: 8000 });
   assert.match((await cust.locator(`tr[data-id="${id}"] td.tot`).innerText()).replace(/\s+/g,' ').trim(), /^Total Rp 6\.720\.000$/);   // 56.000 x 24 x 5 (input jumlah tidak hilang)
@@ -120,7 +124,8 @@ const signUp = (email, password) => post(`${AUTH}/identitytoolkit.googleapis.com
   assert.equal((await fetch(doc('orders'))).status, 403, 'pesanan tidak boleh dibaca publik');
   assert.equal((await post(doc('orders') + '?documentId=bad', { fields: { status: { stringValue: 'selesai' } } })).status, 403, 'pesanan tidak valid ditolak');
   await mob.click('#cartClose'); await mob.click('#myBtn'); await mob.waitForSelector('#myList .ord'); assert.match(await mob.textContent('#myList'), /Selesai/); assert.equal(await mob.locator('[data-cancel]').count(), 0, 'pesanan yang sudah diproses tidak bisa dibatalkan pelanggan');
-  await adm.selectOption('[data-ordst]', 'baru'); await mob.waitForSelector('[data-cancel]'); if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/mine-mobile.png' });
+  await adm.selectOption('[data-ordst]', 'baru'); await mob.waitForSelector('[data-cancel]'); if (process.env.SHOT_DIR) await mob.screenshot({ path: process.env.SHOT_DIR + '/mine-mobile.png' }); if (process.env.SHOT_DIR) { await mob.setViewportSize({ width: 1100, height: 900 }); await mob.waitForTimeout(300); await mob.screenshot({ path: process.env.SHOT_DIR + '/laptop-mine.png' }); await mob.setViewportSize({ width: 390, height: 900 }); }
+  if (process.env.SHOT_DIR) { const lp = await mk(1100); await access(lp); await lp.waitForSelector('.cards .card'); await lp.screenshot({ path: process.env.SHOT_DIR + '/laptop-home.png' }); await lp.close(); }
   await mob.click('[data-cancel]'); await mob.waitForFunction(() => /Dibatalkan/.test(document.getElementById('myList').textContent)); assert.equal(await mob.locator('[data-cancel]').count(), 0);
   await adm.waitForFunction(() => /Batal/.test(document.querySelector('details[data-ord] summary').textContent)); await adm.selectOption('[data-ordst]', 'baru');
   assert.equal(await mob.locator('#waFab').isVisible(), true, 'tombol WhatsApp admin terlihat'); assert.match(await mob.getAttribute('#waFab', 'href'), /^https:\/\/wa\.me\/6282225238243/);
